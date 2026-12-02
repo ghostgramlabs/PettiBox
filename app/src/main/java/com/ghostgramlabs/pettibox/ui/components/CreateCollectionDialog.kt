@@ -1,5 +1,8 @@
 package com.ghostgramlabs.pettibox.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.ghostgramlabs.pettibox.R
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -21,9 +24,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
@@ -99,7 +105,7 @@ fun CreateCollectionDialog(
                 .verticalScroll(rememberScrollState())
         ) {
             Text(
-                "New collection",
+                stringResource(R.string.collection_new_collection),
                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold),
                 color = MaterialTheme.colorScheme.onBackground
             )
@@ -107,13 +113,13 @@ fun CreateCollectionDialog(
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it.take(28) },
-                placeholder = { Text("Name it (e.g. Weekend reads)") },
+                placeholder = { Text(stringResource(R.string.collection_name_e_g_weekend_reads)) },
                 singleLine = true,
                 shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(Modifier.height(16.dp))
-            Text("Pick an emoji", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.collection_pick_emoji), style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(6.dp))
             LazyRow(
                 contentPadding = PaddingValues(vertical = 4.dp),
@@ -142,7 +148,7 @@ fun CreateCollectionDialog(
                 }
             }
             Spacer(Modifier.height(12.dp))
-            Text("Pick a color", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.collection_pick_color), style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(6.dp))
             LazyRow(
                 contentPadding = PaddingValues(vertical = 4.dp),
@@ -170,7 +176,7 @@ fun CreateCollectionDialog(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                TextButton(onClick = onDismiss) { Text("Cancel") }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.settings_cancel)) }
                 Spacer(Modifier.width(8.dp))
                 Button(
                     enabled = name.isNotBlank(),
@@ -188,7 +194,7 @@ fun CreateCollectionDialog(
                         contentColor = Color.White
                     ),
                     shape = RoundedCornerShape(12.dp)
-                ) { Text("Create", fontWeight = FontWeight.Bold) }
+                ) { Text(stringResource(R.string.collection_create), fontWeight = FontWeight.Bold) }
             }
         }
     }
@@ -200,4 +206,32 @@ fun Color.toLongHex(): Long {
     val g = (green * 255).toInt() and 0xFF
     val b = (blue * 255).toInt() and 0xFF
     return ((a.toLong() shl 24) or (r.toLong() shl 16) or (g.toLong() shl 8) or b.toLong())
+}
+
+/** The "+ New" chip that opens [CreateCollectionDialog], wherever collections are picked. */
+@Composable
+fun NewCollectionChip(label: String = stringResource(R.string.save_new), onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .clip(CircleShape)
+            .background(scheme.surface)
+            .border(1.5.dp, scheme.primary, CircleShape)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 9.dp)
+    ) {
+        Icon(
+            Icons.Rounded.Add, null,
+            tint = scheme.primary,
+            modifier = Modifier.size(16.dp)
+        )
+        Spacer(Modifier.width(4.dp))
+        Text(
+            label,
+            style = MaterialTheme.typography.labelLarge,
+            color = scheme.primary,
+            fontWeight = FontWeight.SemiBold
+        )
+    }
 }
