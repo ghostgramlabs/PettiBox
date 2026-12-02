@@ -400,4 +400,8 @@
     <string name="sync_sending_photos_files_google_drive">फ़ोटो और फ़ाइलें Google Drive पर भेजी जा रही हैं…</string>
     <string name="settings_privacy_policy_link">गोपनीयता नीति</string>
     <string name="settings_terms_of_use_link">उपयोग की शर्तें</string>
+    <string name="settings_open_with_none">जब कोई लिंक या फ़ाइल एक से ज़्यादा ऐप में खुल सकती है, जैसे Reddit लिंक और Reddit ऐप, तो PettiBox पूछता है कि किसमें खोलें और याद रखता है। दोबारा चुनने के लिए \"मूल पेज खोलें\" को दबाकर रखें।</string>
+    <string name="settings_open_with_some">PettiBox इन्हें आपके चुने हुए ऐप में खोलता है। फिर से पूछे जाने के लिए किसी को भूल जाएँ।</string>
+    <string name="settings_open_with_files_of_type">%1$s फ़ाइलें</string>
+    <string name="settings_open_with_forget">भूल जाएँ</string>
 </resources>

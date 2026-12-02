@@ -426,4 +426,8 @@
     <string name="sync_sending_photos_files_google_drive">Отправка фото и файлов в Google Диск…</string>
     <string name="settings_privacy_policy_link">Политика конфиденциальности</string>
     <string name="settings_terms_of_use_link">Условия использования</string>
+    <string name="settings_open_with_none">Если ссылку или файл можно открыть в нескольких приложениях, например ссылку Reddit в приложении Reddit, PettiBox спросит, в каком, и запомнит выбор. Чтобы выбрать заново, нажмите и удерживайте «Открыть оригинал».</string>
+    <string name="settings_open_with_some">PettiBox открывает их в выбранном вами приложении. Удалите выбор, чтобы вас спросили снова.</string>
+    <string name="settings_open_with_files_of_type">Файлы %1$s</string>
+    <string name="settings_open_with_forget">Забыть</string>
 </resources>

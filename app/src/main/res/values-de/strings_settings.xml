@@ -400,4 +400,8 @@
     <string name="sync_sending_photos_files_google_drive">Fotos und Dateien werden an Google Drive gesendet…</string>
     <string name="settings_privacy_policy_link">Datenschutzerklärung</string>
     <string name="settings_terms_of_use_link">Nutzungsbedingungen</string>
+    <string name="settings_open_with_none">Wenn sich ein Link oder eine Datei mit mehreren Apps öffnen lässt, etwa ein Reddit-Link mit der Reddit-App, fragt PettiBox einmal nach und merkt sich die Wahl. Halte „Original öffnen“ gedrückt, um neu zu wählen.</string>
+    <string name="settings_open_with_some">PettiBox öffnet diese mit der App, die du gewählt hast. Vergiss eine Wahl, um wieder gefragt zu werden.</string>
+    <string name="settings_open_with_files_of_type">%1$s-Dateien</string>
+    <string name="settings_open_with_forget">Vergessen</string>
 </resources>

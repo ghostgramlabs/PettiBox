@@ -141,4 +141,7 @@
     <string name="article_update_saved_copy">Ενημέρωση αποθηκευμένου αντιγράφου</string>
     <string name="pdf_page">%1$s, σελίδα %2$s από %3$s</string>
     <string name="pdf_pdf_cant_shown_here_may">Αυτό το PDF δεν μπορεί να εμφανιστεί εδώ. Ίσως προστατεύεται με κωδικό ή είναι κατεστραμμένο.</string>
+    <string name="open_with_remember_site">Να ανοίγουν πάντα οι σύνδεσμοι %1$s με αυτήν την εφαρμογή</string>
+    <string name="open_with_remember_type">Να ανοίγει πάντα αυτός ο τύπος αρχείου με αυτήν την εφαρμογή</string>
+    <string name="open_with_change_later">Μπορείς να το αλλάξεις αργότερα από τις Ρυθμίσεις.</string>
 </resources>

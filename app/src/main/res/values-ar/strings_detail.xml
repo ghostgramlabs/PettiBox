@@ -153,4 +153,7 @@
     <string name="article_update_saved_copy">تحديث النسخة المحفوظة</string>
     <string name="pdf_page">%1$s، الصفحة %2$s من %3$s</string>
     <string name="pdf_pdf_cant_shown_here_may">لا يمكن عرض ملف PDF هذا هنا. قد يكون محميًا بكلمة مرور أو تالفًا.</string>
+    <string name="open_with_remember_site">افتح روابط %1$s بهذا التطبيق دائمًا</string>
+    <string name="open_with_remember_type">افتح هذا النوع من الملفات بهذا التطبيق دائمًا</string>
+    <string name="open_with_change_later">يمكنك تغيير ذلك لاحقًا من الإعدادات.</string>
 </resources>

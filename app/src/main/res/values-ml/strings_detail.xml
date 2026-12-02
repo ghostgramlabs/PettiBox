@@ -141,4 +141,7 @@
     <string name="article_update_saved_copy">സേവ് ചെയ്ത പകർപ്പ് അപ്‌ഡേറ്റ് ചെയ്യുക</string>
     <string name="pdf_page">%1$s, പേജ് %2$s / %3$s</string>
     <string name="pdf_pdf_cant_shown_here_may">ഈ PDF ഇവിടെ കാണിക്കാനാകില്ല. ഇത് പാസ്‌വേഡ് സംരക്ഷിതമോ കേടായതോ ആകാം.</string>
+    <string name="open_with_remember_site">%1$s ലിങ്കുകൾ എപ്പോഴും ഈ ആപ്പിൽ തുറക്കുക</string>
+    <string name="open_with_remember_type">ഈ തരം ഫയലുകൾ എപ്പോഴും ഈ ആപ്പിൽ തുറക്കുക</string>
+    <string name="open_with_change_later">ഇത് പിന്നീട് ക്രമീകരണങ്ങളിൽ മാറ്റാം.</string>
 </resources>

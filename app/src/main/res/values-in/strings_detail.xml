@@ -138,4 +138,7 @@
     <string name="article_update_saved_copy">Perbarui salinan tersimpan</string>
     <string name="pdf_page">%1$s, halaman %2$s dari %3$s</string>
     <string name="pdf_pdf_cant_shown_here_may">PDF ini tidak bisa ditampilkan di sini. Mungkin dilindungi kata sandi atau rusak.</string>
+    <string name="open_with_remember_site">Selalu buka link %1$s dengan aplikasi ini</string>
+    <string name="open_with_remember_type">Selalu buka jenis file ini dengan aplikasi ini</string>
+    <string name="open_with_change_later">Anda bisa mengubahnya nanti di Setelan.</string>
 </resources>

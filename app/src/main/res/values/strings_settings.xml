@@ -402,4 +402,8 @@
     <string name="sync_sending_photos_files_google_drive">Sending photos and files to Google Drive…</string>
     <string name="settings_privacy_policy_link">Privacy policy</string>
     <string name="settings_terms_of_use_link">Terms of use</string>
+    <string name="settings_open_with_none">When a link or file can open in more than one app, like a Reddit link and the Reddit app, PettiBox asks which one and remembers it. Long-press Open original to pick again.</string>
+    <string name="settings_open_with_some">PettiBox opens these in the app you picked. Forget one to be asked again.</string>
+    <string name="settings_open_with_files_of_type">%1$s files</string>
+    <string name="settings_open_with_forget">Forget</string>
 </resources>

@@ -400,4 +400,8 @@
     <string name="sync_sending_photos_files_google_drive">ఫోటోలు, ఫైల్‌లను Google Drive‌కు పంపుతోంది…</string>
     <string name="settings_privacy_policy_link">గోప్యతా విధానం</string>
     <string name="settings_terms_of_use_link">వినియోగ నిబంధనలు</string>
+    <string name="settings_open_with_none">ఒక లింక్ లేదా ఫైల్ ఒకటి కంటే ఎక్కువ యాప్‌లలో తెరుచుకోగలిగితే, ఉదాహరణకు Reddit లింక్ మరియు Reddit యాప్, ఏ యాప్‌లో తెరవాలో PettiBox అడిగి గుర్తుంచుకుంటుంది. మళ్లీ ఎంచుకోవడానికి \"అసలు పేజీ తెరవండి\"ని నొక్కి పట్టుకోండి.</string>
+    <string name="settings_open_with_some">మీరు ఎంచుకున్న యాప్‌లో PettiBox వీటిని తెరుస్తుంది. మళ్లీ అడగాలంటే ఒకదాన్ని మర్చిపోండి.</string>
+    <string name="settings_open_with_files_of_type">%1$s ఫైల్‌లు</string>
+    <string name="settings_open_with_forget">మర్చిపో</string>
 </resources>

@@ -144,4 +144,7 @@
     <string name="article_update_saved_copy">Mettre à jour la copie enregistrée</string>
     <string name="pdf_page">%1$s, page %2$s sur %3$s</string>
     <string name="pdf_pdf_cant_shown_here_may">Ce PDF ne peut pas être affiché ici. Il est peut-être protégé par un mot de passe ou endommagé.</string>
+    <string name="open_with_remember_site">Toujours ouvrir les liens %1$s avec cette appli</string>
+    <string name="open_with_remember_type">Toujours ouvrir ce type de fichier avec cette appli</string>
+    <string name="open_with_change_later">Vous pourrez changer ça plus tard dans les Réglages.</string>
 </resources>

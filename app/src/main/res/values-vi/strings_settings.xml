@@ -387,4 +387,8 @@
     <string name="sync_sending_photos_files_google_drive">Đang gửi ảnh và tệp lên Google Drive…</string>
     <string name="settings_privacy_policy_link">Chính sách quyền riêng tư</string>
     <string name="settings_terms_of_use_link">Điều khoản sử dụng</string>
+    <string name="settings_open_with_none">Khi một liên kết hoặc tệp có thể mở bằng nhiều ứng dụng, như liên kết Reddit và ứng dụng Reddit, PettiBox sẽ hỏi bạn chọn ứng dụng nào và ghi nhớ. Nhấn giữ Mở bản gốc để chọn lại.</string>
+    <string name="settings_open_with_some">PettiBox mở các mục này bằng ứng dụng bạn đã chọn. Quên một mục để được hỏi lại.</string>
+    <string name="settings_open_with_files_of_type">Tệp %1$s</string>
+    <string name="settings_open_with_forget">Quên</string>
 </resources>

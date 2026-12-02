@@ -400,4 +400,8 @@
     <string name="sync_sending_photos_files_google_drive">Αποστολή φωτογραφιών και αρχείων στο Google Drive…</string>
     <string name="settings_privacy_policy_link">Πολιτική απορρήτου</string>
     <string name="settings_terms_of_use_link">Όροι χρήσης</string>
+    <string name="settings_open_with_none">Όταν ένας σύνδεσμος ή ένα αρχείο ανοίγει με πολλές εφαρμογές, όπως ένας σύνδεσμος Reddit και η εφαρμογή Reddit, το PettiBox ρωτά ποια θέλεις και το θυμάται. Πάτα παρατεταμένα το «Άνοιγμα πρωτοτύπου» για να διαλέξεις ξανά.</string>
+    <string name="settings_open_with_some">Το PettiBox τα ανοίγει με την εφαρμογή που διάλεξες. Ξέχασε μια επιλογή για να σε ρωτήσει ξανά.</string>
+    <string name="settings_open_with_files_of_type">Αρχεία %1$s</string>
+    <string name="settings_open_with_forget">Ξέχασε</string>
 </resources>

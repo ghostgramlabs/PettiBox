@@ -1,5 +1,6 @@
 package com.ghostgramlabs.pettibox.ui.screens.settings
 
+import com.ghostgramlabs.pettibox.util.OpenWith
 import com.ghostgramlabs.pettibox.domain.model.displayName
 
 import androidx.compose.ui.res.stringResource
@@ -1257,6 +1258,11 @@ fun SettingsScreen(
                         }
                     )
                 }
+            }
+
+            Spacer(Modifier.height(16.dp))
+            SettingsSection(title = stringResource(R.string.detail_open_2)) {
+                OpenWithChoices()
             }
 
             Spacer(Modifier.height(16.dp))
@@ -2736,4 +2742,56 @@ private fun bookmarkImportMessage(res: android.content.res.Resources, result: Sa
 private fun formatBackupTime(timestamp: Long): String {
     val locale = Locale.getDefault()
     return SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, "MMMdjmm"), locale).format(Date(timestamp))
+}
+
+/**
+ * Apps picked in the Open with sheet ("reddit.com → Reddit"). Each can be
+ * forgotten, so the sheet asks again next time.
+ */
+@Composable
+private fun OpenWithChoices() {
+    val ctx = LocalContext.current
+    var choices by remember { mutableStateOf(OpenWith.rememberedChoices(ctx)) }
+    // Picks are made on the Detail screen; re-read when Settings comes back.
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    androidx.compose.runtime.DisposableEffect(lifecycleOwner) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) choices = OpenWith.rememberedChoices(ctx)
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    Text(
+        stringResource(if (choices.isEmpty()) R.string.settings_open_with_none else R.string.settings_open_with_some),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+    )
+    choices.forEach { choice ->
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 6.dp)
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    choice.appLabel,
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    if (choice.isLink) choice.subject
+                    else stringResource(R.string.settings_open_with_files_of_type, choice.subject),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            TextButton(onClick = {
+                OpenWith.forget(ctx, choice.key)
+                choices = OpenWith.rememberedChoices(ctx)
+            }) {
+                Text(stringResource(R.string.settings_open_with_forget), fontWeight = FontWeight.Bold)
+            }
+        }
+    }
 }

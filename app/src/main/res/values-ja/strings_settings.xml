@@ -387,4 +387,8 @@
     <string name="sync_sending_photos_files_google_drive">写真とファイルを Google ドライブに送信中…</string>
     <string name="settings_privacy_policy_link">プライバシーポリシー</string>
     <string name="settings_terms_of_use_link">利用規約</string>
+    <string name="settings_open_with_none">リンクやファイルを複数のアプリで開ける場合（Reddit のリンクと Reddit アプリなど）、PettiBox がどのアプリで開くかを一度だけ尋ねて記憶します。選び直すには「元のページを開く」を長押しします。</string>
+    <string name="settings_open_with_some">PettiBox はこれらを選んだアプリで開きます。削除すると次回また尋ねます。</string>
+    <string name="settings_open_with_files_of_type">%1$s ファイル</string>
+    <string name="settings_open_with_forget">削除</string>
 </resources>

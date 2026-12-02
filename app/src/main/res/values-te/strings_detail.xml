@@ -141,4 +141,7 @@
     <string name="article_update_saved_copy">సేవ్ చేసిన కాపీని అప్‌డేట్ చేయండి</string>
     <string name="pdf_page">%1$s, పేజీ %2$s / %3$s</string>
     <string name="pdf_pdf_cant_shown_here_may">ఈ PDFను ఇక్కడ చూపలేము. ఇది పాస్‌వర్డ్‌తో రక్షించబడి లేదా పాడై ఉండొచ్చు.</string>
+    <string name="open_with_remember_site">%1$s లింక్‌లను ఎప్పుడూ ఈ యాప్‌లోనే తెరవండి</string>
+    <string name="open_with_remember_type">ఈ రకం ఫైల్‌లను ఎప్పుడూ ఈ యాప్‌లోనే తెరవండి</string>
+    <string name="open_with_change_later">దీన్ని తర్వాత సెట్టింగ్‌లలో మార్చవచ్చు.</string>
 </resources>

@@ -141,4 +141,7 @@
     <string name="article_update_saved_copy">সেভ করা কপি আপডেট করুন</string>
     <string name="pdf_page">%1$s, পেজ %2$s / %3$s</string>
     <string name="pdf_pdf_cant_shown_here_may">এই PDF এখানে দেখানো যাচ্ছে না। এটি পাসওয়ার্ড দিয়ে সুরক্ষিত বা ক্ষতিগ্রস্ত হতে পারে।</string>
+    <string name="open_with_remember_site">%1$s-এর লিংক সবসময় এই অ্যাপে খুলুন</string>
+    <string name="open_with_remember_type">এই ধরনের ফাইল সবসময় এই অ্যাপে খুলুন</string>
+    <string name="open_with_change_later">পরে সেটিংস থেকে এটি বদলাতে পারবেন।</string>
 </resources>

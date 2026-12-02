@@ -141,4 +141,7 @@
     <string name="article_update_saved_copy">சேமித்த நகலைப் புதுப்பி</string>
     <string name="pdf_page">%1$s, பக்கம் %2$s / %3$s</string>
     <string name="pdf_pdf_cant_shown_here_may">இந்த PDF-ஐ இங்கே காட்ட முடியாது. இது கடவுச்சொல்லால் பாதுகாக்கப்பட்டோ சேதமடைந்தோ இருக்கலாம்.</string>
+    <string name="open_with_remember_site">%1$s இணைப்புகளை எப்போதும் இந்த ஆப்பில் திற</string>
+    <string name="open_with_remember_type">இந்த வகைக் கோப்புகளை எப்போதும் இந்த ஆப்பில் திற</string>
+    <string name="open_with_change_later">இதைப் பிறகு அமைப்புகளில் மாற்றலாம்.</string>
 </resources>

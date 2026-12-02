@@ -452,4 +452,8 @@
     <string name="sync_sending_photos_files_google_drive">جارٍ إرسال الصور والملفات إلى Google Drive…</string>
     <string name="settings_privacy_policy_link">سياسة الخصوصية</string>
     <string name="settings_terms_of_use_link">شروط الاستخدام</string>
+    <string name="settings_open_with_none">عندما يمكن فتح رابط أو ملف بأكثر من تطبيق، مثل رابط Reddit وتطبيق Reddit، يسألك PettiBox عن التطبيق ويتذكر اختيارك. اضغط مطولًا على «فتح الأصل» لتختار من جديد.</string>
+    <string name="settings_open_with_some">يفتح PettiBox هذه في التطبيق الذي اخترته. احذف اختيارًا ليُطرح عليك السؤال مجددًا.</string>
+    <string name="settings_open_with_files_of_type">ملفات %1$s</string>
+    <string name="settings_open_with_forget">نسيان</string>
 </resources>

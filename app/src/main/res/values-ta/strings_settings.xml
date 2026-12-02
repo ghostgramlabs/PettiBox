@@ -400,4 +400,8 @@
     <string name="sync_sending_photos_files_google_drive">படங்கள், கோப்புகளை Google Drive-க்கு அனுப்புகிறது…</string>
     <string name="settings_privacy_policy_link">தனியுரிமைக் கொள்கை</string>
     <string name="settings_terms_of_use_link">பயன்பாட்டு விதிமுறைகள்</string>
+    <string name="settings_open_with_none">ஓர் இணைப்போ கோப்போ பல ஆப்களில் திறக்க முடிந்தால், உதாரணமாக Reddit இணைப்பும் Reddit ஆப்பும், எதில் திறக்க வேண்டும் என்று PettiBox கேட்டு நினைவில் வைக்கும். மீண்டும் தேர்வு செய்ய \"மூலப் பக்கத்தைத் திற\" என்பதை அழுத்திப் பிடிக்கவும்.</string>
+    <string name="settings_open_with_some">நீங்கள் தேர்ந்த ஆப்பில் PettiBox இவற்றைத் திறக்கும். மீண்டும் கேட்க ஒன்றை மறக்கவும்.</string>
+    <string name="settings_open_with_files_of_type">%1$s கோப்புகள்</string>
+    <string name="settings_open_with_forget">மற</string>
 </resources>

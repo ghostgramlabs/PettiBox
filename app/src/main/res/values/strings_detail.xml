@@ -145,4 +145,7 @@
     <string name="article_update_saved_copy">Update the saved copy</string>
     <string name="pdf_page">%1$s, page %2$s of %3$s</string>
     <string name="pdf_pdf_cant_shown_here_may">This PDF can\'t be shown here. It may be password-protected or damaged.</string>
+    <string name="open_with_remember_site">Always open %1$s links with this app</string>
+    <string name="open_with_remember_type">Always open this type of file with this app</string>
+    <string name="open_with_change_later">You can change this later in Settings.</string>
 </resources>

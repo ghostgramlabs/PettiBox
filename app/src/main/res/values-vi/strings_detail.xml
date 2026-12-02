@@ -138,4 +138,7 @@
     <string name="article_update_saved_copy">Cập nhật bản sao đã lưu</string>
     <string name="pdf_page">%1$s, trang %2$s/%3$s</string>
     <string name="pdf_pdf_cant_shown_here_may">Không hiển thị được PDF này ở đây. Có thể tệp được bảo vệ bằng mật khẩu hoặc bị hỏng.</string>
+    <string name="open_with_remember_site">Luôn mở liên kết %1$s bằng ứng dụng này</string>
+    <string name="open_with_remember_type">Luôn mở loại tệp này bằng ứng dụng này</string>
+    <string name="open_with_change_later">Bạn có thể đổi lại sau trong Cài đặt.</string>
 </resources>

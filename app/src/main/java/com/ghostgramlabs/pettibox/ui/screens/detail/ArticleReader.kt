@@ -314,7 +314,7 @@ private fun ReaderWebView(
                         if (target.fragment != null && target.buildUpon().fragment(null).toString() == baseUrl) {
                             return false
                         }
-                        runCatching { view.context.startActivity(Intent(Intent.ACTION_VIEW, target)) }
+                        com.ghostgramlabs.pettibox.util.OpenWith.openLinkQuietly(view.context, target)
                         return true
                     }
                 }

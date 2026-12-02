@@ -147,4 +147,7 @@
     <string name="article_update_saved_copy">Обновить сохранённую копию</string>
     <string name="pdf_page">%1$s, страница %2$s из %3$s</string>
     <string name="pdf_pdf_cant_shown_here_may">Этот PDF нельзя показать здесь. Возможно, он защищён паролем или повреждён.</string>
+    <string name="open_with_remember_site">Всегда открывать ссылки %1$s в этом приложении</string>
+    <string name="open_with_remember_type">Всегда открывать файлы этого типа в этом приложении</string>
+    <string name="open_with_change_later">Это можно изменить позже в настройках.</string>
 </resources>

@@ -400,4 +400,8 @@
     <string name="sync_sending_photos_files_google_drive">ഫോട്ടോകളും ഫയലുകളും Google Drive-ലേക്ക് അയയ്ക്കുന്നു…</string>
     <string name="settings_privacy_policy_link">സ്വകാര്യതാ നയം</string>
     <string name="settings_terms_of_use_link">ഉപയോഗ നിബന്ധനകൾ</string>
+    <string name="settings_open_with_none">ഒരു ലിങ്കോ ഫയലോ ഒന്നിലധികം ആപ്പുകളിൽ തുറക്കാനാകുമ്പോൾ, ഉദാഹരണത്തിന് Reddit ലിങ്കും Reddit ആപ്പും, ഏതിൽ തുറക്കണമെന്ന് PettiBox ചോദിക്കുകയും ഓർത്തുവയ്ക്കുകയും ചെയ്യും. വീണ്ടും തിരഞ്ഞെടുക്കാൻ \"യഥാർത്ഥ പേജ് തുറക്കുക\" അമർത്തിപ്പിടിക്കുക.</string>
+    <string name="settings_open_with_some">നിങ്ങൾ തിരഞ്ഞെടുത്ത ആപ്പിലാണ് PettiBox ഇവ തുറക്കുന്നത്. വീണ്ടും ചോദിക്കാൻ ഒന്ന് മറക്കുക.</string>
+    <string name="settings_open_with_files_of_type">%1$s ഫയലുകൾ</string>
+    <string name="settings_open_with_forget">മറക്കുക</string>
 </resources>

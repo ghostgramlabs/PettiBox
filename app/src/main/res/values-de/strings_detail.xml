@@ -141,4 +141,7 @@
     <string name="article_update_saved_copy">Gespeicherte Kopie aktualisieren</string>
     <string name="pdf_page">%1$s, Seite %2$s von %3$s</string>
     <string name="pdf_pdf_cant_shown_here_may">Dieses PDF kann hier nicht angezeigt werden. Es ist vielleicht passwortgeschützt oder beschädigt.</string>
+    <string name="open_with_remember_site">%1$s-Links immer mit dieser App öffnen</string>
+    <string name="open_with_remember_type">Diesen Dateityp immer mit dieser App öffnen</string>
+    <string name="open_with_change_later">Du kannst das später in den Einstellungen ändern.</string>
 </resources>

@@ -138,4 +138,7 @@
     <string name="article_update_saved_copy">保存したコピーを更新</string>
     <string name="pdf_page">%1$s、%3$s ページ中 %2$s ページ目</string>
     <string name="pdf_pdf_cant_shown_here_may">この PDF はここに表示できません。パスワードで保護されているか、破損している可能性があります。</string>
+    <string name="open_with_remember_site">%1$s のリンクは常にこのアプリで開く</string>
+    <string name="open_with_remember_type">この種類のファイルは常にこのアプリで開く</string>
+    <string name="open_with_change_later">あとから設定で変更できます。</string>
 </resources>

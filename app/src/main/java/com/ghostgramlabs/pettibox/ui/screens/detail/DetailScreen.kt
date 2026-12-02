@@ -1,5 +1,8 @@
 package com.ghostgramlabs.pettibox.ui.screens.detail
 
+import com.ghostgramlabs.pettibox.util.OpenWith
+import com.ghostgramlabs.pettibox.ui.components.OpenWithSheet
+import androidx.compose.foundation.combinedClickable
 import com.ghostgramlabs.pettibox.domain.model.displayName
 
 import androidx.compose.ui.res.pluralStringResource
@@ -130,7 +133,7 @@ import com.ghostgramlabs.pettibox.ui.lock.LockedCollectionPanel
 import kotlinx.coroutines.launch
 import java.io.File
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun DetailScreen(
     onBack: () -> Unit,
@@ -161,6 +164,7 @@ fun DetailScreen(
     var showCollectionPicker by remember { mutableStateOf(false) }
     var showCreateCollection by remember { mutableStateOf(false) }
     var viewerIndex by remember { mutableStateOf<Int?>(null) }
+    var openWithRequest by remember { mutableStateOf<OpenWith.Request?>(null) }
     var showReminderSheet by remember { mutableStateOf(false) }
     var showCustomReminder by remember { mutableStateOf(false) }
     val requestNotificationPermission = rememberNotificationPermissionRequester()
@@ -321,15 +325,32 @@ fun DetailScreen(
         // Opening the saved URL in the browser. Shared by the "Open original"
         // button and — for link saves whose hero is the web preview — a tap on
         // the photo itself.
-        val openOriginal: () -> Unit = {
+        // A remembered app (reddit.com → Reddit) opens straight away; when an
+        // app made for the site is installed and nothing is remembered yet,
+        // the Open with sheet asks once. Long-press asks again.
+        val openOriginalWith: (Boolean) -> Unit = { forceAsk ->
             val url = item.url
             if (!url.isNullOrBlank()) {
-                val i = Intent(Intent.ACTION_VIEW, url.toUri())
-                runCatching { ctx.startActivity(i) }
-                    .onFailure {
+                when (val outcome = OpenWith.openLink(ctx, url, forceAsk)) {
+                    is OpenWith.Outcome.Ask -> openWithRequest = outcome.request
+                    OpenWith.Outcome.NoApp ->
                         scope.launch { snackbarHostState.showSnackbar(ctx.getString(R.string.detail_couldnt_open_original)) }
-                    }
+                    OpenWith.Outcome.Opened -> Unit
+                }
             }
+        }
+        val openOriginal: () -> Unit = { openOriginalWith(false) }
+        openWithRequest?.let { request ->
+            OpenWithSheet(
+                request = request,
+                onPick = { target, remember ->
+                    openWithRequest = null
+                    if (!OpenWith.launch(ctx, request, target, remember)) {
+                        scope.launch { snackbarHostState.showSnackbar(ctx.getString(R.string.detail_no_app_phone_can_open)) }
+                    }
+                },
+                onDismiss = { openWithRequest = null }
+            )
         }
 
         Column(
@@ -440,8 +461,11 @@ fun DetailScreen(
                         }
                     },
                     onOpenExternally = { galleryItem ->
-                        if (!openGalleryItemExternally(ctx, galleryItem)) {
-                            scope.launch { snackbarHostState.showSnackbar(ctx.getString(R.string.detail_no_app_phone_can_open)) }
+                        when (val outcome = openGalleryItemExternally(ctx, galleryItem)) {
+                            is OpenWith.Outcome.Ask -> openWithRequest = outcome.request
+                            OpenWith.Outcome.NoApp ->
+                                scope.launch { snackbarHostState.showSnackbar(ctx.getString(R.string.detail_no_app_phone_can_open)) }
+                            OpenWith.Outcome.Opened -> Unit
                         }
                     },
                     onDelete = { galleryItem ->
@@ -644,7 +668,11 @@ fun DetailScreen(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(12.dp))
                                 .background(accent.copy(alpha = 0.14f))
-                                .clickable(onClick = openOriginal)
+                                .combinedClickable(
+                                    onClick = openOriginal,
+                                    onLongClick = { openOriginalWith(true) },
+                                    onLongClickLabel = ctx.getString(R.string.detail_open_2)
+                                )
                                 .padding(horizontal = 14.dp, vertical = 10.dp)
                         ) {
                             Icon(
@@ -1306,13 +1334,21 @@ private fun grantableUri(ctx: Context, item: GalleryItem): Uri? {
     }
 }
 
-private fun openGalleryItemExternally(ctx: Context, item: GalleryItem): Boolean {
-    val uri = grantableUri(ctx, item) ?: return false
+private fun openGalleryItemExternally(ctx: Context, item: GalleryItem): OpenWith.Outcome {
+    val uri = grantableUri(ctx, item) ?: return OpenWith.Outcome.NoApp
     val intent = Intent(Intent.ACTION_VIEW).apply {
-        setDataAndType(uri, mimeForKind(item.kind))
+        setDataAndType(uri, exactMime(ctx, uri) ?: mimeForKind(item.kind))
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
-    return runCatching { ctx.startActivity(Intent.createChooser(intent, ctx.getString(R.string.detail_open_2))) }.isSuccess
+    return OpenWith.openFile(ctx, intent)
+}
+
+/** The file's real type (so a remembered choice is per PDF / per .docx, not per "file"). */
+private fun exactMime(ctx: Context, uri: Uri): String? {
+    val fromResolver = runCatching { ctx.contentResolver.getType(uri) }.getOrNull()
+    if (!fromResolver.isNullOrBlank() && fromResolver != "application/octet-stream") return fromResolver
+    val ext = android.webkit.MimeTypeMap.getFileExtensionFromUrl(uri.toString()).lowercase()
+    return android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext)
 }
 
 private fun shareGalleryItem(ctx: Context, item: GalleryItem, title: String): Boolean {
