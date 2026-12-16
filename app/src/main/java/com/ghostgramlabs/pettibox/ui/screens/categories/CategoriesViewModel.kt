@@ -13,6 +13,7 @@ import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import com.ghostgramlabs.pettibox.data.local.CategoryEntity
+import com.ghostgramlabs.pettibox.ui.components.NewCollection
 import com.ghostgramlabs.pettibox.data.local.SaveItemEntity
 import com.ghostgramlabs.pettibox.data.local.TagWithCount
 import com.ghostgramlabs.pettibox.data.reminders.ReminderScheduler
@@ -248,6 +249,11 @@ class CategoriesViewModel @Inject constructor(
         val dest = _destination.value as? BrowseDestination.Category ?: return@launch
         repo.deleteCategory(dest.id)
         _destination.value = BrowseDestination.Grid
+    }
+
+    /** The Browse "+ New" button. [onResult] gets null when the name is taken. */
+    fun createCollection(nc: NewCollection, onResult: (CategoryEntity?) -> Unit) = viewModelScope.launch {
+        onResult(repo.createCollectionUnlessTaken(nc.name, nc.emoji, nc.colorHex))
     }
 
     fun updateSelectedCategory(name: String, emoji: String, colorHex: Long) = viewModelScope.launch {

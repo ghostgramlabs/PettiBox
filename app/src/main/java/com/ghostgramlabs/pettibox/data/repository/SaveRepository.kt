@@ -32,6 +32,7 @@ import com.ghostgramlabs.pettibox.domain.model.SourceApp
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import org.json.JSONArray
 import org.json.JSONObject
@@ -301,6 +302,19 @@ class SaveRepository @Inject constructor(
         )
         return id
     }
+
+    /**
+     * Creates a collection from the + button in Home or Browse. Returns null
+     * if one already shown has that name (case ignored), as Settings does.
+     * Hidden locked collections aren't checked, so the check can't hint at one.
+     */
+    suspend fun createCollectionUnlessTaken(name: String, emoji: String, colorHex: Long): CategoryEntity? {
+        val clean = name.trim().take(28)
+        if (clean.isEmpty()) return null
+        if (observeCategories().first().any { it.name.equals(clean, ignoreCase = true) }) return null
+        return categoryDao.getById(createCollection(clean, emoji, colorHex))
+    }
+
     suspend fun getCategory(id: String) = categoryDao.getById(id)
     suspend fun deleteCategory(id: String) = categoryDao.delete(id)
 
