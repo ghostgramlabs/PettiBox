@@ -1,0 +1,95 @@
+<en-US>
+Fixed: locking or editing a collection could empty it. Your saves were never deleted, only taken out of the collection. If a collection looks empty, find its saves with Search and move them back.
+
+New: tap + New in Home or Browse to make a collection. Search for one that doesn't exist yet and you can create it right there.
+</en-US>
+<ar>
+إصلاح: كان قفل مجموعة أو تعديلها قد يُفرغها. لم تُحذف محفوظاتك، بل خرجت من المجموعة فقط. إذا بدت مجموعة فارغة، فابحث عن محفوظاتها من بحث وانقلها إليها من جديد.
+
+جديد: اضغط + جديدة في الرئيسية أو تصفّح لإنشاء مجموعة. وإذا بحثت عن مجموعة غير موجودة بعد، يمكنك إنشاؤها في المكان نفسه.
+</ar>
+<bn-BD>
+ঠিক করা হয়েছে: কালেকশন লক বা এডিট করলে সেটি খালি হয়ে যেতে পারত। আপনার সেভ মুছে যায়নি, শুধু কালেকশনের বাইরে চলে গিয়েছিল। কোনো কালেকশন খালি দেখালে খুঁজুন দিয়ে সেভগুলো খুঁজে আবার সেখানে সরিয়ে নিন।
+
+নতুন: হোম বা ব্রাউজ-এ + নতুন চেপে কালেকশন বানান। যে কালেকশন এখনও নেই সেটি খুঁজলে, সেখান থেকেই তৈরি করতে পারবেন।
+</bn-BD>
+<de-DE>
+Behoben: Eine Sammlung zu sperren oder zu bearbeiten konnte sie leeren. Deine Inhalte wurden nie gelöscht, nur aus der Sammlung genommen. Wirkt eine Sammlung leer, finde die Inhalte über Suchen und verschiebe sie zurück.
+
+Neu: Tippe in Start oder Entdecken auf + Neu, um eine Sammlung anzulegen. Suchst du eine, die es noch nicht gibt, kannst du sie direkt dort erstellen.
+</de-DE>
+<el-GR>
+Διορθώθηκε: το κλείδωμα ή η επεξεργασία μιας συλλογής μπορούσε να την αδειάσει. Οι αποθηκεύσεις σου δεν διαγράφηκαν, απλώς βγήκαν από τη συλλογή. Αν μια συλλογή φαίνεται άδεια, βρες τες με την Αναζήτηση και μετακίνησέ τες πίσω.
+
+Νέο: πάτα + Νέα στην Αρχική ή στην Περιήγηση για να φτιάξεις συλλογή. Αν αναζητήσεις μια που δεν υπάρχει ακόμη, μπορείς να τη δημιουργήσεις εκεί.
+</el-GR>
+<es-419>
+Corregido: bloquear o editar una colección podía vaciarla. Tus guardados nunca se borraron, solo salieron de la colección. Si una colección se ve vacía, búscalos con Buscar y vuelve a moverlos.
+
+Nuevo: toca + Nueva en Inicio o Explorar para crear una colección. Si buscas una que aún no existe, puedes crearla ahí mismo.
+</es-419>
+<es-ES>
+Corregido: bloquear o editar una colección podía vaciarla. Tus guardados nunca se borraron, solo salieron de la colección. Si una colección se ve vacía, búscalos con Buscar y vuelve a moverlos.
+
+Nuevo: toca + Nueva en Inicio o Explorar para crear una colección. Si buscas una que aún no existe, puedes crearla ahí mismo.
+</es-ES>
+<es-US>
+Corregido: bloquear o editar una colección podía vaciarla. Tus guardados nunca se borraron, solo salieron de la colección. Si una colección se ve vacía, búscalos con Buscar y vuelve a moverlos.
+
+Nuevo: toca + Nueva en Inicio o Explorar para crear una colección. Si buscas una que aún no existe, puedes crearla ahí mismo.
+</es-US>
+<fr-FR>
+Corrigé : verrouiller ou modifier une collection pouvait la vider. Vos enregistrements n’ont jamais été supprimés, seulement retirés de la collection. Si une collection semble vide, retrouvez-les avec Rechercher et replacez-les.
+
+Nouveau : touchez + Nouvelle dans Accueil ou Explorer pour créer une collection. Si vous cherchez une collection qui n’existe pas encore, vous pouvez la créer sur place.
+</fr-FR>
+<hi-IN>
+ठीक किया गया: कलेक्शन लॉक या एडिट करने पर वह खाली हो सकता था। आपकी सेव की गई चीज़ें डिलीट नहीं हुईं, बस कलेक्शन से बाहर हो गई थीं। अगर कोई कलेक्शन खाली दिखे, तो खोजें से उन्हें ढूँढकर वापस उसमें डालें।
+
+नया: कलेक्शन बनाने के लिए होम या ब्राउज़ में + नया दबाएँ। जो कलेक्शन अभी नहीं है उसे खोजें, तो वहीं से बना सकते हैं।
+</hi-IN>
+<id>
+Diperbaiki: mengunci atau mengedit koleksi bisa mengosongkannya. Simpanan Anda tidak pernah terhapus, hanya keluar dari koleksi. Jika koleksi tampak kosong, temukan simpanannya lewat Cari lalu pindahkan kembali.
+
+Baru: ketuk + Baru di Beranda atau Jelajah untuk membuat koleksi. Cari koleksi yang belum ada, dan Anda bisa langsung membuatnya di sana.
+</id>
+<ja-JP>
+修正：コレクションをロックまたは編集すると、中身が空になることがありました。保存したものは削除されておらず、コレクションから外れていただけです。コレクションが空に見える場合は、検索で見つけて移動し直してください。
+
+新機能：ホームまたはブラウズの「+ 新規」でコレクションを作成できます。まだないコレクションを検索すると、その場で作成できます。
+</ja-JP>
+<ml-IN>
+പരിഹരിച്ചു: ഒരു കളക്ഷൻ ലോക്ക് ചെയ്യുകയോ എഡിറ്റ് ചെയ്യുകയോ ചെയ്താൽ അത് ശൂന്യമാകാമായിരുന്നു. നിങ്ങളുടെ സേവുകൾ ഡിലീറ്റ് ആയിട്ടില്ല, കളക്ഷനിൽ നിന്ന് പുറത്തായി എന്നു മാത്രം. കളക്ഷൻ ശൂന്യമായി തോന്നിയാൽ തിരയുക ഉപയോഗിച്ച് കണ്ടെത്തി തിരികെ മാറ്റുക.
+
+പുതിയത്: ഹോമിലോ ബ്രൗസിലോ + പുതിയത് ടാപ്പ് ചെയ്ത് കളക്ഷൻ ഉണ്ടാക്കാം. ഇല്ലാത്ത കളക്ഷൻ തിരഞ്ഞാൽ അവിടെ നിന്നുതന്നെ ഉണ്ടാക്കാം.
+</ml-IN>
+<pt-BR>
+Corrigido: bloquear ou editar uma coleção podia esvaziá-la. Seus itens salvos nunca foram apagados, só saíram da coleção. Se uma coleção parecer vazia, encontre-os em Buscar e mova-os de volta.
+
+Novo: toque em + Nova em Início ou Explorar para criar uma coleção. Se você buscar uma que ainda não existe, pode criá-la ali mesmo.
+</pt-BR>
+<ru-RU>
+Исправлено: блокировка или изменение коллекции могли её опустошить. Ваши сохранения не удалялись, они лишь выпадали из коллекции. Если коллекция выглядит пустой, найдите сохранения через Поиск и переместите их обратно.
+
+Новое: нажмите «+ Новая» на Главной или в Обзоре, чтобы создать коллекцию. Если найти коллекцию, которой ещё нет, её можно создать прямо там.
+</ru-RU>
+<ta-IN>
+சரிசெய்யப்பட்டது: கலெக்ஷனைப் பூட்டினால் அல்லது திருத்தினால் அது காலியாகலாம். உங்கள் சேமிப்புகள் நீக்கப்படவில்லை, கலெக்ஷனிலிருந்து மட்டும் வெளியேறின. கலெக்ஷன் காலியாகத் தெரிந்தால், தேடல் மூலம் கண்டுபிடித்து மீண்டும் நகர்த்துங்கள்.
+
+புதியது: முகப்பு அல்லது உலாவு திரையில் + புதியது தட்டி கலெக்ஷனை உருவாக்கலாம். இல்லாத கலெக்ஷனைத் தேடினால் அங்கேயே உருவாக்கலாம்.
+</ta-IN>
+<te-IN>
+సరిచేశాం: కలెక్షన్‌ను లాక్ లేదా ఎడిట్ చేస్తే అది ఖాళీ అయ్యే అవకాశం ఉండేది. మీ సేవ్‌లు డిలీట్ కాలేదు, కలెక్షన్ నుంచి బయటకు వచ్చాయి అంతే. కలెక్షన్ ఖాళీగా కనిపిస్తే, శోధనతో వాటిని కనుగొని మళ్లీ తరలించండి.
+
+కొత్తది: హోమ్ లేదా బ్రౌజ్‌లో + కొత్తది నొక్కి కలెక్షన్ సృష్టించండి. ఇంకా లేని కలెక్షన్‌ను వెతికితే అక్కడే సృష్టించవచ్చు.
+</te-IN>
+<tr-TR>
+Düzeltildi: bir koleksiyonu kilitlemek ya da düzenlemek onu boşaltabiliyordu. Kayıtların hiç silinmedi, yalnızca koleksiyondan çıktı. Bir koleksiyon boş görünüyorsa kayıtları Ara ile bul ve geri taşı.
+
+Yeni: koleksiyon oluşturmak için Ana sayfa ya da Keşfet'te + Yeni'ye dokun. Henüz olmayan bir koleksiyonu aradığında onu orada oluşturabilirsin.
+</tr-TR>
+<vi>
+Đã sửa: khóa hoặc chỉnh sửa bộ sưu tập có thể làm nó trống. Các mục đã lưu của bạn không bị xóa, chỉ bị đưa ra khỏi bộ sưu tập. Nếu bộ sưu tập trông trống, hãy dùng Tìm kiếm để tìm và chuyển chúng về lại.
+
+Mới: chạm + Mới ở Trang chủ hoặc Khám phá để tạo bộ sưu tập. Tìm một bộ sưu tập chưa có và bạn có thể tạo ngay tại đó.
+</vi>

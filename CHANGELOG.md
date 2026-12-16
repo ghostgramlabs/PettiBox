@@ -3,6 +3,14 @@
 User-facing changes to PettiBox, newest first. Version numbers match the Google Play release
 (`versionName` in `app/build.gradle.kts`).
 
+## 2.0.19 - 2026-12-16
+
+- Fixed: locking a collection, or renaming it or changing its emoji or color, could take every
+  save out of it, leaving the collection empty. The saves were never deleted: they stayed in
+  the app, unfiled, and Search still finds them.
+- New: a "+ New" button in Home (beside Browse) and in Browse (beside Collections) creates a
+  collection. When a collection search finds nothing, Create "name" makes it with that name.
+
 ## 2.0.18 - 2026-12-01
 
 (2.0.17, build 32, was uploaded to Play but replaced by this build before release. This build
