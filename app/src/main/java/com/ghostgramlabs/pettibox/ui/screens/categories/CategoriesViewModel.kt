@@ -252,15 +252,8 @@ class CategoriesViewModel @Inject constructor(
 
     fun updateSelectedCategory(name: String, emoji: String, colorHex: Long) = viewModelScope.launch {
         val dest = _destination.value as? BrowseDestination.Category ?: return@launch
-        val category = state.value.categories.firstOrNull { it.id == dest.id } ?: return@launch
         if (name.isBlank()) return@launch
-        repo.upsertCategory(
-            category.copy(
-                name = name.trim().take(28),
-                emoji = emoji,
-                colorHex = colorHex
-            )
-        )
+        repo.updateCollection(dest.id, name, emoji, colorHex)
     }
 
     // ── Quick actions (long-press) ───────────────────────────────────────

@@ -331,12 +331,7 @@ class SettingsViewModel @Inject constructor(
         onDone: ((CategoryEntity) -> Unit)? = null
     ) = viewModelScope.launch {
         if (name.isBlank()) return@launch
-        val updated = category.copy(
-            name = name.trim().take(28),
-            emoji = emoji,
-            colorHex = colorHex
-        )
-        repo.upsertCategory(updated)
+        val updated = repo.updateCollection(category.id, name, emoji, colorHex) ?: return@launch
         onDone?.invoke(updated)
     }
 

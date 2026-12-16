@@ -304,6 +304,18 @@ class SaveRepository @Inject constructor(
     suspend fun getCategory(id: String) = categoryDao.getById(id)
     suspend fun deleteCategory(id: String) = categoryDao.delete(id)
 
+    /**
+     * Rename / re-emoji / recolour a collection. Reads the row fresh so a
+     * stale UI copy can't undo a lock or parent change made since.
+     * Returns the updated collection, or null if it no longer exists.
+     */
+    suspend fun updateCollection(id: String, name: String, emoji: String, colorHex: Long): CategoryEntity? {
+        val c = categoryDao.getById(id) ?: return null
+        val updated = c.copy(name = name.trim().take(28), emoji = emoji, colorHex = colorHex)
+        if (updated != c) categoryDao.update(updated)
+        return updated
+    }
+
     suspend fun setCategoryLocked(id: String, locked: Boolean) {
         val c = categoryDao.getById(id) ?: return
         if (c.isLocked != locked) categoryDao.update(c.copy(isLocked = locked))
