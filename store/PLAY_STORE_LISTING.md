@@ -33,9 +33,9 @@ Recommended tags to consider in Play Console:
 
 ## App Name
 
-PettiBox: Bookmark Manager
+PettiBox: Save Links for Later
 
-Character count: 26 / 30
+Character count: 30 / 30
 
 ## Short Description
 
@@ -49,13 +49,13 @@ Save links, screenshots, PDFs and notes in one private bookmark manager. PettiBo
 
 Use the Android share menu to send content to PettiBox from the apps you already use. Keep articles, videos, recipes, study material, shopping ideas and documents out of scattered chats, browser bookmarks, downloads and gallery screenshots.
 
-SAVE FOR LATER FROM ANY APP
+SAVE LINKS FOR LATER FROM ANY APP
 
 Share a link, image, screenshot, PDF or file from any Android app that supports sharing. You can also paste a link, write a quick note or pick files directly in PettiBox, or use the home-screen widget and app-icon shortcuts.
 
 READ ARTICLES OFFLINE
 
-When you save a link, PettiBox keeps a clean, readable copy of the article on your phone. Read it on a plane or the subway, even if the page later changes or disappears. Adjust the text size, and search finds words inside saved articles too.
+When you save links, PettiBox keeps a clean, readable copy of each article on your phone. Read it on a plane or the subway, even if the page later changes or disappears. Adjust the text size, and search finds words inside saved articles too.
 
 AN UNREAD LIST THAT DOESN'T GET FORGOTTEN
 

@@ -1,1 +1,1 @@
-PettiBox: Bookmark Manager
+PettiBox: Save Links for Later

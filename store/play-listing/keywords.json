@@ -1,6 +1,6 @@
 {
   "_comment": "Search terms per listing. The first is the primary term: it must be in the title or short description and appear 3-10 times in the full description. The rest only need to appear at least once. Checked by tools/store/play_listing.py check.",
-  "en-US": ["bookmark", "read later", "save links", "screenshot", "PDF", "offline", "Pocket"],
+  "en-US": ["save links", "bookmark", "read later", "screenshot", "PDF", "offline", "Pocket"],
   "es-419": ["enlace", "marcador", "guardar", "leer", "captura", "sin conexión"],
   "hi-IN": ["लिंक", "बुकमार्क", "सेव", "बाद में", "स्क्रीनशॉट", "ऑफ़लाइन"],
   "de-DE": ["Lesezeichen", "später", "Link", "Screenshot", "offline"],
