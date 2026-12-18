@@ -14,9 +14,12 @@ Manifest V3, plain ES modules, no build step.
 | `sync/engine.js` | The browser's library and sync round (storage and Drive passed in) |
 | `sync/bytes.js` | gzip and MD5 for device files |
 | `drive.js` | Google Drive calls through `chrome.identity` |
-| `background.js` | Service worker: schedule, right-click "Save to PettiBox", popup requests |
-| `popup.*` | Save this tab, search, edit, pick between versions edited on two devices |
-| `options.*` | Account, interval, this browser's name |
+| `background.js` | Service worker: schedule, right-click save page/link/selection, file cache, popup requests |
+| `popup.*` | Save this tab, quick notes, search & filters, side panel mode, edit, conflict resolution |
+| `viewer.*` | On-demand viewer & downloader for photos, PDFs, videos and files shared by phones |
+| `options.*` | Language (System + 17 languages), account, interval, this browser's name, HTML & JSON exports |
+| `i18n/*` | Runtime localization for all 17 PettiBox languages, RTL support, and localized starter collections |
+| `pack.mjs` | Zero-dependency Chrome Web Store ZIP packager (runtime files only) |
 
 ## Tests
 
@@ -61,6 +64,15 @@ key (Developer Dashboard › Package › Public key) into `manifest.json` › `k
 Chrome Extension OAuth client for the store ID in the same project. Ship as **Unlisted** until
 the app release with sync is rolled out.
 
+Build a clean store ZIP (excluding `test/`, docs, and `package.json`):
+
+```
+cd extension
+node pack.mjs --strip-key --client-id <store-oauth-client-id>
+```
+
+Or pass `--key <store-public-key>` after the first upload.
+
 The development key pair lives outside the repo, in `%USERPROFILE%\.pettibox-keys\`
 (`dev-key.pem` is the private key; never put it in this folder, or Chrome would load it with the
 extension). It's only needed to pack a `.crx` by hand; the ID comes from the public key in
@@ -68,7 +80,7 @@ extension). It's only needed to pack a `.crx` by hand; the ID comes from the pub
 
 ## What the browser doesn't do (yet)
 
-- Photos, PDFs and files: the browser shows saves that have them, but only phones download them.
+- Uploading new photos, PDFs and files from Chrome: the browser downloads and views files shared by phones (on demand in `viewer.html`), but uploading binary files originates on phones.
 - Locked collections never show here; the browser has no way to unlock them.
 - Reminders stay on phones.
-- Edge and Firefox: Edge lacks `chrome.identity.getAuthToken`, so it needs another sign-in path.
+- Edge, Brave and Firefox: `drive.js` falls back to `chrome.identity.launchWebAuthFlow` when `getAuthToken` is unsupported, which requires a Web Application OAuth client ID whose redirect URI includes `chrome.identity.getRedirectURL()`.

@@ -20,6 +20,9 @@
     }
   },
   "options_page": "options.html",
+  "side_panel": {
+    "default_path": "popup.html?mode=panel"
+  },
   "background": {
     "service_worker": "background.js",
     "type": "module"
@@ -31,7 +34,8 @@
     "alarms",
     "contextMenus",
     "activeTab",
-    "favicon"
+    "favicon",
+    "sidePanel"
   ],
   "host_permissions": [
     "https://www.googleapis.com/*",

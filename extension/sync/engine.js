@@ -91,6 +91,31 @@ export function cleanTags(names) {
 }
 
 const GONE_COPIES = 'gonecopies';
+const READ_CONCURRENCY = 4;
+
+/** Canonical JSON for key-order-independent equality checks on encoded records. */
+function canonicalJson(v) {
+  if (v === null || v === undefined) return 'null';
+  if (Array.isArray(v)) return '[' + v.map(canonicalJson).join(',') + ']';
+  if (typeof v === 'object') {
+    return '{' + Object.keys(v).sort().map((k) => JSON.stringify(k) + ':' + canonicalJson(v[k])).join(',') + '}';
+  }
+  return JSON.stringify(v);
+}
+
+/** Runs [fn] over [list] with at most [limit] in flight, returning results in order. */
+async function mapLimit(list, limit, fn) {
+  const out = new Array(list.length);
+  let next = 0;
+  async function worker() {
+    while (next < list.length) {
+      const i = next++;
+      out[i] = await fn(list[i], i);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, list.length) }, worker));
+  return out;
+}
 
 export class SyncEngine {
   constructor(store, transport, now = () => Date.now()) {
@@ -142,6 +167,8 @@ export class SyncEngine {
     m.lastSyncAt ??= 0;
     m.lastError ??= '';
     m.account ??= '';
+    m.lang ??= '';
+    m.theme ??= 'system';
     if (changed) await this.store.set({ [META]: m });
     return m;
   }
@@ -170,6 +197,29 @@ export class SyncEngine {
     });
   }
 
+  /** Records from a subset of shard numbers: Map "kind:id" -> record. */
+  async recordsInShards(shardNums) {
+    const keys = [...new Set(shardNums)].map(shardKey);
+    if (!keys.length) return new Map();
+    const got = await this.store.get(keys);
+    const out = new Map();
+    for (const key of keys) {
+      for (const [k, o] of Object.entries(got[key] ?? {})) {
+        try { out.set(k, decodeRecord(o)); } catch { /* skip a damaged entry */ }
+      }
+    }
+    return out;
+  }
+
+  /** One record by kind and id, reading only its own shard. */
+  async record(kind, id) {
+    const key = shardKey(shardOf(id));
+    const got = await this.store.get([key]);
+    const o = got[key]?.[recKey(kind, id)];
+    if (!o) return null;
+    try { return decodeRecord(o); } catch { return null; }
+  }
+
   /** Every record this browser holds: Map "kind:id" -> record. */
   async records() {
     const got = await this.store.get(SHARD_KEYS);
@@ -180,6 +230,26 @@ export class SyncEngine {
       }
     }
     return out;
+  }
+
+  /** Content hashes referenced by any live, trashed, or restorable save. */
+  async referencedFileHashes() {
+    const keep = new Set();
+    const collect = (r) => {
+      if (!r || r.kind !== KIND_ITEM) return;
+      const thumb = value(r, F.THUMB);
+      const main = value(r, F.MAIN);
+      if (thumb) keep.add(thumb);
+      if (main) keep.add(main);
+      for (const sha of Object.keys(presentFiles(r))) keep.add(sha);
+    };
+    for (const r of (await this.records()).values()) {
+      if (!isGone(r)) collect(r);
+    }
+    for (const o of Object.values(await this.goneCopies())) {
+      try { collect(decodeRecord(o)); } catch { /* ignore damaged copy */ }
+    }
+    return keep;
   }
 
   /** Writes records back, one storage key per shard touched. Returns the shards. */
@@ -308,15 +378,35 @@ export class SyncEngine {
 
   /** Saves edited on two devices that are waiting for someone to pick a version (any one device will do). */
   async needingChoice() {
-    return (await this.library()).items.filter((i) => i.conflicts.length > 0).length;
+    const recs = await this.records();
+    const locked = new Set();
+    for (const r of recs.values()) {
+      if (r.kind === KIND_COLLECTION && !isGone(r) && value(r, F.LOCKED) === true) locked.add(r.id);
+    }
+    let count = 0;
+    for (const r of recs.values()) {
+      if (r.kind !== KIND_ITEM || isGone(r) || isTrashed(r)) continue;
+      const cat = value(r, F.CAT);
+      if (cat && locked.has(cat)) continue;
+      if ([F.TITLE, F.NOTES, F.URL].some((f) => alternatives(r, f).length > 0)) count++;
+    }
+    return count;
   }
 
   /** The save holding this link, as the popup shows it (null if none, or it's in a locked collection). */
   async savedPage(url) {
     const r = await this.findByUrl(url);
     if (!r) return null;
-    const lib = await this.library({ trash: isTrashed(r) });
-    return lib.items.find((i) => i.id === r.id) ?? null;
+    const cat = value(r, F.CAT);
+    const known = new Set();
+    if (cat) {
+      const col = await this.record(KIND_COLLECTION, cat);
+      if (col && !isGone(col)) {
+        if (value(col, F.LOCKED) === true) return null;
+        known.add(cat);
+      }
+    }
+    return SyncEngine.itemView(r, known);
   }
 
   // ── Edits made in the browser ──────────────────────────────────────────
@@ -339,8 +429,7 @@ export class SyncEngine {
   async editNow(kind, id, change, create) {
     const m = await this.meta();
     const clock = new HybridClock(m.clock, this.now);
-    const recs = await this.records();
-    const current = recs.get(recKey(kind, id)) ?? null;
+    const current = await this.record(kind, id);
     // Restoring a save removed for good elsewhere: from this browser's own copy.
     const copy = current && isGone(current) ? (await this.goneCopies())[id] : null;
     let local = copy ? SyncEngine.localOf(decodeRecord(copy)) : current ? SyncEngine.localOf(current) : create;
@@ -389,6 +478,30 @@ export class SyncEngine {
       fields: {
         [F.TITLE]: title?.trim() || url, [F.URL]: url, [F.NOTES]: notes?.trim() || null, [F.OCR]: null,
         [F.META]: null, [F.CAT]: cat, [F.TYPE]: 'LINK', [F.SRC]: 'CHROME', [F.FAV]: false, [F.PIN]: false,
+        [F.ARCH]: false, [F.REMIND]: null, [F.OPENED]: null, [F.TRASH]: null, [F.MAIN]: null,
+      },
+      tags: tagMap, files: {},
+    });
+    return { id, existed: false };
+  }
+
+  /** Saves a standalone note (or clipped selection) from Chrome. */
+  saveNote(args) {
+    return this.exclusive(() => this.saveNoteNow(args));
+  }
+
+  async saveNoteNow({ title, notes = '', cat = null, tags = [], url = null }) {
+    const text = String(notes ?? '').trim();
+    const heading = String(title ?? '').trim() || text.split(/\r?\n/)[0].slice(0, 80) || 'Note';
+    const id = randomHex(16);
+    const now = this.now();
+    const tagMap = {};
+    for (const t of cleanTags(tags)) tagMap[t.toLowerCase()] ??= t;
+    await this.editNow(KIND_ITEM, id, (l) => l, {
+      kind: KIND_ITEM, id, created: now,
+      fields: {
+        [F.TITLE]: heading, [F.URL]: url?.trim() || null, [F.NOTES]: text || null, [F.OCR]: null,
+        [F.META]: null, [F.CAT]: cat, [F.TYPE]: 'NOTE', [F.SRC]: 'CHROME', [F.FAV]: false, [F.PIN]: false,
         [F.ARCH]: false, [F.REMIND]: null, [F.OPENED]: null, [F.TRASH]: null, [F.MAIN]: null,
       },
       tags: tagMap, files: {},
@@ -455,7 +568,7 @@ export class SyncEngine {
   async keepShownNow(id, field) {
     const m = await this.meta();
     const clock = new HybridClock(m.clock, this.now);
-    const r = (await this.records()).get(recKey(KIND_ITEM, id));
+    const r = await this.record(KIND_ITEM, id);
     if (!r || alternatives(r, field).length === 0) return;
     const next = Write.field(r, field, value(r, field), { dev: m.deviceId, ts: clock.next() });
     const shards = await this.putRecords([next], m);
@@ -512,18 +625,24 @@ export class SyncEngine {
       const newSeen = { ...m.seenMd5 };
       let damaged = 0;
       let newer = 0;
+      const toRead = [];
       for (const f of files) {
         const dev = deviceOf(f.name);
         if (!dev) continue;
         if (dev === m.deviceId) { ours[f.name] = f.id; continue; }
         if (f.md5 && m.seenMd5[f.name] === f.md5) continue;
-        let shard;
+        toRead.push({ f, dev });
+      }
+      const fetched = await mapLimit(toRead, READ_CONCURRENCY, async ({ f, dev }) => {
         try {
-          shard = decodeShard(await session.read(f), now);
+          return { f, dev, shard: decodeShard(await session.read(f), now) };
         } catch (e) {
-          if (e instanceof SyncFormatError) { damaged++; continue; }
+          if (e instanceof SyncFormatError) return { f, dev, damaged: true };
           throw e;
         }
+      });
+      for (const { f, dev, shard, damaged: isDamaged } of fetched) {
+        if (isDamaged) { damaged++; continue; }
         if (!shard) { newer++; continue; } // newer format: leave it for a newer version
         if (shard.device !== dev || shard.shard !== shardOfName(f.name)) { damaged++; continue; }
         // Every record must be in the file its id belongs to.
@@ -557,7 +676,7 @@ export class SyncEngine {
             userDotsOf(merged, m.deviceId).some((d) => !coversDot(merged.gone, d))) {
           merged = SyncEngine.refill(merged, SyncEngine.localOf(cur), { dev: m.deviceId, ts: clock.next() });
         }
-        if (cur && JSON.stringify(encodeRecord(merged)) === JSON.stringify(encodeRecord(cur))) continue;
+        if (cur && canonicalJson(encodeRecord(merged)) === canonicalJson(encodeRecord(cur))) continue;
         if (cur && onShelf(cur) && !onShelf(merged)) removals.push([cur, merged]);
         changed.push(merged);
       }
@@ -606,6 +725,7 @@ export class SyncEngine {
       // removed for good here too, as on the phones.
       m.goneAt ??= {};
       const copies = await this.goneCopies();
+      let copiesDirty = false;
       for (const r of changed) {
         const cur = mine.get(recKey(r.kind, r.id));
         if (r.kind === KIND_ITEM && cur && !isGone(cur) && !isTrashed(cur) && isGone(r)) {
@@ -613,21 +733,26 @@ export class SyncEngine {
           // Kept here for the 30 days, as a phone keeps its own copy: the
           // synced marker may be stripped of the save's content meanwhile.
           copies[r.id] = encodeRecord(cur);
+          copiesDirty = true;
         }
       }
       const cutoff = this.now() - GONE_KEEP_MS;
       for (const [id, at] of Object.entries(m.goneAt)) {
-        if (at <= cutoff) { delete m.goneAt[id]; delete copies[id]; }
+        if (at <= cutoff) {
+          delete m.goneAt[id];
+          if (id in copies) { delete copies[id]; copiesDirty = true; }
+        }
       }
-      await this.store.set({ [GONE_COPIES]: copies });
+      if (copiesDirty) await this.store.set({ [GONE_COPIES]: copies });
       if (changed.length) {
         const shards = await this.putRecords(changed, m);
         m.dirty = [...new Set([...m.dirty, ...shards])];
+        for (const r of changed) mine.set(recKey(r.kind, r.id), r);
       }
 
       // The same link saved here and on another device before they synced:
       // fold the newer save into the older, as the phones do.
-      const plan = foldPlan([...(await this.records()).values()], urlKey);
+      const plan = foldPlan([...mine.values()], urlKey);
       if (plan.length) {
         const folded = [];
         for (const [keep0, others] of plan) {
@@ -660,6 +785,17 @@ export class SyncEngine {
       return { ok: true, received: changed.length, sent, damaged };
     } catch (e) {
       if (e?.status === 401) return this.fail(m, 'Sign in to Google again to sync', false, 'signin');
+      if (e?.status === 403) {
+        if (e.reason === 'storageQuotaExceeded') {
+          return this.fail(m, 'Your Google Drive storage is full. Free up space to resume syncing.', false);
+        }
+        if (e.reason === 'insufficientPermissions' || e.reason === 'insufficientFilePermissions' || e.reason === 'authError') {
+          return this.fail(m, 'Sign in to Google again to grant Drive access', false, 'signin');
+        }
+        if (e.reason === 'rateLimitExceeded' || e.reason === 'userRateLimitExceeded') {
+          return this.fail(m, 'Google Drive is busy; trying again soon', true);
+        }
+      }
       const transient = !e?.status || e.status === 403 || e.status === 429 || e.status >= 500;
       return this.fail(m, e?.status ? `Google Drive had a problem (${e.status})` : 'Couldn\'t reach Google Drive', transient);
     }
@@ -672,12 +808,14 @@ export class SyncEngine {
    * files from another epoch, which covers the moment between check and send.
    */
   async upload(session, m, ours, now) {
+    const dirty = [...m.dirty].sort((a, b) => a - b);
+    if (!dirty.length) return 0;
     let sent = 0;
-    const all = await this.records();
-    for (const n of [...m.dirty].sort((a, b) => a - b)) {
+    const held = await this.recordsInShards(dirty);
+    for (const n of dirty) {
       const marker = (await session.resetMarker?.()) ?? '';
       if (marker !== (m.knownReset ?? '')) return -1;
-      const recs = [...all.values()].filter((r) => shardOf(r.id) === n);
+      const recs = [...held.values()].filter((r) => shardOf(r.id) === n);
       const name = shardName(m.deviceId, n);
       await session.write(name, encodeShard(m.deviceId, m.deviceName, n, now, recs, m.knownReset ?? ''), ours[name] ?? null);
       m.dirty = m.dirty.filter((x) => x !== n);

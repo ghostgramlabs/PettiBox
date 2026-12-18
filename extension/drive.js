@@ -13,28 +13,101 @@ const SYNC = 'Sync';
 const LEGACY_SYNC = 'PettiBox Sync'; // older versions kept it at the top of My Drive
 const FOLDER_MIME = 'application/vnd.google-apps.folder';
 
+const HEX_SHA = /^[0-9a-f]{1,64}$/i;
+const escapeQuery = (s) => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
 export class DriveError extends Error {
-  constructor(status, message) {
+  constructor(status, message, reason = null) {
     super(message);
     this.status = status;
+    this.reason = reason;
   }
+}
+
+// Fallback OAuth token cache for Chromium forks (Edge, Brave, Arc) that lack
+// chrome.identity.getAuthToken and use launchWebAuthFlow instead.
+const WEB_AUTH_KEY = 'webAuthToken';
+let webAuthCache = null; // { token, expiresAt }
+
+async function loadWebAuthToken() {
+  if (webAuthCache && webAuthCache.expiresAt > Date.now() + 60_000) return webAuthCache.token;
+  const got = await chrome.storage?.session?.get?.([WEB_AUTH_KEY]).catch(() => null);
+  const saved = got?.[WEB_AUTH_KEY];
+  if (saved?.token && saved.expiresAt > Date.now() + 60_000) {
+    webAuthCache = saved;
+    return saved.token;
+  }
+  webAuthCache = null;
+  return null;
+}
+
+async function clearWebAuthToken() {
+  webAuthCache = null;
+  await chrome.storage?.session?.remove?.([WEB_AUTH_KEY]).catch(() => {});
+}
+
+async function getTokenViaWebAuthFlow(interactive) {
+  const cached = await loadWebAuthToken();
+  if (cached) return cached;
+  if (!interactive || typeof chrome.identity?.launchWebAuthFlow !== 'function') return null;
+  const manifest = chrome.runtime?.getManifest?.();
+  const clientId = manifest?.oauth2?.client_id;
+  const scopes = (manifest?.oauth2?.scopes ?? ['https://www.googleapis.com/auth/drive.file']).join(' ');
+  if (!clientId) throw new Error('Google sign-in is not configured for this browser');
+  const redirectUri = chrome.identity.getRedirectURL();
+  const state = crypto.randomUUID();
+  const authUrl = new URL('https://accounts.google.com/o/oauth2/v2/auth');
+  authUrl.searchParams.set('client_id', clientId);
+  authUrl.searchParams.set('redirect_uri', redirectUri);
+  authUrl.searchParams.set('response_type', 'token');
+  authUrl.searchParams.set('scope', scopes);
+  authUrl.searchParams.set('prompt', 'select_account');
+  authUrl.searchParams.set('state', state);
+  const redirected = await chrome.identity.launchWebAuthFlow({ url: authUrl.toString(), interactive: true });
+  if (!redirected) return null;
+  const hash = new URLSearchParams(new URL(redirected).hash.slice(1));
+  if (hash.get('state') !== state) throw new Error('Google sign-in failed: mismatched state');
+  const token = hash.get('access_token');
+  const expiresIn = Number(hash.get('expires_in') || 3600);
+  if (!token) throw new Error('Google sign-in failed: no access token returned');
+  webAuthCache = { token, expiresAt: Date.now() + Math.max(60, expiresIn - 60) * 1000 };
+  await chrome.storage?.session?.set?.({ [WEB_AUTH_KEY]: webAuthCache }).catch(() => {});
+  return token;
 }
 
 /** An access token, or null when the user has to sign in (interactive shows Google's sheet). */
 export async function getToken(interactive) {
+  if (typeof chrome.identity?.getAuthToken !== 'function') {
+    try {
+      return await getTokenViaWebAuthFlow(interactive);
+    } catch (e) {
+      if (interactive) throw new Error(`Google sign-in failed: ${e?.message ?? e}`);
+      return null;
+    }
+  }
   try {
     const result = await chrome.identity.getAuthToken({ interactive });
     return (typeof result === 'string' ? result : result?.token) || null;
   } catch (e) {
+    if (/not supported|unsupported/i.test(String(e?.message ?? ''))) {
+      try {
+        return await getTokenViaWebAuthFlow(interactive);
+      } catch (webErr) {
+        if (interactive) throw new Error(`Google sign-in failed: ${webErr?.message ?? webErr}`);
+        return null;
+      }
+    }
     if (interactive) throw new Error(`Google sign-in failed: ${e?.message ?? e}`);
     return null;
   }
 }
 
 export async function signOut() {
+  known = null;
   const token = await getToken(false);
+  await clearWebAuthToken();
   if (!token) return;
-  await chrome.identity.removeCachedAuthToken({ token });
+  await chrome.identity?.removeCachedAuthToken?.({ token }).catch(() => {});
   // Also revoke, so the next sign-in can pick a different account.
   await fetch(`https://oauth2.googleapis.com/revoke?token=${encodeURIComponent(token)}`, { method: 'POST' }).catch(() => {});
 }
@@ -49,7 +122,8 @@ const TRANSFER_TIMEOUT_MS = 120_000;
  * a reply that stalls half-way fails (and is retried) instead of holding the
  * sync queue. A body nobody reads is released when the limit passes.
  */
-async function call(token, url, init = {}) {
+async function call(auth, url, init = {}, retried = false) {
+  const token = typeof auth === 'string' ? auth : auth.token;
   const transfer = url.includes('alt=media') || url.startsWith(UPLOAD);
   const controller = new AbortController();
   let timedOut = false;
@@ -73,12 +147,28 @@ async function call(token, url, init = {}) {
     throw new DriveError(0, timedOut || controller.signal.aborted ? 'Google Drive took too long to answer' : 'network error');
   }
   if (res.status === 401) {
-    // A stale cached token: drop it so the next attempt gets a fresh one.
-    await chrome.identity.removeCachedAuthToken({ token }).catch(() => {});
+    // A stale cached token: drop it and silently fetch a fresh one once
+    // before asking the user to sign in again.
+    await chrome.identity?.removeCachedAuthToken?.({ token }).catch(() => {});
+    await clearWebAuthToken();
+    if (!retried && typeof auth === 'object') {
+      clearTimeout(timer);
+      const fresh = await getToken(false);
+      if (fresh) {
+        auth.token = fresh;
+        if (known && known.token === token) known = null;
+        return call(auth, url, init, true);
+      }
+    }
   }
   if (!res.ok) {
+    let reason = null;
+    try {
+      const errBody = await Promise.race([res.json(), expired]);
+      reason = errBody?.error?.errors?.[0]?.reason ?? errBody?.error?.status ?? null;
+    } catch { /* ignore non-JSON error body */ }
     clearTimeout(timer);
-    throw new DriveError(res.status, `Drive request failed (${res.status})`);
+    throw new DriveError(res.status, `Drive request failed (${res.status})`, reason);
   }
   const body = (read) => async () => {
     try {
@@ -123,7 +213,7 @@ async function folders(token, query) {
 }
 
 const named = (name, parent) =>
-  `name = '${name}' and mimeType = '${FOLDER_MIME}' and trashed = false` + (parent ? ` and '${parent}' in parents` : '');
+  `name = '${escapeQuery(name)}' and mimeType = '${FOLDER_MIME}' and trashed = false` + (parent ? ` and '${escapeQuery(parent)}' in parents` : '');
 
 async function move(token, id, { to, from = [], name }) {
   const params = `addParents=${q(to)}` + (from.length ? `&removeParents=${q(from.join(','))}` : '') + '&fields=id';
@@ -239,14 +329,18 @@ async function stillInUse(token, id) {
 /** The SyncTransport the engine uses. */
 export const driveTransport = {
   async open() {
-    const token = await getToken(false);
-    if (!token) return null;
+    const initial = await getToken(false);
+    if (!initial) return null;
+    const token = { token: initial };
     // Found (and duplicates merged) only when first needed, after the
     // engine has checked whose Drive this is.
     let checked = false;
     const folder = async () => {
       if (!checked) {
-        if (known?.token !== token || !(await stillInUse(token, known.id))) known = { token, id: await syncFolder(token) };
+        if (known?.token !== token.token || !(await stillInUse(token, known.id))) {
+          const id = await syncFolder(token);
+          known = { token: token.token, id };
+        }
         checked = true;
       }
       return known.id;
@@ -319,14 +413,16 @@ export const driveTransport = {
        * needs it: taken back out into the files folder. Null if there's none.
        */
       async restoreFile(sha) {
+        if (!HEX_SHA.test(String(sha ?? ''))) return null;
+        const cleanSha = String(sha).toLowerCase();
         const lookup = async (query) => {
           const body = await (await call(token, `${API}/files?q=${q(query)}&fields=${q('files(id,name,parents,size,mimeType)')}`)).json();
-          return (body.files ?? []).find((x) => x.name.split('.')[0] === sha) ?? null;
+          return (body.files ?? []).find((x) => x.name.split('.')[0] === cleanSha) ?? null;
         };
         // In files-removed, waiting out its last 30 days; or in Drive's trash (older phones).
         const removed = await findFolder(token, 'files-removed', await folder());
-        const f = (removed && await lookup(`name contains '${sha}' and trashed = false and '${removed}' in parents`))
-          ?? await lookup(`name contains '${sha}' and trashed = true`);
+        const f = (removed && await lookup(`name contains '${cleanSha}' and trashed = false and '${removed}' in parents`))
+          ?? await lookup(`name contains '${cleanSha}' and trashed = true`);
         if (!f) return null;
         const files = await settle(token, await folders(token, named('files', await folder())), 'files', await folder())
           ?? (await createFolder(token, 'files', await folder()), await findFolder(token, 'files', await folder()));
