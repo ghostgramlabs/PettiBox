@@ -15,6 +15,7 @@ import com.ghostgramlabs.pettibox.data.reminders.ReminderScheduler
 import com.ghostgramlabs.pettibox.data.repository.SaveRepository
 import com.ghostgramlabs.pettibox.data.util.LocalBackupStore
 import com.ghostgramlabs.pettibox.domain.model.SourceApp
+import com.ghostgramlabs.pettibox.ui.components.NewCollection
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -170,6 +171,11 @@ class HomeViewModel @Inject constructor(
             backupRestoreCandidate = backupCandidate
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeState())
+
+    /** The Home "+ New" chip. [onResult] gets null when the name is taken. */
+    fun createCollection(nc: NewCollection, onResult: (CategoryEntity?) -> Unit) = viewModelScope.launch {
+        onResult(repo.createCollectionUnlessTaken(nc.name, nc.emoji, nc.colorHex))
+    }
 
     fun toggleFavorite(item: SaveItemEntity) = viewModelScope.launch {
         repo.setFavorite(item.id, !item.isFavorite)

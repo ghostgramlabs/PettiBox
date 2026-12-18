@@ -3,6 +3,27 @@
 User-facing changes to PettiBox, newest first. Version numbers match the Google Play release
 (`versionName` in `app/build.gradle.kts`).
 
+## 2.0.19 - 2026-12-16
+
+- Fixed: locking a collection, or renaming it or changing its emoji or color, could take every
+  save out of it, leaving the collection empty. The saves were never deleted: they stayed in
+  the app, unfiled, and Search still finds them.
+- New: a "+ New" button in Home (beside Browse) and in Browse (beside Collections) creates a
+  collection. When a collection search finds nothing, Create "name" makes it with that name.
+
+## 2.0.18 - 2026-12-01
+
+(2.0.17, build 32, was uploaded to Play but replaced by this build before release. This build
+also uses "Paramètres" for Settings in the French Open with hint.)
+
+- Open with: when a saved link can open in an app made for that site, like a Reddit link and
+  the Reddit app, PettiBox asks which app to use and remembers it for that website. Links that
+  only a browser can open still go to your default browser.
+- Opening an attached file in another app remembers your pick for that file type, instead of
+  asking every time.
+- Long-press Open original to pick a different app. Settings > Open with lists each remembered
+  choice, and Forget makes PettiBox ask again. Choices stay on this phone.
+
 ## 2.0.16 - 2026-11-22
 
 (2.0.15, build 30, was uploaded to Play but replaced by this build before release.)

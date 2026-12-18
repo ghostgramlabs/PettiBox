@@ -101,7 +101,9 @@ import com.ghostgramlabs.pettibox.ui.components.ReminderPickerSheet
 import com.ghostgramlabs.pettibox.ui.components.SaveCard
 import com.ghostgramlabs.pettibox.ui.components.ScreenHeading
 import com.ghostgramlabs.pettibox.ui.components.rememberNotificationPermissionRequester
+import com.ghostgramlabs.pettibox.ui.components.CreateCollectionDialog
 import com.ghostgramlabs.pettibox.ui.components.EditCollectionDialog
+import com.ghostgramlabs.pettibox.ui.components.NewCollectionChip
 import com.ghostgramlabs.pettibox.ui.components.toLongHex
 import com.ghostgramlabs.pettibox.ui.lock.AppLockSession
 import kotlinx.coroutines.launch
@@ -160,6 +162,26 @@ fun CategoriesScreen(
         if (destination is BrowseDestination.Category && selectedCategory == null && state.categoriesLoaded) {
             viewModel.navigate(BrowseDestination.Grid)
         }
+    }
+
+    // "+ New" from the grid; null = closed, else the name to start with.
+    var createCollectionName by remember { mutableStateOf<String?>(null) }
+    createCollectionName?.let { initial ->
+        CreateCollectionDialog(
+            initialName = initial,
+            onCreate = { nc ->
+                createCollectionName = null
+                viewModel.createCollection(nc) { created ->
+                    scope.launch {
+                        snackbarHostState.showSnackbar(
+                            if (created != null) ctx.getString(R.string.settings_created, created.emoji, created.name)
+                            else ctx.getString(R.string.settings_collection_named_already_exists, nc.name.trim())
+                        )
+                    }
+                }
+            },
+            onDismiss = { createCollectionName = null }
+        )
     }
 
     if (showEditCategory && selectedCategory != null) {
@@ -321,6 +343,7 @@ fun CategoriesScreen(
                     onOpenTags = { viewModel.navigate(BrowseDestination.TagList) },
                     onOpenUnread = { viewModel.navigate(BrowseDestination.Unread) },
                     onOpenTrash = { viewModel.navigate(BrowseDestination.Trash) },
+                    onNewCollection = { name -> createCollectionName = name },
                     onToggleLockedCollections = {
                         if (state.collectionsUnlocked) AppLockSession.lockCollections()
                         else unlockCollections()
@@ -418,6 +441,7 @@ private fun BrowseGrid(
     onOpenTags: () -> Unit,
     onOpenUnread: () -> Unit,
     onOpenTrash: () -> Unit,
+    onNewCollection: (initialName: String) -> Unit,
     onToggleLockedCollections: () -> Unit
 ) {
     var collectionQuery by remember { mutableStateOf("") }
@@ -500,12 +524,18 @@ private fun BrowseGrid(
                     )
                 )
                 Spacer(Modifier.height(20.dp))
-                Text(
-                    stringResource(R.string.settings_collections),
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
-                    color = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.padding(start = 4.dp, bottom = 8.dp)
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth().padding(start = 4.dp, bottom = 8.dp)
+                ) {
+                    Text(
+                        stringResource(R.string.settings_collections),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
+                        color = MaterialTheme.colorScheme.onBackground,
+                        modifier = Modifier.weight(1f)
+                    )
+                    NewCollectionChip(onClick = { onNewCollection("") })
+                }
                 CollectionFinder(
                     query = collectionQuery,
                     onQueryChange = { collectionQuery = it },
@@ -547,12 +577,18 @@ private fun BrowseGrid(
         }
         if (visibleCategories.isEmpty() && collectionQuery.isNotBlank()) {
             item(span = StaggeredGridItemSpan.FullLine) {
-                Text(
-                    stringResource(R.string.home_no_collection_matches, collectionQuery),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 12.dp)
-                )
+                Column(Modifier.padding(horizontal = 4.dp, vertical = 12.dp)) {
+                    Text(
+                        stringResource(R.string.home_no_collection_matches, collectionQuery),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    NewCollectionChip(
+                        label = stringResource(R.string.save_create, collectionQuery.trim().take(28)),
+                        onClick = { onNewCollection(collectionQuery.trim()) }
+                    )
+                }
             }
         }
     }

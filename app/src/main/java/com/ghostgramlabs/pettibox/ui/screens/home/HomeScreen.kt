@@ -114,6 +114,8 @@ import com.ghostgramlabs.pettibox.ui.components.ReminderPickerSheet
 import com.ghostgramlabs.pettibox.ui.components.rememberNotificationPermissionRequester
 import com.ghostgramlabs.pettibox.ui.components.SaveCard
 import com.ghostgramlabs.pettibox.ui.components.ScreenHeading
+import com.ghostgramlabs.pettibox.ui.components.CreateCollectionDialog
+import com.ghostgramlabs.pettibox.ui.components.NewCollectionChip
 import com.ghostgramlabs.pettibox.ui.components.SectionHeader
 import com.ghostgramlabs.pettibox.data.preferences.RatingPreferences
 import com.ghostgramlabs.pettibox.ui.nav.AppLaunch
@@ -161,6 +163,26 @@ fun HomeScreen(
                     category.emoji.contains(query)
             }
         }
+    }
+    // "+ New" in the collection strip; null = closed, else the name to start with.
+    var createCollectionName by remember { mutableStateOf<String?>(null) }
+    createCollectionName?.let { initial ->
+        CreateCollectionDialog(
+            initialName = initial,
+            onCreate = { nc ->
+                createCollectionName = null
+                viewModel.createCollection(nc) { created ->
+                    if (created != null) collectionQuery = ""
+                    scope.launch {
+                        snackbarHostState.showSnackbar(
+                            if (created != null) ctx.getString(R.string.settings_created, created.emoji, created.name)
+                            else ctx.getString(R.string.settings_collection_named_already_exists, nc.name.trim())
+                        )
+                    }
+                }
+            },
+            onDismiss = { createCollectionName = null }
+        )
     }
 
     // Routing state for the manual-add flow. The chooser sheet sets one of
@@ -598,12 +620,12 @@ fun HomeScreen(
                     }
                     Spacer(Modifier.height(24.dp))
                     if (state.categories.isNotEmpty()) {
-                        // No "See all" trailing — Browse is one tap away in
-                        // the bottom nav already; the link was duplicate
-                        // navigation cluttering the header.
+                        // No "See all" here (Browse is in the bottom nav); the
+                        // trailing slot is "+ New", a quick way to add a collection.
                         SectionHeader(
                             stringResource(R.string.home_browse),
-                            subtitle = stringResource(R.string.home_tap_vibe_explore)
+                            subtitle = stringResource(R.string.home_tap_vibe_explore),
+                            trailing = { NewCollectionChip(onClick = { createCollectionName = "" }) }
                         )
                         Spacer(Modifier.height(12.dp))
                         if (state.categories.size > 8) {
@@ -625,6 +647,12 @@ fun HomeScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
                             )
+                            Box(Modifier.padding(start = 20.dp, top = 4.dp)) {
+                                NewCollectionChip(
+                                    label = stringResource(R.string.save_create, collectionQuery.trim().take(28)),
+                                    onClick = { createCollectionName = collectionQuery.trim() }
+                                )
+                            }
                         }
                         Spacer(Modifier.height(24.dp))
                     }

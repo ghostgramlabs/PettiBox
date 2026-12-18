@@ -1,0 +1,133 @@
+<en-US>
+Open links in the right app. If you save a Reddit link and have the Reddit app, PettiBox now asks which app to use and remembers your choice for that website. Links that only open in a browser still go to your browser.
+
+Files remember too: an attached PDF or document opens in the app you picked for that file type.
+
+Long-press Open original to pick again. See or forget your choices in Settings › Open with.
+</en-US>
+<ar>
+افتح الروابط في التطبيق المناسب. إذا حفظت رابطًا من Reddit وكان تطبيق Reddit مثبتًا، يسألك PettiBox الآن أي تطبيق تريد ويتذكر اختيارك لهذا الموقع. الروابط التي لا تُفتح إلا في المتصفح تظل تُفتح في متصفحك.
+
+والملفات أيضًا: يُفتح ملف PDF أو المستند المرفق في التطبيق الذي اخترته لهذا النوع من الملفات.
+
+اضغط مطولًا على «فتح الأصل» لتختار من جديد. راجع اختياراتك أو احذفها من الإعدادات › فتح باستخدام.
+</ar>
+<bn-BD>
+লিংক খুলুন ঠিক অ্যাপে। Reddit লিংক সেভ করলে আর Reddit অ্যাপ থাকলে, PettiBox এখন জিজ্ঞেস করে কোন অ্যাপে খুলবেন, আর সেই ওয়েবসাইটের জন্য আপনার পছন্দ মনে রাখে। যে লিংক শুধু ব্রাউজারে খোলে, সেগুলো আগের মতো ব্রাউজারেই খুলবে।
+
+ফাইলও মনে রাখে: সংযুক্ত PDF বা ডকুমেন্ট সেই ধরনের ফাইলের জন্য আপনার বাছাই করা অ্যাপে খোলে।
+
+আবার বাছতে "মূল পেজ খুলুন" চেপে ধরে রাখুন। সেটিংস › এটি দিয়ে খুলুন-এ আপনার পছন্দগুলো দেখুন বা ভুলে যান।
+</bn-BD>
+<de-DE>
+Links in der richtigen App öffnen. Wenn du einen Reddit-Link speicherst und die Reddit-App hast, fragt PettiBox jetzt, welche App es sein soll, und merkt sich die Wahl für diese Website. Links, die nur ein Browser öffnen kann, gehen weiter an deinen Browser.
+
+Auch Dateien: Ein angehängtes PDF oder Dokument öffnet sich in der App, die du für diesen Dateityp gewählt hast.
+
+Halte „Original öffnen“ gedrückt, um neu zu wählen. Deine Auswahl findest du unter Einstellungen › Öffnen mit.
+</de-DE>
+<el-GR>
+Άνοιξε τους συνδέσμους στη σωστή εφαρμογή. Αν αποθηκεύσεις έναν σύνδεσμο Reddit και έχεις την εφαρμογή Reddit, το PettiBox ρωτά πλέον ποια εφαρμογή θέλεις και θυμάται την επιλογή σου για αυτόν τον ιστότοπο. Οι υπόλοιποι σύνδεσμοι ανοίγουν όπως πριν στο πρόγραμμα περιήγησης.
+
+Και τα αρχεία: ένα συνημμένο PDF ή έγγραφο ανοίγει με την εφαρμογή που διάλεξες για αυτόν τον τύπο.
+
+Πάτα παρατεταμένα το «Άνοιγμα πρωτοτύπου» για νέα επιλογή. Δες ή ξέχασε τις επιλογές σου στις Ρυθμίσεις › Άνοιγμα με.
+</el-GR>
+<es-419>
+Abre los enlaces en la app correcta. Si guardas un enlace de Reddit y tienes la app de Reddit, PettiBox ahora te pregunta qué app usar y recuerda tu elección para ese sitio. Los enlaces que solo abre un navegador siguen yendo a tu navegador.
+
+Los archivos también: un PDF o documento adjunto se abre con la app que elegiste para ese tipo de archivo.
+
+Mantén pulsado Abrir original para elegir otra vez. Revisa u olvida tus elecciones en Ajustes › Abrir con.
+</es-419>
+<es-ES>
+Abre los enlaces en la app correcta. Si guardas un enlace de Reddit y tienes la app de Reddit, PettiBox ahora te pregunta qué app usar y recuerda tu elección para ese sitio. Los enlaces que solo abre un navegador siguen yendo a tu navegador.
+
+Los archivos también: un PDF o documento adjunto se abre con la app que elegiste para ese tipo de archivo.
+
+Mantén pulsado Abrir original para elegir otra vez. Revisa u olvida tus elecciones en Ajustes › Abrir con.
+</es-ES>
+<es-US>
+Abre los enlaces en la app correcta. Si guardas un enlace de Reddit y tienes la app de Reddit, PettiBox ahora te pregunta qué app usar y recuerda tu elección para ese sitio. Los enlaces que solo abre un navegador siguen yendo a tu navegador.
+
+Los archivos también: un PDF o documento adjunto se abre con la app que elegiste para ese tipo de archivo.
+
+Mantén pulsado Abrir original para elegir otra vez. Revisa u olvida tus elecciones en Ajustes › Abrir con.
+</es-US>
+<fr-FR>
+Ouvrez les liens dans la bonne appli. Si vous enregistrez un lien Reddit et avez l’appli Reddit, PettiBox vous demande maintenant quelle appli utiliser et retient votre choix pour ce site. Les autres liens s’ouvrent toujours dans votre navigateur.
+
+Les fichiers aussi : un PDF ou un document joint s’ouvre dans l’appli choisie pour ce type de fichier.
+
+Appuyez longuement sur Ouvrir l’original pour choisir à nouveau. Retrouvez ou oubliez vos choix dans Paramètres › Ouvrir avec.
+</fr-FR>
+<hi-IN>
+लिंक सही ऐप में खोलें। अगर आप Reddit लिंक सेव करते हैं और आपके पास Reddit ऐप है, तो PettiBox अब पूछता है कि किस ऐप में खोलें, और उस वेबसाइट के लिए आपकी पसंद याद रखता है। जो लिंक सिर्फ़ ब्राउज़र में खुलते हैं, वे पहले की तरह ब्राउज़र में ही खुलेंगे।
+
+फ़ाइलें भी: अटैच की गई PDF या डॉक्यूमेंट उस तरह की फ़ाइल के लिए चुने गए ऐप में खुलती है।
+
+दोबारा चुनने के लिए "मूल पेज खोलें" को दबाकर रखें। अपनी पसंद सेटिंग › इससे खोलें में देखें या भूल जाएँ।
+</hi-IN>
+<id>
+Buka link di aplikasi yang tepat. Jika Anda menyimpan link Reddit dan punya aplikasi Reddit, PettiBox sekarang bertanya aplikasi mana yang dipakai dan mengingat pilihan Anda untuk situs itu. Link yang hanya bisa dibuka browser tetap dibuka di browser Anda.
+
+File juga: PDF atau dokumen lampiran terbuka di aplikasi yang Anda pilih untuk jenis file itu.
+
+Tekan lama Buka aslinya untuk memilih lagi. Lihat atau lupakan pilihan Anda di Setelan › Buka dengan.
+</id>
+<ja-JP>
+リンクを最適なアプリで開けるようになりました。Reddit のリンクを保存していて Reddit アプリが入っている場合、PettiBox がどのアプリで開くかを尋ね、そのサイトについて選択を記憶します。ブラウザでしか開けないリンクは、これまでどおりブラウザで開きます。
+
+ファイルも同様です。添付の PDF や文書は、その種類のファイル用に選んだアプリで開きます。
+
+選び直すには「元のページを開く」を長押しします。選択の確認や削除は 設定 › 開くアプリ から。
+</ja-JP>
+<ml-IN>
+ലിങ്കുകൾ ശരിയായ ആപ്പിൽ തുറക്കൂ. ഒരു Reddit ലിങ്ക് സേവ് ചെയ്യുകയും Reddit ആപ്പ് ഉണ്ടാവുകയും ചെയ്താൽ, ഏത് ആപ്പിൽ തുറക്കണമെന്ന് PettiBox ഇപ്പോൾ ചോദിക്കുകയും ആ വെബ്സൈറ്റിനായി നിങ്ങളുടെ തിരഞ്ഞെടുപ്പ് ഓർത്തുവയ്ക്കുകയും ചെയ്യും. മറ്റ് ലിങ്കുകൾ മുമ്പത്തെപ്പോലെ ബ്രൗസറിൽ തുറക്കും.
+
+ഫയലുകളും: അറ്റാച്ച് ചെയ്ത PDF അല്ലെങ്കിൽ ഡോക്യുമെന്റ് ആ തരം ഫയലിനായി നിങ്ങൾ തിരഞ്ഞെടുത്ത ആപ്പിൽ തുറക്കും.
+
+വീണ്ടും തിരഞ്ഞെടുക്കാൻ "യഥാർത്ഥ പേജ് തുറക്കുക" അമർത്തിപ്പിടിക്കുക. തിരഞ്ഞെടുപ്പുകൾ: ക്രമീകരണം › ഇതുപയോഗിച്ച് തുറക്കുക.
+</ml-IN>
+<pt-BR>
+Abra links no app certo. Se você salvar um link do Reddit e tiver o app do Reddit, o PettiBox agora pergunta qual app usar e lembra sua escolha para esse site. Links que só um navegador abre continuam indo para o seu navegador.
+
+Arquivos também: um PDF ou documento anexado abre no app que você escolheu para esse tipo de arquivo.
+
+Toque e segure Abrir original para escolher de novo. Veja ou esqueça suas escolhas em Configurações › Abrir com.
+</pt-BR>
+<ru-RU>
+Ссылки открываются в нужном приложении. Если вы сохранили ссылку Reddit и у вас есть приложение Reddit, PettiBox теперь спросит, чем её открыть, и запомнит выбор для этого сайта. Ссылки, которые открывает только браузер, по-прежнему открываются в браузере.
+
+Файлы тоже: прикреплённый PDF или документ откроется в приложении, выбранном для этого типа файлов.
+
+Чтобы выбрать заново, нажмите и удерживайте «Открыть оригинал». Посмотреть или удалить выбор можно в разделе Настройки › Открыть с помощью.
+</ru-RU>
+<ta-IN>
+இணைப்புகளைச் சரியான ஆப்பில் திறக்கலாம். Reddit இணைப்பைச் சேமித்து, Reddit ஆப் இருந்தால், எந்த ஆப்பில் திறக்க வேண்டும் என்று PettiBox இப்போது கேட்டு, அந்தத் தளத்துக்கான உங்கள் தேர்வை நினைவில் வைக்கும். மற்ற இணைப்புகள் வழக்கம்போல் உலாவியில் திறக்கும்.
+
+கோப்புகளும்: இணைத்த PDF அல்லது ஆவணம், அந்த வகைக் கோப்புக்கு நீங்கள் தேர்ந்த ஆப்பில் திறக்கும்.
+
+மீண்டும் தேர்வு செய்ய "மூலப் பக்கத்தைத் திற" என்பதை அழுத்திப் பிடிக்கவும். அமைப்புகள் › இதைக் கொண்டு திற என்பதில் தேர்வுகளைப் பார்க்கலாம், மறக்கலாம்.
+</ta-IN>
+<te-IN>
+లింక్‌లను సరైన యాప్‌లో తెరవండి. మీరు Reddit లింక్ సేవ్ చేసి, Reddit యాప్ ఉంటే, ఏ యాప్‌లో తెరవాలో PettiBox ఇప్పుడు అడిగి, ఆ వెబ్‌సైట్ కోసం మీ ఎంపికను గుర్తుంచుకుంటుంది. బ్రౌజర్‌లో మాత్రమే తెరుచుకునే లింక్‌లు ఎప్పటిలాగే బ్రౌజర్‌లో తెరుచుకుంటాయి.
+
+ఫైల్‌లు కూడా: జతచేసిన PDF లేదా డాక్యుమెంట్ ఆ రకం ఫైల్ కోసం మీరు ఎంచుకున్న యాప్‌లో తెరుచుకుంటుంది.
+
+మళ్లీ ఎంచుకోవడానికి "అసలు పేజీ తెరవండి"ని నొక్కి పట్టుకోండి. సెట్టింగ్స్ › దీనితో తెరవండి లో మీ ఎంపికలను చూడండి లేదా మర్చిపోండి.
+</te-IN>
+<tr-TR>
+Bağlantıları doğru uygulamada aç. Bir Reddit bağlantısı kaydettiğinde ve Reddit uygulaması yüklüyse, PettiBox artık hangi uygulamayı kullanacağını sorar ve o site için seçimini hatırlar. Yalnızca tarayıcının açabildiği bağlantılar yine tarayıcında açılır.
+
+Dosyalar da: ekli bir PDF ya da belge, o dosya türü için seçtiğin uygulamada açılır.
+
+Yeniden seçmek için Orijinali aç'a basılı tut. Seçimlerini Ayarlar › Şununla aç bölümünde gör ya da unut.
+</tr-TR>
+<vi>
+Mở liên kết bằng đúng ứng dụng. Nếu bạn lưu một liên kết Reddit và có ứng dụng Reddit, giờ PettiBox sẽ hỏi bạn dùng ứng dụng nào và ghi nhớ lựa chọn cho trang web đó. Liên kết chỉ mở được bằng trình duyệt vẫn mở trong trình duyệt của bạn.
+
+Tệp cũng vậy: tệp PDF hoặc tài liệu đính kèm sẽ mở bằng ứng dụng bạn đã chọn cho loại tệp đó.
+
+Nhấn giữ Mở bản gốc để chọn lại. Xem hoặc quên lựa chọn trong Cài đặt › Mở bằng.
+</vi>

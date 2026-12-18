@@ -5,12 +5,19 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface CategoryDao {
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    /**
+     * Insert, or update in place. Never REPLACE: SQLite's REPLACE deletes the
+     * old row first, which fires ON DELETE SET_NULL on save_items.category_id
+     * and categories.parent_id, emptying the collection of every save and
+     * orphaning its subcollections.
+     */
+    @Upsert
     suspend fun upsert(c: CategoryEntity)
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)

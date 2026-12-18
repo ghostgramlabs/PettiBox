@@ -139,12 +139,17 @@ test('D09: a reply that stalls half-way times out instead of hanging', async () 
   };
   const realTimer = globalThis.setTimeout;
   globalThis.setTimeout = (fn, ms, ...args) => realTimer(fn, Math.min(ms, 5), ...args);
+  // drive.js unrefs its timeout timer, and here nothing else is pending, so
+  // without this Node can decide the loop is done before the 5 ms timer fires
+  // and cancel this test and every one after it (flaky on CI).
+  const keepAlive = realTimer(() => {}, 10_000);
   try {
     const { driveTransport } = await import('../drive.js?audit-timeout');
     const session = await driveTransport.open();
     await assert.rejects(session.list(), /too long/);
     assert.equal(signal.aborted, true);
   } finally {
+    clearTimeout(keepAlive);
     globalThis.setTimeout = realTimer;
   }
 });
