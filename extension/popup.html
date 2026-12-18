@@ -10,28 +10,28 @@
     <img src="icons/icon-48.png" alt="" class="logo">
     <h1>PettiBox</h1>
     <span id="status" class="status" aria-live="polite"></span>
-    <button id="sync" class="icon-btn" title="Sync now" aria-label="Sync now">⟳</button>
+    <button id="theme-toggle" class="icon-btn" data-i18n-title="appearance_section" data-i18n-aria="appearance_section" title="Appearance" aria-label="Appearance">☾</button>
+    <button id="open-panel" class="icon-btn" data-i18n-title="open_side_panel" data-i18n-aria="open_side_panel" title="Open in side panel" aria-label="Open in side panel" hidden>◧</button>
+    <button id="sync" class="icon-btn" data-i18n-title="sync_now" data-i18n-aria="sync_now" title="Sync now" aria-label="Sync now">⟳</button>
   </header>
   <p id="error" role="alert" hidden></p>
 
   <!-- Another device wants to take many saves off the shelf -->
   <section id="review" class="card review" hidden>
-    <h2>Sync is paused</h2>
+    <h2 data-i18n="review_title">Sync is paused</h2>
     <p id="review-text"></p>
     <div class="row actions">
-      <button id="review-keep" class="primary">Keep mine</button>
-      <button id="review-apply">Apply</button>
+      <button id="review-keep" class="primary" data-i18n="review_keep">Keep mine</button>
+      <button id="review-apply" data-i18n="review_apply">Apply</button>
     </div>
-    <p class="muted">Keep mine puts them back on every device. Apply moves them to Recently deleted or Archive here too.</p>
+    <p class="muted" data-i18n="review_hint">Keep mine puts them back on every device. Apply moves them to Recently deleted or Archive here too.</p>
   </section>
 
   <!-- Signed out -->
   <section id="signin" class="card" hidden>
-    <h2>Sign in to sync</h2>
-    <p>Use the same Google account as PettiBox on your phone. Your library comes from your own
-      Google Drive (the "PettiBox" folder); turn on <b>Sync between devices</b> in the app's
-      Settings first.</p>
-    <button id="signin-btn" class="primary">Sign in with Google</button>
+    <h2 data-i18n="signin_title">Sign in to sync</h2>
+    <p data-i18n="signin_body">Use the same Google account as PettiBox on your phone. Your library comes from your own Google Drive (the "PettiBox" folder); turn on Sync between devices in the app's Settings first.</p>
+    <button id="signin-btn" class="primary" data-i18n="signin_btn">Sign in with Google</button>
   </section>
 
   <main id="app" hidden>
@@ -40,40 +40,44 @@
       <div class="page-head">
         <div class="pic" id="page-pic"><img id="page-favicon" alt=""></div>
         <div class="grow">
-          <input id="page-title" class="title-input" type="text" autocomplete="off" aria-label="Title">
+          <input id="page-title" class="title-input" type="text" autocomplete="off" data-i18n-aria="title" aria-label="Title">
           <div class="url" id="page-url"></div>
         </div>
       </div>
 
       <!-- Not saved yet -->
       <div id="page-new">
-        <div class="hint">Save to</div>
+        <div class="hint" data-i18n="save_to">Save to</div>
         <div class="chips" id="save-chips"></div>
         <details id="more">
-          <summary>Tags, a note, or another collection</summary>
-          <label class="field"><span>Collection</span><input id="save-col" type="text" list="cols" placeholder="Type a name (new ones are made)" autocomplete="off"></label>
-          <label class="field"><span>Tags</span><input id="save-tags" type="text" placeholder="comma separated" autocomplete="off"></label>
-          <label class="field"><span>Note</span><textarea id="save-note" rows="2"></textarea></label>
-          <button id="save-btn" class="primary">Save</button>
+          <summary data-i18n="more_options">Tags, a note, or another collection</summary>
+          <label class="field">
+            <span data-i18n="collection">Collection</span>
+            <select id="save-col"><option value="" data-i18n="none">None</option><option value="__new__" data-i18n="new_collection_option">+ New collection…</option></select>
+            <input id="save-col-new" class="col-new" type="text" data-i18n-placeholder="new_collection_placeholder" placeholder="New collection name" autocomplete="off" hidden>
+          </label>
+          <label class="field"><span data-i18n="tags">Tags</span><input id="save-tags" type="text" data-i18n-placeholder="tags_placeholder" placeholder="comma separated" autocomplete="off"></label>
+          <label class="field"><span data-i18n="note">Note</span><textarea id="save-note" rows="2"></textarea></label>
+          <button id="save-btn" class="primary" data-i18n="save">Save</button>
         </details>
       </div>
 
       <!-- Already saved -->
       <div id="page-saved" hidden>
         <div class="saved-line" id="saved-line"></div>
-        <div class="hint">Move to</div>
+        <div class="hint" data-i18n="move_to">Move to</div>
         <div class="chips" id="move-chips"></div>
         <div class="row actions">
-          <button id="saved-edit">Edit</button>
+          <button id="saved-edit" data-i18n="edit">Edit</button>
           <span class="grow"></span>
-          <span class="muted">Ctrl+Shift+S saves without opening this</span>
+          <span id="shortcut-hint" class="muted">Ctrl+Shift+S saves without opening this</span>
         </div>
       </div>
 
       <!-- In Recently deleted -->
       <div id="page-trash" hidden>
-        <div class="saved-line">In Recently deleted</div>
-        <button id="restore-btn" class="primary">Restore</button>
+        <div class="saved-line" data-i18n="in_recently_deleted">In Recently deleted</div>
+        <button id="restore-btn" class="primary" data-i18n="restore">Restore</button>
       </div>
     </section>
 
@@ -84,48 +88,72 @@
     </button>
 
     <!-- Library -->
-    <section class="card">
-      <input id="search" type="search" placeholder="Search your library" autocomplete="off">
+    <section class="card library-card">
+      <div class="row search-row">
+        <input id="search" class="grow" type="search" data-i18n-placeholder="search_placeholder" placeholder="Search your library" autocomplete="off">
+        <button id="new-note" data-i18n="new_note_btn" data-i18n-title="new_note_title" title="New note">+ Note</button>
+      </div>
       <div class="filters" role="tablist">
-        <button data-filter="all" class="chip on">All</button>
-        <button data-filter="fav" class="chip">Favorites</button>
-        <button data-filter="arch" class="chip">Archive</button>
-        <button data-filter="trash" class="chip">Recently deleted</button>
+        <button data-filter="all" class="chip on" data-i18n="filter_all">All</button>
+        <button data-filter="fav" class="chip" data-i18n="filter_fav">Favorites</button>
+        <button data-filter="arch" class="chip" data-i18n="filter_arch">Archive</button>
+        <button data-filter="trash" class="chip" data-i18n="filter_trash">Recently deleted</button>
+      </div>
+      <div class="row subfilters">
+        <select id="filter-col" class="grow" data-i18n-aria="collection" aria-label="Filter by collection">
+          <option value="" data-i18n="all_collections">All collections</option>
+        </select>
+        <select id="filter-type" data-i18n-aria="all_types" aria-label="Filter by type">
+          <option value="" data-i18n="all_types">All types</option>
+          <option value="LINK" data-i18n="type_link">Links</option>
+          <option value="NOTE" data-i18n="type_note">Notes</option>
+          <option value="IMAGE" data-i18n="type_image">Photos</option>
+          <option value="PDF" data-i18n="type_pdf">PDFs</option>
+          <option value="VIDEO" data-i18n="type_video">Videos</option>
+          <option value="FILE" data-i18n="type_file">Files</option>
+        </select>
       </div>
       <ul id="results" class="results"></ul>
       <p id="empty" class="muted" hidden></p>
     </section>
   </main>
 
-  <!-- Edit a save -->
+  <!-- Edit or create a save -->
   <div id="sheet" class="sheet" hidden>
     <div class="sheet-body card">
-      <h2>Edit save</h2>
+      <h2 id="sheet-title" data-i18n="edit_save_title">Edit save</h2>
       <div id="conflicts"></div>
       <div id="edit-files" class="files"></div>
-      <label class="field"><span>Title</span><input id="edit-title" type="text"></label>
-      <label class="field"><span>Link</span><input id="edit-url" type="url"></label>
+      <label class="field"><span data-i18n="title">Title</span><input id="edit-title" type="text"></label>
+      <label class="field" id="edit-url-field"><span data-i18n="link">Link</span><input id="edit-url" type="url"></label>
       <div class="row">
-        <label class="field grow"><span>Collection</span><input id="edit-col" type="text" list="cols" placeholder="None"></label>
-        <label class="field grow"><span>Tags</span><input id="edit-tags" type="text" placeholder="comma separated"></label>
+        <label class="field grow">
+          <span data-i18n="collection">Collection</span>
+          <select id="edit-col"><option value="" data-i18n="none">None</option><option value="__new__" data-i18n="new_collection_option">+ New collection…</option></select>
+          <input id="edit-col-new" class="col-new" type="text" data-i18n-placeholder="new_collection_placeholder" placeholder="New collection name" autocomplete="off" hidden>
+        </label>
+        <label class="field grow"><span data-i18n="tags">Tags</span><input id="edit-tags" type="text" data-i18n-placeholder="tags_placeholder" placeholder="comma separated"></label>
       </div>
-      <label class="field"><span>Note</span><textarea id="edit-note" rows="3"></textarea></label>
-      <label class="check"><input id="edit-fav" type="checkbox"> Favorite</label>
+      <label class="field"><span data-i18n="note">Note</span><textarea id="edit-note" rows="3"></textarea></label>
+      <div id="edit-checks" class="checks">
+        <label class="check"><input id="edit-fav" type="checkbox"> <span data-i18n="favorite">Favorite</span></label>
+        <label class="check"><input id="edit-pin" type="checkbox"> <span data-i18n="pin">Pin</span></label>
+        <label class="check"><input id="edit-arch" type="checkbox"> <span data-i18n="archive">Archive</span></label>
+      </div>
       <div class="row actions">
-        <button id="edit-delete" class="danger">Delete</button>
+        <button id="edit-delete" class="danger" data-i18n="delete">Delete</button>
         <span class="grow"></span>
-        <button id="edit-cancel">Cancel</button>
-        <button id="edit-save" class="primary">Save</button>
+        <button id="edit-cancel" data-i18n="cancel">Cancel</button>
+        <button id="edit-save" class="primary" data-i18n="save">Save</button>
       </div>
     </div>
   </div>
 
-  <datalist id="cols"></datalist>
   <footer class="foot">
-    <a href="#" id="options">Settings</a>
+    <a href="#" id="options" data-i18n="settings">Settings</a>
     <span id="account" class="muted"></span>
   </footer>
-  <p class="muted where"><a href="#" id="where">Kept on your devices and in your own Google Drive. No PettiBox servers.</a></p>
-  <script type="module" src="popup.js"></script>
+  <p class="muted where"><a href="#" id="where" data-i18n="where_footer">Kept on your devices and in your own Google Drive. No PettiBox servers.</a></p>
+  <script type="module" src="popup-boot.js"></script>
 </body>
 </html>

@@ -11,74 +11,89 @@
     select { font: inherit; border: 1px solid var(--edge); background: var(--bright); color: var(--ink); border-radius: 10px; padding: 7px 9px; }
     .line { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
     .line > :first-child { flex: 1; }
-    ul { padding-left: 18px; margin: 4px 0; }
+    ul { padding-inline-start: 18px; margin: 4px 0; }
   </style>
 </head>
 <body>
   <h1>PettiBox</h1>
 
   <section class="card">
-    <h2>Google account</h2>
-    <div class="line">
-      <span id="account">Not signed in</span>
-      <button id="signin" class="primary" style="width:auto">Sign in</button>
-      <button id="signout" hidden>Sign out</button>
-    </div>
-    <div id="signout-choice" class="card" style="margin-top:8px" hidden>
-      <p><b>Sign out of PettiBox in this browser?</b></p>
-      <div class="line">
-        <button id="signout-keep">Keep my library here</button>
-        <button id="signout-wipe" class="danger">Remove it from this browser</button>
-      </div>
-      <p class="muted">Removing only clears this browser. Your phone and Google Drive keep everything.
-        Use it on a computer you share.</p>
-    </div>
-    <p class="muted">Use the account PettiBox uses on your phone (Settings › Sync between devices).
-      PettiBox only sees files it made in your Drive, never the rest of it.</p>
+    <h2 data-i18n="language_section">Language 🌐</h2>
+    <label class="field">
+      <select id="language" aria-label="Language"></select>
+    </label>
+    <p class="muted" data-i18n="language_desc">The language PettiBox is shown in. Your saves and notes aren't changed.</p>
   </section>
 
   <section class="card">
-    <h2>Sync</h2>
+    <h2 data-i18n="appearance_section">Appearance</h2>
+    <div class="chips" id="theme-choices" role="radiogroup" aria-label="Appearance">
+      <button type="button" data-theme="system" data-i18n="theme_system">System</button>
+      <button type="button" data-theme="light" data-i18n="theme_light">Light</button>
+      <button type="button" data-theme="dark" data-i18n="theme_dark">Dark</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="google_account">Google account</h2>
+    <div class="line">
+      <span id="account" data-i18n="not_signed_in">Not signed in</span>
+      <button id="signin" class="primary" style="width:auto" data-i18n="signin_btn">Sign in with Google</button>
+      <button id="signout" hidden data-i18n="signout">Sign out</button>
+    </div>
+    <div id="signout-choice" class="card" style="margin-top:8px" hidden>
+      <p><b data-i18n="signout_confirm">Sign out of PettiBox in this browser?</b></p>
+      <div class="line">
+        <button id="signout-keep" data-i18n="signout_keep">Keep my library here</button>
+        <button id="signout-wipe" class="danger" data-i18n="signout_wipe">Remove it from this browser</button>
+      </div>
+      <p class="muted" data-i18n="signout_hint">Removing only clears this browser. Your phone and Google Drive keep everything. Use it on a computer you share.</p>
+    </div>
+    <p class="muted" data-i18n="account_hint">Use the account PettiBox uses on your phone (Settings › Sync between devices). PettiBox only sees files it made in your Drive, never the rest of it.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="sync_section">Sync</h2>
     <div class="line">
       <span id="last" class="muted"></span>
-      <button id="sync">Sync now</button>
+      <button id="sync" data-i18n="sync_now">Sync now</button>
     </div>
     <p id="error" class="muted" style="color: var(--danger)" hidden></p>
     <label class="field">
-      <span>Sync in the background</span>
+      <span data-i18n="sync_bg_label">Sync in the background</span>
       <select id="interval"></select>
     </label>
-    <p class="muted">The extension also syncs when you open it, and about half a minute after you save or edit something.</p>
+    <p class="muted" data-i18n="sync_bg_hint">The extension also syncs when you open it, and a few seconds after you save or edit something.</p>
   </section>
 
   <section class="card">
-    <h2>This browser</h2>
+    <h2 data-i18n="this_browser">This browser</h2>
     <div class="line">
       <input id="name" type="text" maxlength="40" placeholder="Chrome">
-      <button id="rename">Rename</button>
+      <button id="rename" data-i18n="rename">Rename</button>
     </div>
-    <p class="muted">How your phone lists this browser.</p>
+    <p class="muted" data-i18n="this_browser_hint">How your phone lists this browser.</p>
     <div id="devices-box" hidden>
-      <span class="muted">Your other devices</span>
+      <span class="muted" data-i18n="other_devices">Your other devices</span>
       <ul id="devices"></ul>
     </div>
   </section>
 
   <section class="card" id="where">
-    <h2>Where your library lives</h2>
-    <p><b>PettiBox has no servers.</b> Your library is kept in three places, all yours:</p>
+    <h2 data-i18n="where_section">Where your library lives</h2>
+    <p data-i18n="where_intro">PettiBox has no servers. Your library is kept in three places, all yours:</p>
     <ul>
-      <li><b>On this computer</b>, inside Chrome, so it works offline and opens instantly.</li>
-      <li><b>On your phones and tablets</b> with PettiBox.</li>
-      <li><b>In your own Google Drive</b>, in a "PettiBox" folder, which is how your devices stay in step.</li>
+      <li data-i18n="where_pc">On this computer, inside Chrome, so it works offline and opens instantly.</li>
+      <li data-i18n="where_phones">On your phones and tablets with PettiBox.</li>
+      <li data-i18n="where_drive">In your own Google Drive, in a "PettiBox" folder, which is how your devices stay in step.</li>
     </ul>
-    <p>Nothing passes through anyone else's computers, and we can't see your saves. PettiBox only sees
-      files it made in your Drive, never the rest of it. Saves in locked collections never show here:
-      the browser can't unlock them.</p>
+    <p data-i18n="where_privacy">Nothing passes through anyone else's computers, and we can't see your saves. PettiBox only sees files it made in your Drive, never the rest of it. Saves in locked collections never show here: the browser can't unlock them.</p>
     <div class="line">
-      <span class="muted">Keep your own copy as a file on this computer. It opens in any browser and imports into
-        Chrome, Firefox or other bookmark apps.</span>
-      <button id="download">Download a copy</button>
+      <span class="muted" data-i18n="export_hint">Bookmarks HTML imports into Chrome, Firefox or other bookmark apps (links only). JSON includes notes, tags, archive state and file references.</span>
+    </div>
+    <div class="row">
+      <button id="download" data-i18n="download_html">Download links (HTML)</button>
+      <button id="download-json" data-i18n="download_json">Download full library (JSON)</button>
     </div>
   </section>
 
