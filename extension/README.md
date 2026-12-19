@@ -39,16 +39,19 @@ The extension signs in with `chrome.identity.getAuthToken`, which needs an OAuth
 belongs to the project, so that's what lets the extension see the files the app made (tested
 2026-09-03). A client in another project would see an empty Drive.
 
-1. Google Cloud Console › the PettiBox project › APIs & Services › Credentials › Create
-   credentials › OAuth client ID › Application type **Chrome Extension**.
-2. Item ID: `ejdpmogmafbecaokmpgpfoipoafinpoi` (the development ID, fixed by `"key"` in
-   `manifest.json`).
-3. Copy the client ID into `manifest.json` › `oauth2.client_id` (done for the development ID: `785489867134-pedr…`).
-4. The scope is `drive.file`, already on the consent screen, so nothing there changes and no
-   new verification is needed.
+The extension uses its **Chrome Web Store** ID, `dicobjogmfbjcndkgmjgicmjddlocfnd`, everywhere:
+`manifest.json` › `key` is the store's public key, so a folder loaded unpacked gets the same ID
+as the store build, and one OAuth client serves both.
 
-Check the project: the digits before the first `-` in the new client ID must match the Android
-client IDs' digits.
+- OAuth client (Chrome Extension, item ID `dicobjogmfbjcndkgmjgicmjddlocfnd`):
+  `785489867134-1slojf27…`, in `manifest.json` › `oauth2.client_id`.
+- The scope is `drive.file`, already on the consent screen, so no new verification is needed.
+- Check the project: the digits before the first `-` in any client ID must match the Android
+  client IDs' digits.
+
+The older development ID (`ejdpmogmafbecaokmpgpfoipoafinpoi`, client `785489867134-pedr…`, key pair
+in `%USERPROFILE%\.pettibox-keys\`) is no longer used. A browser that loaded the old unpacked
+build keeps that library under the old ID; reload the folder to switch.
 
 ## Try it
 
@@ -59,24 +62,21 @@ client IDs' digits.
 
 ## Publishing
 
-The Chrome Web Store gives a new item its own ID. After the first upload, copy the store's public
-key (Developer Dashboard › Package › Public key) into `manifest.json` › `key`, and add a second
-Chrome Extension OAuth client for the store ID in the same project. Ship as **Unlisted** until
-the app release with sync is rolled out.
+Store item: `dicobjogmfbjcndkgmjgicmjddlocfnd` (Developer Dashboard). Listing text, permission
+justifications and privacy answers: `../store/chrome/CHROME_WEB_STORE_LISTING.md`.
 
-Build a clean store ZIP (excluding `test/`, docs, and `package.json`):
+1. Raise `version` in `manifest.json` (the store needs a higher version than the published one).
+2. Build the ZIP. The store refuses a `key` in an uploaded manifest and keeps the item's ID on
+   its own, so strip it:
 
-```
-cd extension
-node pack.mjs --strip-key --client-id <store-oauth-client-id>
-```
+   ```
+   cd extension
+   node pack.mjs --strip-key
+   ```
 
-Or pass `--key <store-public-key>` after the first upload.
-
-The development key pair lives outside the repo, in `%USERPROFILE%\.pettibox-keys\`
-(`dev-key.pem` is the private key; never put it in this folder, or Chrome would load it with the
-extension). It's only needed to pack a `.crx` by hand; the ID comes from the public key in
-`manifest.json` › `key`, so the extension keeps its ID even without it.
+   This writes `dist/pettibox-extension-<version>.zip` with only the runtime files (no `test/`,
+   docs or `package.json`). `dist/` is git-ignored.
+3. Dashboard › the item › Package › **Upload new package**, then **Submit for review**.
 
 ## What the browser doesn't do (yet)
 

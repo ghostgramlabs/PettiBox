@@ -43,3 +43,6 @@ Thumbs.db
 
 ## AI assistant settings
 .claude/
+
+# Chrome Web Store packages built by extension/pack.mjs
+extension/dist/
