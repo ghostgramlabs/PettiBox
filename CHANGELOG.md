@@ -3,7 +3,7 @@
 User-facing changes to PettiBox, newest first. Version numbers match the Google Play release
 (`versionName` in `app/build.gradle.kts`).
 
-## Unreleased
+## 2.0.20 - 2026-12-20
 
 - Settings > Sync between devices now shows PettiBox for Chrome, with a link to the Chrome Web
   Store: save pages on your computer into the same library, signed in with the same Google
