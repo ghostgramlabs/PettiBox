@@ -1,6 +1,6 @@
 Save links, screenshots, PDFs and notes in one private bookmark manager. PettiBox makes anything you save easy to organize, read later and find again—even offline.
 
-Use the Android share menu to send content to PettiBox from the apps you already use. Keep articles, videos, recipes, study material, shopping ideas and documents out of scattered chats, browser bookmarks, downloads and gallery screenshots.
+Use the Android share menu to send content to PettiBox from the apps you already use. Keep articles, videos, recipes, study material and documents out of scattered chats, downloads and screenshots.
 
 SAVE LINKS FOR LATER FROM ANY APP
 
@@ -20,7 +20,7 @@ Search titles, notes, links, sources, collections, tags and article text. On-dev
 
 IMPORT FROM YOUR BROWSER OR OLD BOOKMARK APP
 
-Import bookmark files exported from Chrome, Firefox, Edge or Safari, plus HTML and CSV exports from other bookmark and read-it-later apps, including old Pocket and Raindrop.io export files. Folders become collections, tags come along, and duplicates are skipped. Export your links as CSV anytime.
+Import bookmark files exported from Chrome, Firefox, Edge or Safari, plus HTML and CSV exports from other bookmark and read-it-later apps, including old Pocket and Raindrop.io export files. Folders become collections, tags come along, and duplicates are skipped. Export as CSV anytime.
 
 ORGANIZE BOOKMARKS YOUR WAY
 
@@ -42,9 +42,11 @@ BACKUP AND RESTORE, INCLUDING GOOGLE DRIVE
 
 Turn on the automatic nightly backup and connect your own Google Drive. Saves, collections, tags, notes, attachments and offline articles are all included. New phone? Restore everything in a couple of taps. PettiBox can only see the backup files it created, never the rest of your Drive.
 
-SYNC BETWEEN YOUR PHONES AND TABLETS
+SYNC YOUR PHONES, TABLETS AND COMPUTER
 
 Turn on sync to keep the same library on your Android phones and tablets. Saves, collections, tags, notes, photos and files stay in step through a PettiBox folder in your own Google Drive. There are no PettiBox servers, and we can't see your saves.
+
+On a computer? Search "PettiBox" in the Chrome Web Store to save pages from Chrome too.
 
 PETTIBOX SPEAKS YOUR LANGUAGE
 
