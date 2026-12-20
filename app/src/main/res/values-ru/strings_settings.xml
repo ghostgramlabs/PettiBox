@@ -431,6 +431,6 @@
     <string name="settings_open_with_files_of_type">Файлы %1$s</string>
     <string name="settings_open_with_forget">Забыть</string>
     <string name="sync_chrome_title">PettiBox для Chrome</string>
-    <string name="sync_chrome_body">Сохраняйте страницы с компьютера в эту же библиотеку. Войдите в тот же аккаунт Google.</string>
-    <string name="sync_chrome_get">Установить</string>
+    <string name="sync_chrome_body">Сохраняйте страницы из Chrome на компьютере в эту же библиотеку. Отправьте себе ссылку, откройте её на компьютере и войдите в тот же аккаунт Google.</string>
+    <string name="sync_chrome_get">Отправить ссылку</string>
 </resources>

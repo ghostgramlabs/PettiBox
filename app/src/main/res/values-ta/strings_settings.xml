@@ -405,6 +405,6 @@
     <string name="settings_open_with_files_of_type">%1$s கோப்புகள்</string>
     <string name="settings_open_with_forget">மற</string>
     <string name="sync_chrome_title">Chrome-க்கான PettiBox</string>
-    <string name="sync_chrome_body">கணினியிலிருந்து பக்கங்களை இதே லைப்ரரியில் சேமியுங்கள். அதே Google கணக்கில் உள்நுழையுங்கள்.</string>
-    <string name="sync_chrome_get">பெறுக</string>
+    <string name="sync_chrome_body">கணினியில் உள்ள Chrome-இலிருந்து பக்கங்களை இதே லைப்ரரியில் சேமியுங்கள். இணைப்பை உங்களுக்கே அனுப்பி, கணினியில் திறந்து, அதே Google கணக்கில் உள்நுழையுங்கள்.</string>
+    <string name="sync_chrome_get">இணைப்பை அனுப்பு</string>
 </resources>

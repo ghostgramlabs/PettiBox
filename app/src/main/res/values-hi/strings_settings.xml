@@ -405,6 +405,6 @@
     <string name="settings_open_with_files_of_type">%1$s फ़ाइलें</string>
     <string name="settings_open_with_forget">भूल जाएँ</string>
     <string name="sync_chrome_title">Chrome के लिए PettiBox</string>
-    <string name="sync_chrome_body">अपने कंप्यूटर से पेज इसी लाइब्रेरी में सेव करें। उसी Google खाते से साइन इन करें।</string>
-    <string name="sync_chrome_get">पाएं</string>
+    <string name="sync_chrome_body">कंप्यूटर पर Chrome से पेज इसी लाइब्रेरी में सेव करें। लिंक खुद को भेजें, कंप्यूटर पर खोलें, और उसी Google खाते से साइन इन करें।</string>
+    <string name="sync_chrome_get">लिंक भेजें</string>
 </resources>

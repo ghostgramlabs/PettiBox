@@ -5,9 +5,10 @@ User-facing changes to PettiBox, newest first. Version numbers match the Google 
 
 ## 2.0.20 - 2026-12-20
 
-- Settings > Sync between devices now shows PettiBox for Chrome, with a link to the Chrome Web
-  Store: save pages on your computer into the same library, signed in with the same Google
-  account.
+- Settings > Sync between devices now shows PettiBox for Chrome: save pages on your computer
+  into the same library, signed in with the same Google account. Send link shares the Chrome
+  Web Store link (email, chat) so you can open it on your computer, since Chrome on a phone
+  can't install extensions.
 - PettiBox for Chrome 0.2.2: saving a link that's in a locked collection now makes a new save
   in the browser, as on the phone, instead of seeming to do nothing.
 

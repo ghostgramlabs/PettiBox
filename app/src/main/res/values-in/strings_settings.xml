@@ -392,6 +392,6 @@
     <string name="settings_open_with_files_of_type">File %1$s</string>
     <string name="settings_open_with_forget">Lupakan</string>
     <string name="sync_chrome_title">PettiBox untuk Chrome</string>
-    <string name="sync_chrome_body">Simpan halaman dari komputermu ke pustaka yang sama ini. Masuk dengan akun Google yang sama.</string>
-    <string name="sync_chrome_get">Dapatkan</string>
+    <string name="sync_chrome_body">Simpan halaman dari Chrome di komputermu ke pustaka yang sama ini. Kirim tautannya ke dirimu, buka di komputer, lalu masuk dengan akun Google yang sama.</string>
+    <string name="sync_chrome_get">Kirim tautan</string>
 </resources>

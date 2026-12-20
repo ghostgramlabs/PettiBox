@@ -392,6 +392,6 @@
     <string name="settings_open_with_files_of_type">%1$s ファイル</string>
     <string name="settings_open_with_forget">削除</string>
     <string name="sync_chrome_title">PettiBox for Chrome</string>
-    <string name="sync_chrome_body">パソコンのページを、このライブラリにそのまま保存できます。同じ Google アカウントでログインしてください。</string>
-    <string name="sync_chrome_get">入手</string>
+    <string name="sync_chrome_body">パソコンの Chrome からページを、このライブラリに保存できます。リンクを自分に送ってパソコンで開き、同じ Google アカウントでログインしてください。</string>
+    <string name="sync_chrome_get">リンクを送る</string>
 </resources>

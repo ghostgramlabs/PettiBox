@@ -455,7 +455,8 @@ private fun ChromeExtensionRow() {
                 color = scheme.onSurfaceVariant
             )
         }
-        TextButton(onClick = { HelpLinks.openWebPage(context, HelpLinks.CHROME_EXTENSION_URL) }) {
+        // Phone Chrome can't install extensions, so the link is sent on to a computer, not opened here.
+        TextButton(onClick = { HelpLinks.shareChromeExtension(context) }) {
             Text(stringResource(R.string.sync_chrome_get), fontWeight = FontWeight.Bold)
         }
     }

@@ -405,6 +405,6 @@
     <string name="settings_open_with_files_of_type">Αρχεία %1$s</string>
     <string name="settings_open_with_forget">Ξέχασε</string>
     <string name="sync_chrome_title">PettiBox για Chrome</string>
-    <string name="sync_chrome_body">Αποθηκεύστε σελίδες από τον υπολογιστή σας σε αυτήν τη βιβλιοθήκη. Συνδεθείτε με τον ίδιο λογαριασμό Google.</string>
-    <string name="sync_chrome_get">Λήψη</string>
+    <string name="sync_chrome_body">Αποθηκεύστε σελίδες από το Chrome στον υπολογιστή σας σε αυτήν τη βιβλιοθήκη. Στείλτε στον εαυτό σας τον σύνδεσμο, ανοίξτε τον στον υπολογιστή και συνδεθείτε με τον ίδιο λογαριασμό Google.</string>
+    <string name="sync_chrome_get">Αποστολή</string>
 </resources>
