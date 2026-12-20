@@ -27,6 +27,12 @@ export class DriveError extends Error {
 // Fallback OAuth token cache for Chromium forks (Edge, Brave, Arc) that lack
 // chrome.identity.getAuthToken and use launchWebAuthFlow instead.
 const WEB_AUTH_KEY = 'webAuthToken';
+
+// launchWebAuthFlow needs a "Web application" OAuth client (same Cloud project, so drive.file
+// still reaches the app's files) whose authorized redirect URI is
+// https://dicobjogmfbjcndkgmjgicmjddlocfnd.chromiumapp.org/ . The manifest's client is the
+// "Chrome Extension" type, which can't hold a redirect URI: Google answers redirect_uri_mismatch.
+export const WEB_AUTH_CLIENT_ID = '785489867134-t4tir03pg9b284172npdjsqq73av5v1q.apps.googleusercontent.com';
 let webAuthCache = null; // { token, expiresAt }
 
 async function loadWebAuthToken() {
@@ -51,9 +57,9 @@ async function getTokenViaWebAuthFlow(interactive) {
   if (cached) return cached;
   if (!interactive || typeof chrome.identity?.launchWebAuthFlow !== 'function') return null;
   const manifest = chrome.runtime?.getManifest?.();
-  const clientId = manifest?.oauth2?.client_id;
+  const clientId = WEB_AUTH_CLIENT_ID;
   const scopes = (manifest?.oauth2?.scopes ?? ['https://www.googleapis.com/auth/drive.file']).join(' ');
-  if (!clientId) throw new Error('Google sign-in is not configured for this browser');
+  if (!clientId) throw new Error('Google sign-in is not set up for this browser yet. It works in Google Chrome.');
   const redirectUri = chrome.identity.getRedirectURL();
   const state = crypto.randomUUID();
   const authUrl = new URL('https://accounts.google.com/o/oauth2/v2/auth');

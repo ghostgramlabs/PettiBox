@@ -11,7 +11,7 @@ The upload steps are in `extension/README.md` › Publishing.
 |---|---|
 | Name (from manifest) | PettiBox |
 | Summary (from manifest, max 132) | Save pages to PettiBox and search your library. Syncs with the PettiBox app through your own Google Drive. |
-| Version | 0.2.2 |
+| Version | 0.2.3 |
 
 ## Store listing tab
 
