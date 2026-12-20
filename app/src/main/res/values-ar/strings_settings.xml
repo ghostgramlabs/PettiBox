@@ -456,4 +456,7 @@
     <string name="settings_open_with_some">يفتح PettiBox هذه في التطبيق الذي اخترته. احذف اختيارًا ليُطرح عليك السؤال مجددًا.</string>
     <string name="settings_open_with_files_of_type">ملفات %1$s</string>
     <string name="settings_open_with_forget">نسيان</string>
+    <string name="sync_chrome_title">PettiBox لمتصفح Chrome</string>
+    <string name="sync_chrome_body">احفظ الصفحات من حاسوبك في المكتبة نفسها. سجّل الدخول بحساب Google نفسه.</string>
+    <string name="sync_chrome_get">احصل عليه</string>
 </resources>

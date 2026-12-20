@@ -404,4 +404,7 @@
     <string name="settings_open_with_some">നിങ്ങൾ തിരഞ്ഞെടുത്ത ആപ്പിലാണ് PettiBox ഇവ തുറക്കുന്നത്. വീണ്ടും ചോദിക്കാൻ ഒന്ന് മറക്കുക.</string>
     <string name="settings_open_with_files_of_type">%1$s ഫയലുകൾ</string>
     <string name="settings_open_with_forget">മറക്കുക</string>
+    <string name="sync_chrome_title">Chrome-നുള്ള PettiBox</string>
+    <string name="sync_chrome_body">കമ്പ്യൂട്ടറിൽ നിന്ന് പേജുകൾ ഇതേ ലൈബ്രറിയിൽ സേവ് ചെയ്യൂ. അതേ Google അക്കൗണ്ട് ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യൂ.</string>
+    <string name="sync_chrome_get">നേടൂ</string>
 </resources>

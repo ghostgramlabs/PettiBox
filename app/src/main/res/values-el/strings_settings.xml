@@ -404,4 +404,7 @@
     <string name="settings_open_with_some">Το PettiBox τα ανοίγει με την εφαρμογή που διάλεξες. Ξέχασε μια επιλογή για να σε ρωτήσει ξανά.</string>
     <string name="settings_open_with_files_of_type">Αρχεία %1$s</string>
     <string name="settings_open_with_forget">Ξέχασε</string>
+    <string name="sync_chrome_title">PettiBox για Chrome</string>
+    <string name="sync_chrome_body">Αποθηκεύστε σελίδες από τον υπολογιστή σας σε αυτήν τη βιβλιοθήκη. Συνδεθείτε με τον ίδιο λογαριασμό Google.</string>
+    <string name="sync_chrome_get">Λήψη</string>
 </resources>

@@ -404,4 +404,7 @@
     <string name="settings_open_with_some">PettiBox bunları seçtiğin uygulamada açar. Yeniden sorulması için birini unut.</string>
     <string name="settings_open_with_files_of_type">%1$s dosyaları</string>
     <string name="settings_open_with_forget">Unut</string>
+    <string name="sync_chrome_title">Chrome için PettiBox</string>
+    <string name="sync_chrome_body">Bilgisayarındaki sayfaları bu aynı kitaplığa kaydet. Aynı Google hesabıyla oturum aç.</string>
+    <string name="sync_chrome_get">Edin</string>
 </resources>

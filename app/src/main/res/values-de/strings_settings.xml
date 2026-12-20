@@ -404,4 +404,7 @@
     <string name="settings_open_with_some">PettiBox öffnet diese mit der App, die du gewählt hast. Vergiss eine Wahl, um wieder gefragt zu werden.</string>
     <string name="settings_open_with_files_of_type">%1$s-Dateien</string>
     <string name="settings_open_with_forget">Vergessen</string>
+    <string name="sync_chrome_title">PettiBox für Chrome</string>
+    <string name="sync_chrome_body">Speichere Seiten auf deinem Computer in dieselbe Bibliothek. Melde dich mit demselben Google-Konto an.</string>
+    <string name="sync_chrome_get">Holen</string>
 </resources>

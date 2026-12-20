@@ -20,11 +20,11 @@ Durchsuche Titel, Notizen, Links, Quellen, Sammlungen, Tags und Artikeltext. Tex
 
 AUS DEM BROWSER ODER DER ALTEN LESEZEICHEN-APP IMPORTIEREN
 
-Importiere Lesezeichen aus Chrome, Firefox, Edge oder Safari sowie HTML- und CSV-Exporte anderer Apps wie Pocket und Raindrop.io. Ordner werden zu Sammlungen, Tags bleiben erhalten, Duplikate werden übersprungen. Exportiere deine Links jederzeit als CSV.
+Importiere Lesezeichen aus Chrome, Firefox, Edge oder Safari sowie HTML- und CSV-Exporte anderer Apps wie Pocket und Raindrop.io. Ordner werden zu Sammlungen, Tags bleiben erhalten, Duplikate werden übersprungen.
 
 ORDNE DEINE LESEZEICHEN, WIE DU WILLST
 
-Sortiere in Sammlungen für Rezepte, Studium, Arbeit, Einkäufe oder Reisen. Vergib Tags, hefte Wichtiges an, markiere Favoriten und archiviere Erledigtes. Etwas aus Versehen gelöscht? Es wartet 30 Tage unter „Zuletzt gelöscht“.
+Sortiere in Sammlungen für Rezepte, Studium, Arbeit, Einkäufe oder Reisen. Vergib Tags, hefte Wichtiges an, markiere Favoriten und archiviere Erledigtes.
 
 EINE READ-IT-LATER-APP, DIE DEINE BIBLIOTHEK NICHT VERLIEREN KANN
 
@@ -42,9 +42,11 @@ SICHERN UND WIEDERHERSTELLEN, AUCH MIT GOOGLE DRIVE
 
 Schalte die automatische nächtliche Sicherung ein und verbinde dein eigenes Google Drive. Sammlungen, Tags, Notizen, Anhänge und Offline-Artikel sind dabei. Neues Handy? Mit ein paar Tippern ist alles wieder da. PettiBox sieht nur die Sicherungsdateien, die es selbst erstellt hat, nie den Rest deines Drive.
 
-SYNCHRONISIERE DEINE HANDYS UND TABLETS
+SYNCHRONISIERE HANDYS, TABLETS UND COMPUTER
 
 Schalte die Synchronisierung ein und hab dieselbe Bibliothek auf deinen Android-Handys und -Tablets – über einen PettiBox-Ordner in deinem eigenen Google Drive. Es gibt keine PettiBox-Server, und wir sehen nicht, was du speicherst.
+
+Am Computer? Such im Chrome Web Store nach „PettiBox“, um auch aus Chrome zu speichern.
 
 PETTIBOX SPRICHT DEINE SPRACHE
 

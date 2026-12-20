@@ -20,7 +20,7 @@ Başlıklarda, notlarda, bağlantılarda, kaynaklarda, koleksiyonlarda, etiketle
 
 TARAYICINDAN VEYA ESKİ YER İMİ UYGULAMANDAN AKTAR
 
-Chrome, Firefox, Edge veya Safari'den dışa aktarılan yer imlerini ve diğer uygulamaların HTML ve CSV dosyalarını içe aktar; eski Pocket ve Raindrop.io dışa aktarma dosyaları da dahil. Klasörler koleksiyon olur, etiketler korunur, kopyalar atlanır. Bağlantılarını istediğin zaman CSV olarak dışa aktar.
+Chrome, Firefox, Edge veya Safari'den dışa aktarılan yer imlerini ve diğer uygulamaların HTML ve CSV dosyalarını içe aktar; eski Pocket ve Raindrop.io dışa aktarma dosyaları da dahil. Klasörler koleksiyon olur, etiketler korunur, kopyalar atlanır.
 
 YER İMLERİNİ İSTEDİĞİN GİBİ DÜZENLE
 
@@ -42,9 +42,11 @@ GOOGLE DRIVE DAHİL YEDEKLEME VE GERİ YÜKLEME
 
 Her gece otomatik yedeklemeyi aç ve kendi Google Drive'ını bağla. Koleksiyonlar, etiketler, notlar, ekler ve çevrimdışı makaleler dahildir. Yeni telefon mu? Her şeyi birkaç dokunuşla geri yükle. PettiBox yalnızca kendi oluşturduğu yedek dosyalarını görür, Drive'ının geri kalanını asla.
 
-TELEFONLARINI VE TABLETLERİNİ SENKRONİZE ET
+TELEFONUNU, TABLETİNİ VE BİLGİSAYARINI SENKRONİZE ET
 
 Senkronizasyonu aç; Android telefonlarında ve tabletlerinde, kendi Google Drive'ındaki PettiBox klasörü üzerinden aynı kütüphaneye sahip ol. PettiBox'ın sunucusu yok ve kaydettiklerini göremeyiz.
+
+Bilgisayarda mısın? Chrome Web Mağazası'nda "PettiBox" ara ve Chrome'dan da sayfa kaydet.
 
 PETTIBOX SENİN DİLİNİ KONUŞUYOR
 

@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material.icons.rounded.CloudUpload
+import androidx.compose.material.icons.rounded.Computer
 import androidx.compose.material.icons.rounded.Devices
 import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.Wifi
@@ -49,12 +50,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.ghostgramlabs.pettibox.data.sync.SyncInterval
 import com.ghostgramlabs.pettibox.data.sync.SyncPreferences
 import com.ghostgramlabs.pettibox.data.sync.SyncStatus
 import com.ghostgramlabs.pettibox.data.util.TimeFormat
+import com.ghostgramlabs.pettibox.ui.components.HelpLinks
 
 /**
  * Settings › "Sync between devices". Off: what it does and one button. On:
@@ -109,6 +112,8 @@ fun SyncSettingsCard(
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.sync_turn_sync), fontWeight = FontWeight.Bold)
             }
+            Spacer(Modifier.height(12.dp))
+            ChromeExtensionRow()
             return@Column
         }
 
@@ -274,6 +279,9 @@ fun SyncSettingsCard(
             }
         }
 
+        Spacer(Modifier.height(16.dp))
+        ChromeExtensionRow()
+
         Spacer(Modifier.height(12.dp))
         Text(
             stringResource(R.string.sync_where_library_lives_phone_other),
@@ -423,6 +431,32 @@ private fun RenameDeviceSheet(current: String, onDone: (String?) -> Unit) {
                     Text(stringResource(R.string.settings_save), fontWeight = FontWeight.Bold)
                 }
             }
+        }
+    }
+}
+
+/** PettiBox for Chrome: the same library on a computer, through the same Drive sync. */
+@Composable
+private fun ChromeExtensionRow() {
+    val scheme = MaterialTheme.colorScheme
+    val context = LocalContext.current
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Icon(Icons.Rounded.Computer, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(22.dp))
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                stringResource(R.string.sync_chrome_title),
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                color = scheme.onSurface
+            )
+            Text(
+                stringResource(R.string.sync_chrome_body),
+                style = MaterialTheme.typography.bodySmall,
+                color = scheme.onSurfaceVariant
+            )
+        }
+        TextButton(onClick = { HelpLinks.openWebPage(context, HelpLinks.CHROME_EXTENSION_URL) }) {
+            Text(stringResource(R.string.sync_chrome_get), fontWeight = FontWeight.Bold)
         }
     }
 }

@@ -417,4 +417,7 @@
     <string name="settings_open_with_some">O PettiBox abre estes no app que você escolheu. Esqueça um para ser perguntado de novo.</string>
     <string name="settings_open_with_files_of_type">Arquivos %1$s</string>
     <string name="settings_open_with_forget">Esquecer</string>
+    <string name="sync_chrome_title">PettiBox para Chrome</string>
+    <string name="sync_chrome_body">Salve páginas do seu computador nesta mesma biblioteca. Faça login com a mesma Conta Google.</string>
+    <string name="sync_chrome_get">Obter</string>
 </resources>

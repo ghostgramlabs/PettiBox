@@ -391,4 +391,7 @@
     <string name="settings_open_with_some">PettiBox はこれらを選んだアプリで開きます。削除すると次回また尋ねます。</string>
     <string name="settings_open_with_files_of_type">%1$s ファイル</string>
     <string name="settings_open_with_forget">削除</string>
+    <string name="sync_chrome_title">PettiBox for Chrome</string>
+    <string name="sync_chrome_body">パソコンのページを、このライブラリにそのまま保存できます。同じ Google アカウントでログインしてください。</string>
+    <string name="sync_chrome_get">入手</string>
 </resources>

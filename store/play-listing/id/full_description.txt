@@ -20,7 +20,7 @@ Cari di judul, catatan, link, sumber, koleksi, tag, dan teks artikel. OCR di per
 
 IMPOR DARI BROWSER ATAU APLIKASI BOOKMARK LAMA
 
-Impor bookmark yang diekspor dari Chrome, Firefox, Edge, atau Safari, serta file HTML dan CSV dari aplikasi lain, termasuk file ekspor lama Pocket dan Raindrop.io. Folder menjadi koleksi, tag ikut terbawa, dan duplikat dilewati. Ekspor link-mu sebagai CSV kapan saja.
+Impor bookmark yang diekspor dari Chrome, Firefox, Edge, atau Safari, serta file HTML dan CSV dari aplikasi lain, termasuk file ekspor lama Pocket dan Raindrop.io. Folder menjadi koleksi, tag ikut terbawa, dan duplikat dilewati.
 
 ATUR BOOKMARK SESUAI CARAMU
 
@@ -42,9 +42,11 @@ CADANGKAN DAN PULIHKAN, TERMASUK KE GOOGLE DRIVE
 
 Aktifkan cadangan otomatis setiap malam dan hubungkan Google Drive milikmu. Koleksi, tag, catatan, lampiran, dan artikel offline semuanya ikut. Ponsel baru? Pulihkan semuanya dengan beberapa ketukan. PettiBox hanya bisa melihat file cadangan yang dibuatnya, tidak pernah isi Drive-mu yang lain.
 
-SINKRONKAN PONSEL DAN TABLETMU
+SINKRONKAN PONSEL, TABLET, DAN KOMPUTERMU
 
 Aktifkan sinkronisasi agar perpustakaan yang sama ada di ponsel dan tablet Android-mu, lewat folder PettiBox di Google Drive milikmu. PettiBox tidak punya server, dan kami tidak bisa melihat simpananmu.
+
+Di komputer? Cari "PettiBox" di Chrome Web Store untuk menyimpan halaman dari Chrome juga.
 
 PETTIBOX BERBAHASA INDONESIA
 

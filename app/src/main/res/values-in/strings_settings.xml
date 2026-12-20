@@ -391,4 +391,7 @@
     <string name="settings_open_with_some">PettiBox membuka ini di aplikasi yang Anda pilih. Lupakan salah satunya agar ditanya lagi.</string>
     <string name="settings_open_with_files_of_type">File %1$s</string>
     <string name="settings_open_with_forget">Lupakan</string>
+    <string name="sync_chrome_title">PettiBox untuk Chrome</string>
+    <string name="sync_chrome_body">Simpan halaman dari komputermu ke pustaka yang sama ini. Masuk dengan akun Google yang sama.</string>
+    <string name="sync_chrome_get">Dapatkan</string>
 </resources>

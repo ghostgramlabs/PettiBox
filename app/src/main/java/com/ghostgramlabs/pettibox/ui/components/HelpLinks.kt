@@ -42,6 +42,9 @@ object HelpLinks {
     const val PRIVACY_POLICY_URL = "https://ghostgramlabs.com/PettiBox/privacy.html"
     const val TERMS_OF_USE_URL = "https://ghostgramlabs.com/PettiBox/terms.html"
 
+    /** PettiBox for Chrome on the Chrome Web Store: saves from a computer into the synced library. */
+    const val CHROME_EXTENSION_URL = "https://chromewebstore.google.com/detail/dicobjogmfbjcndkgmjgicmjddlocfnd"
+
     /** Opens a web page in the browser. False when no browser is installed. */
     fun openWebPage(context: Context, url: String): Boolean = runCatching {
         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))

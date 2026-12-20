@@ -20,11 +20,11 @@ Cherchez dans les titres, notes, liens, sources, collections, tags et le texte d
 
 IMPORTEZ VOS ANCIENS FAVORIS
 
-Importez les favoris de Chrome, Firefox, Edge ou Safari, ainsi que les exports HTML et CSV d'autres apps comme Pocket et Raindrop.io. Les dossiers deviennent des collections, les tags suivent, les doublons sont ignorés. Exportez vos liens en CSV quand vous voulez.
+Importez les favoris de Chrome, Firefox, Edge ou Safari, ainsi que les exports HTML et CSV d'autres apps comme Pocket et Raindrop.io. Les dossiers deviennent des collections, les tags suivent, les doublons sont ignorés.
 
 ORGANISEZ VOS FAVORIS À VOTRE FAÇON
 
-Rangez vos éléments en collections : recettes, études, travail, achats, voyages… Ajoutez des tags, épinglez l'important, marquez vos favoris et archivez ce qui est terminé. Supprimé par erreur ? L'élément attend 30 jours dans Supprimés récemment.
+Rangez vos éléments en collections : recettes, études, travail, achats, voyages… Ajoutez des tags, épinglez l'important, marquez vos favoris et archivez ce qui est terminé.
 
 UNE APP « À LIRE PLUS TARD » QUI GARDE VOTRE BIBLIOTHÈQUE
 
@@ -42,9 +42,11 @@ SAUVEGARDE ET RESTAURATION, Y COMPRIS SUR GOOGLE DRIVE
 
 Activez la sauvegarde automatique chaque nuit et connectez votre propre Google Drive. Collections, tags, notes, pièces jointes et articles hors ligne sont inclus. Nouveau téléphone ? Tout revient en quelques touches. PettiBox ne voit que les sauvegardes qu'il a créées, jamais le reste de votre Drive.
 
-SYNCHRONISEZ VOS TÉLÉPHONES ET TABLETTES
+SYNCHRONISEZ TÉLÉPHONES, TABLETTES ET ORDINATEUR
 
 Activez la synchronisation pour garder la même bibliothèque sur vos téléphones et tablettes Android, via un dossier PettiBox dans votre propre Google Drive. PettiBox n'a pas de serveurs et ne voit pas ce que vous enregistrez.
+
+Sur un ordinateur ? Cherchez « PettiBox » dans le Chrome Web Store pour enregistrer aussi depuis Chrome.
 
 PETTIBOX PARLE VOTRE LANGUE
 
