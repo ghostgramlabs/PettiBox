@@ -83,4 +83,4 @@ justifications and privacy answers: `../store/chrome/CHROME_WEB_STORE_LISTING.md
 - Uploading new photos, PDFs and files from Chrome: the browser downloads and views files shared by phones (on demand in `viewer.html`), but uploading binary files originates on phones.
 - Locked collections never show here; the browser has no way to unlock them.
 - Reminders stay on phones.
-- Edge, Brave and Firefox: `drive.js` falls back to `chrome.identity.launchWebAuthFlow` when `getAuthToken` is unsupported, which requires a Web Application OAuth client ID whose redirect URI includes `chrome.identity.getRedirectURL()`.
+- Edge, Brave and other Chromium browsers: `drive.js` falls back to `chrome.identity.launchWebAuthFlow` when `getAuthToken` is unsupported. That flow uses `WEB_AUTH_CLIENT_ID` in `drive.js`, a **Web application** OAuth client in the same Cloud project whose authorized redirect URI is `https://dicobjogmfbjcndkgmjgicmjddlocfnd.chromiumapp.org/`. It can't reuse the manifest's client: a Chrome Extension client holds no redirect URIs, and Google answers `redirect_uri_mismatch` (reported from Edge on 0.2.2).
