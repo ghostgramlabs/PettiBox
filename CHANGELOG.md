@@ -3,6 +3,18 @@
 User-facing changes to PettiBox, newest first. Version numbers match the Google Play release
 (`versionName` in `app/build.gradle.kts`).
 
+## 2.0.20 - 2026-12-20
+
+- Settings > Sync between devices now shows PettiBox for Chrome: save pages on your computer
+  into the same library, signed in with the same Google account. Send link shares the Chrome
+  Web Store link (email, chat) so you can open it on your computer, since Chrome on a phone
+  can't install extensions.
+- Settings is tidier: sections are grouped (Look & language, Your library, Saving & reading,
+  Privacy & help) and fold away until tapped. A short spotlight tour shows where things are the
+  first time, and Help > Take the tour replays it. Tapping "Safety copy is off" opens Backup.
+- PettiBox for Chrome 0.2.2: saving a link that's in a locked collection now makes a new save
+  in the browser, as on the phone, instead of seeming to do nothing.
+
 ## 2.0.19 - 2026-12-16
 
 - Fixed: locking a collection, or renaming it or changing its emoji or color, could take every

@@ -446,10 +446,22 @@ export class SyncEngine {
   }
 
   /** The save already holding this link, if any (live or in Recently deleted). */
+  /**
+   * The save holding this link. Saves in a locked collection are skipped, as
+   * the phone's duplicate check skips them: the browser can't show them, so
+   * saving the link again makes a new save instead of hinting at the hidden one.
+   */
   async findByUrl(url) {
     const k = urlKey(url);
-    for (const r of (await this.records()).values()) {
+    const recs = await this.records();
+    const locked = new Set();
+    for (const r of recs.values()) {
+      if (r.kind === KIND_COLLECTION && !isGone(r) && value(r, F.LOCKED) === true) locked.add(r.id);
+    }
+    for (const r of recs.values()) {
       if (r.kind !== KIND_ITEM || isGone(r)) continue;
+      const cat = value(r, F.CAT);
+      if (cat && locked.has(cat)) continue;
       const u = value(r, F.URL);
       if (u && urlKey(u) === k) return r;
     }

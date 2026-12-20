@@ -1,5 +1,41 @@
 package com.ghostgramlabs.pettibox.ui.screens.settings
 
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.automirrored.rounded.HelpOutline
+import androidx.compose.material.icons.rounded.Backup
+import androidx.compose.material.icons.rounded.DocumentScanner
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.NotificationsNone
+import androidx.compose.material.icons.rounded.OfflinePin
+import androidx.compose.material.icons.rounded.OpenInBrowser
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.SwapHoriz
+import androidx.compose.material.icons.rounded.Translate
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import com.ghostgramlabs.pettibox.ui.components.SpotlightState
+import com.ghostgramlabs.pettibox.ui.components.SpotlightStep
+import com.ghostgramlabs.pettibox.ui.components.SpotlightTour
+import com.ghostgramlabs.pettibox.ui.components.spotlightTarget
+import kotlinx.coroutines.delay
 import com.ghostgramlabs.pettibox.util.OpenWith
 import com.ghostgramlabs.pettibox.domain.model.displayName
 
@@ -806,16 +842,34 @@ fun SettingsScreen(
         }
     }
 
+    val scrollState = rememberScrollState()
+    val sections = rememberSettingsSections()
+    val spotlight = remember { SpotlightState() }
+    val tips = remember { ctx.getSharedPreferences(TIPS_PREFS, Context.MODE_PRIVATE) }
+    var tourOn by rememberSaveable { mutableStateOf(false) }
+    // Show the tour once, the first time Settings opens with the folded layout.
+    LaunchedEffect(Unit) {
+        if (!tips.getBoolean(TIP_SETTINGS_TOUR, false)) {
+            delay(500)
+            tips.edit().putBoolean(TIP_SETTINGS_TOUR, true).apply()
+            tourOn = true
+        }
+    }
+
     Scaffold(
         containerColor = androidx.compose.ui.graphics.Color.Transparent,
         contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0),
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { padding ->
-        Column(
-            modifier = Modifier
+        Box(
+            Modifier
                 .padding(padding)
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+        ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(scrollState)
         ) {
             ScreenHeading(
                 title = stringResource(R.string.settings_make_yours),
@@ -830,9 +884,23 @@ fun SettingsScreen(
                 WorkInProgressBanner(label = busyLabel!!)
                 Spacer(Modifier.height(12.dp))
             }
-            BackupConfidenceBanner(localBackupStatus)
+            // "Turn on automatic safety copy below" points at Backup, which may be folded away.
+            Box(
+                Modifier
+                    .clip(RoundedCornerShape(14.dp))
+                    .clickable {
+                        sections.show("backup")
+                        scope.launch {
+                            delay(300)
+                            sections.bringIntoView("backup")
+                        }
+                    }
+            ) {
+                BackupConfidenceBanner(localBackupStatus)
+            }
             // The two things people come here to check most: whether sync is fine, and which languages are read.
             Spacer(Modifier.height(16.dp))
+            Box(Modifier.spotlightTarget(spotlight, "sync")) {
             SyncSettingsCard(
                 status = syncStatus,
                 devices = syncDevices,
@@ -885,10 +953,18 @@ fun SettingsScreen(
                     }
                 }
             )
+            }
 
-            Spacer(Modifier.height(16.dp))
+            SettingsGroupTitle(stringResource(R.string.settings_group_look))
+            Spacer(Modifier.height(8.dp))
             // Near the top: someone who can't read the current language looks for this first.
-            SettingsSection(title = stringResource(R.string.settings_language)) {
+            SettingsSection(
+                key = "language",
+                title = stringResource(R.string.settings_language),
+                icon = Icons.Rounded.Translate,
+                sections = sections,
+                spotlight = spotlight
+            ) {
                 Text(
                     stringResource(R.string.settings_language_description),
                     style = MaterialTheme.typography.bodySmall,
@@ -900,135 +976,14 @@ fun SettingsScreen(
                     onSelect = { tag -> AppLocale.activityFrom(ctx)?.let { AppLocale.set(it, tag) } }
                 )
             }
-
-            Spacer(Modifier.height(16.dp))
-            SettingsSection(title = stringResource(R.string.settings_text_recognition)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        Icons.AutoMirrored.Rounded.TextSnippet,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(24.dp)
-                    )
-                    Spacer(Modifier.width(12.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            stringResource(R.string.settings_auto_scan_images_pdfs_search),
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            stringResource(R.string.settings_applies_new_saves_only),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Switch(
-                        checked = autoScanOcr,
-                        onCheckedChange = { enabled ->
-                            scope.launch {
-                                viewModel.setAutoScanOcr(enabled)
-                                snackbarHostState.showSnackbar(
-                                    if (enabled) ctx.getString(R.string.settings_auto_scan_new_saves)
-                                    else ctx.getString(R.string.settings_auto_scan_off_new_saves)
-                                )
-                            }
-                        }
-                    )
-                }
-                Spacer(Modifier.height(12.dp))
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .clickable { showOcrLanguages = true }
-                        .padding(vertical = 6.dp)
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            stringResource(R.string.settings_languages_images),
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            ocrLanguagesSummary(ctx.resources, ocrLanguages),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Text(stringResource(R.string.settings_change), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-                }
-                if (showOcrLanguages) {
-                    OcrLanguagesSheet(
-                        on = ocrLanguages,
-                        rereading = ocrRereading,
-                        readyNow = viewModel::readyOcrLanguages,
-                        failed = ocrFailed,
-                        isOnline = viewModel::isOnline,
-                        onRetry = viewModel::retryOcrLanguages,
-                        onToggle = { code, on -> viewModel.setOcrLanguage(code, on) },
-                        onDismiss = { showOcrLanguages = false }
-                    )
-                }
-                Spacer(Modifier.height(12.dp))
-                OutlinedButton(
-                    onClick = {
-                        scope.launch {
-                            busyLabel = ctx.getString(R.string.settings_queueing_text_scan)
-                            runCatching { viewModel.scanExistingSaves() }
-                                .onSuccess { count ->
-                                    snackbarHostState.showSnackbar(
-                                        if (count == 0) ctx.getString(R.string.settings_no_older_images_pdfs_need)
-                                        else ctx.resources.getQuantityString(R.plurals.settings_scan_queued, count, count)
-                                    )
-                                }
-                                .onFailure { snackbarHostState.showSnackbar(ctx.getString(R.string.settings_couldnt_queue_text_scan)) }
-                            busyLabel = null
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(18.dp)
-                ) {
-                    Text(stringResource(R.string.settings_scan_existing_saves), fontWeight = FontWeight.Bold)
-                }
-                Spacer(Modifier.height(14.dp))
-                Text(
-                    stringResource(R.string.settings_pdf_scan_limit),
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    stringResource(R.string.settings_higher_limits_make_more_pages),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.height(8.dp))
-                PageLimitChoices(
-                    selected = pdfPageLimit,
-                    onSelect = { limit ->
-                        scope.launch {
-                            val before = pdfPageLimit
-                            viewModel.setPdfPageLimit(limit)
-                            val all = limit == OcrPreferences.ALL_PDF_PAGES
-                            snackbarHostState.showSnackbar(
-                                when {
-                                    limit > before && all -> ctx.getString(R.string.settings_pdf_limit_raised_all)
-                                    limit > before -> ctx.getString(R.string.settings_pdf_limit_raised, limit)
-                                    all -> ctx.getString(R.string.settings_pdf_limit_lowered_all)
-                                    else -> ctx.getString(R.string.settings_pdf_limit_lowered, limit)
-                                }
-                            )
-                        }
-                    }
-                )
-            }
-
-            Spacer(Modifier.height(16.dp))
-            SettingsSection(title = stringResource(R.string.settings_appearance)) {
+            Spacer(Modifier.height(8.dp))
+            SettingsSection(
+                key = "appearance",
+                title = stringResource(R.string.settings_appearance),
+                icon = Icons.Rounded.Palette,
+                sections = sections,
+                spotlight = spotlight
+            ) {
                 ThemeChoice(
                     mode = ThemeMode.SYSTEM,
                     icon = Icons.Rounded.PhoneAndroid,
@@ -1048,579 +1003,15 @@ fun SettingsScreen(
                     onClick = { onThemeModeChange(ThemeMode.DARK) }
                 )
             }
-
-            Spacer(Modifier.height(16.dp))
-            SettingsSection(title = stringResource(R.string.settings_collections)) {
-                CollectionsManager(
-                    collections = collections,
-                    onCreateClick = { showCreateCollection = true },
-                    onEditCollection = { editingCollection = it }
-                )
-                // One-tap cleanup for people who'd rather start from a
-                // blank grid than the prefilled starters. Only offered
-                // while starter collections still exist.
-                if (collections.any { !it.userCreated }) {
-                    Spacer(Modifier.height(10.dp))
-                    OutlinedButton(
-                        onClick = { showRemoveStarters = true },
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Text(stringResource(R.string.settings_remove_starter_collections_2), fontWeight = FontWeight.Bold)
-                    }
-                }
-            }
-
-            Spacer(Modifier.height(16.dp))
-            SettingsSection(title = stringResource(R.string.settings_offline_reading)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        Icons.AutoMirrored.Rounded.MenuBook,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(24.dp)
-                    )
-                    Spacer(Modifier.width(12.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            stringResource(R.string.settings_save_articles_read_offline),
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            stringResource(R.string.settings_when_save_link_keep_copy),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Switch(
-                        checked = keepOfflineCopies,
-                        onCheckedChange = { enabled ->
-                            scope.launch {
-                                viewModel.setKeepOfflineCopies(enabled)
-                                snackbarHostState.showSnackbar(
-                                    if (enabled) ctx.getString(R.string.settings_new_links_will_saved_offline)
-                                    else ctx.getString(R.string.settings_new_links_wont_saved_offline)
-                                )
-                            }
-                        }
-                    )
-                }
-                if (linksWithoutCopy > 0) {
-                    Spacer(Modifier.height(12.dp))
-                    OutlinedButton(
-                        onClick = {
-                            scope.launch {
-                                val queued = viewModel.saveCopiesForExistingLinks()
-                                snackbarHostState.showSnackbar(
-                                    if (queued == 0) ctx.getString(R.string.settings_none_older_links_can_saved)
-                                    else ctx.resources.getQuantityString(R.plurals.settings_offline_queued, queued, queued)
-                                )
-                            }
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(18.dp)
-                    ) {
-                        Text(stringResource(R.string.settings_save_older_links_too, linksWithoutCopy), fontWeight = FontWeight.Bold)
-                    }
-                }
-                if (offlineCopyStats.count > 0) {
-                    Spacer(Modifier.height(10.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            pluralStringResource(R.plurals.settings_offline_articles_saved, offlineCopyStats.count, offlineCopyStats.count, formatStorage(offlineCopyStats.bytes)),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.weight(1f)
-                        )
-                        TextButton(onClick = { showRemoveOfflineCopies = true }) {
-                            Text(stringResource(R.string.settings_remove_all), color = MaterialTheme.colorScheme.error)
-                        }
-                    }
-                }
-            }
-
-            Spacer(Modifier.height(16.dp))
-            SettingsSection(title = stringResource(R.string.settings_reminders)) {
-                Text(
-                    stringResource(R.string.settings_default_reminder_times),
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    stringResource(R.string.settings_when_tap_quick_reminder_time),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.height(10.dp))
-                ReminderTimeRow(
-                    icon = Icons.Rounded.LightMode,
-                    label = stringResource(R.string.settings_morning_time),
-                    sub = stringResource(R.string.settings_used_tomorrow_weekend_next_week),
-                    time = formatClock(morningReminderTime.hour, morningReminderTime.minute),
-                    onClick = { editingReminderTime = ReminderTimeTarget.MORNING }
-                )
-                Spacer(Modifier.height(8.dp))
-                ReminderTimeRow(
-                    icon = Icons.Rounded.DarkMode,
-                    label = stringResource(R.string.settings_evening_time),
-                    sub = stringResource(R.string.settings_used_tonight),
-                    time = formatClock(eveningReminderTime.hour, eveningReminderTime.minute),
-                    onClick = { editingReminderTime = ReminderTimeTarget.EVENING }
-                )
-                Spacer(Modifier.height(16.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        Icons.Rounded.AutoStories,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(24.dp)
-                    )
-                    Spacer(Modifier.width(12.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            stringResource(R.string.settings_weekly_shelf_nudge),
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            stringResource(R.string.settings_saturday_morning_one_thing_saved),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Switch(
-                        checked = weeklyNudge,
-                        onCheckedChange = { enabled ->
-                            val apply = {
-                                scope.launch {
-                                    viewModel.setWeeklyNudge(enabled)
-                                    snackbarHostState.showSnackbar(
-                                        if (enabled) ctx.getString(R.string.settings_youll_get_one_nudge_saturday)
-                                        else ctx.getString(R.string.settings_weekly_nudge_turned_off)
-                                    )
-                                }
-                                Unit
-                            }
-                            if (enabled) requestNotificationPermission { apply() } else apply()
-                        }
-                    )
-                }
-                Spacer(Modifier.height(16.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        Icons.Rounded.AccessTime,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(24.dp)
-                    )
-                    Spacer(Modifier.width(12.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            stringResource(R.string.settings_time_reminders),
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            if (hasExactAlarmPermission) {
-                                stringResource(R.string.settings_reminders_fire_exact_time_set)
-                            } else {
-                                stringResource(R.string.settings_android_may_delay_reminders_few)
-                            },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-                if (!hasExactAlarmPermission) {
-                    Spacer(Modifier.height(12.dp))
-                    NoticeBanner(
-                        text = stringResource(R.string.settings_dot_reminders_allow_alarms_reminders),
-                        action = stringResource(R.string.settings_open_settings),
-                        pose = KeeperPose.Reminder,
-                        onAction = {
-                            if (!viewModel.openExactAlarmSettings()) {
-                                scope.launch { snackbarHostState.showSnackbar(ctx.getString(R.string.settings_couldnt_open_alarm_settings)) }
-                            }
-                            hasExactAlarmPermission = viewModel.hasExactAlarmPermission()
-                        }
-                    )
-                }
-            }
-
-            Spacer(Modifier.height(16.dp))
-            SettingsSection(title = stringResource(R.string.detail_open_2)) {
-                OpenWithChoices()
-            }
-
-            Spacer(Modifier.height(16.dp))
-            SettingsSection(title = stringResource(R.string.settings_help)) {
-                HelpFlow()
-                Spacer(Modifier.height(12.dp))
-                // The share-sheet flow is the app's core gesture and the
-                // hardest to explain in words — lead with the video.
-                OutlinedButton(
-                    onClick = {
-                        if (!HelpLinks.openShareDemo(ctx)) {
-                            scope.launch {
-                                snackbarHostState.showSnackbar(ctx.getString(R.string.settings_couldnt_open_video_no_browser))
-                            }
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp)
-                ) {
-                    Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.settings_watch_save_any_app), fontWeight = FontWeight.Bold)
-                }
-                Spacer(Modifier.height(10.dp))
-                OutlinedButton(
-                    onClick = { showHelpDetails = !showHelpDetails },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp)
-                ) {
-                    Text(
-                        if (showHelpDetails) stringResource(R.string.settings_hide_detailed_guide) else stringResource(R.string.settings_show_detailed_guide),
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-                if (showHelpDetails) {
-
-                // Grouped instead of a flat 10-row list — earlier the Help
-                // section just stacked HelpItem rows until they read as a
-                // FAQ dump. Three buckets keep each subsection short
-                // enough to scan, and let us add the new features
-                // (Favorites, Archive, Tags, Settings → New collection)
-                // without making the wall taller.
-                Spacer(Modifier.height(14.dp))
-                HelpGroupTitle(stringResource(R.string.settings_basics))
-                HelpItem(
-                    title = stringResource(R.string.settings_save_any_app),
-                    body = stringResource(R.string.settings_tap_share_another_app_choose),
-                    icon = Icons.Rounded.Share
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_add_pettibox),
-                    body = stringResource(R.string.settings_tap_button_home_add_note),
-                    icon = Icons.Rounded.PhoneAndroid
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_find_later),
-                    body = stringResource(R.string.settings_search_words_source_app_file),
-                    icon = Icons.Rounded.Search
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_make_new_collection),
-                    body = stringResource(R.string.settings_use_collections_above_create_rename),
-                    icon = Icons.Rounded.GridView
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_lots_collections_search_them),
-                    body = stringResource(R.string.settings_once_have_more_than_8),
-                    icon = Icons.Rounded.Search
-                )
-
-                Spacer(Modifier.height(14.dp))
-                HelpGroupTitle(stringResource(R.string.settings_get_more_out))
-                HelpItem(
-                    title = stringResource(R.string.settings_long_press_quick_actions),
-                    body = stringResource(R.string.settings_press_hold_any_save_pin),
-                    icon = Icons.Rounded.TouchApp
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_love_see_all_favorites),
-                    body = stringResource(R.string.settings_tap_heart_save_long_press),
-                    icon = Icons.Rounded.Favorite
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_tags_cut_across_collections),
-                    body = stringResource(R.string.settings_save_lives_one_collection_but),
-                    icon = Icons.Rounded.LocalOffer
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_edit_anytime_saves_itself),
-                    body = stringResource(R.string.settings_open_any_save_change_its),
-                    icon = Icons.Rounded.Edit
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_unread_read_later_list),
-                    body = stringResource(R.string.settings_anything_save_stays_browse_unread),
-                    icon = Icons.Rounded.AutoStories
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_widget_app_icon_shortcuts),
-                    body = stringResource(R.string.settings_long_press_pettibox_icon_new),
-                    icon = Icons.Rounded.Widgets
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_archive_when_youre_done),
-                    body = stringResource(R.string.settings_archived_saves_disappear_home_but),
-                    icon = Icons.Rounded.Archive
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_remind_me_later),
-                    body = stringResource(R.string.settings_tap_clock_any_save_save),
-                    icon = Icons.Rounded.AccessTime
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_read_links_offline),
-                    body = stringResource(R.string.settings_when_save_link_pettibox_keeps),
-                    icon = Icons.AutoMirrored.Rounded.MenuBook
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_pictures_every_link),
-                    body = stringResource(R.string.settings_links_show_picture_website_provides),
-                    icon = Icons.Rounded.Wallpaper
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_no_offline_copy),
-                    body = stringResource(R.string.settings_some_pages_cant_copied_paywalled),
-                    icon = Icons.AutoMirrored.Rounded.MenuBook
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_zoom_pictures_read_pdfs),
-                    body = stringResource(R.string.settings_tap_picture_open_full_screen),
-                    icon = Icons.Rounded.ZoomIn
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_text_recognition_optional),
-                    body = stringResource(R.string.settings_auto_scan_makes_text_screenshots),
-                    icon = Icons.AutoMirrored.Rounded.TextSnippet
-                )
-
-                Spacer(Modifier.height(14.dp))
-                HelpGroupTitle(stringResource(R.string.settings_backups_safety))
-                HelpItem(
-                    title = stringResource(R.string.settings_share_remove_safely),
-                    body = stringResource(R.string.settings_open_saved_item_share_one),
-                    icon = Icons.Rounded.Share
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_deleted_something_mistake),
-                    body = stringResource(R.string.settings_deleted_saves_wait_browse_recently),
-                    icon = Icons.Rounded.RestoreFromTrash
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_lock_pettibox),
-                    body = stringResource(R.string.settings_turn_app_lock_under_privacy),
-                    icon = Icons.Rounded.Lock
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_lock_collection),
-                    body = stringResource(R.string.settings_open_collection_tap_edit_turn),
-                    icon = Icons.Rounded.Lock
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_sync_between_devices),
-                    body = stringResource(R.string.settings_turn_sync_between_devices_each),
-                    icon = Icons.Rounded.Sync
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_where_my_library_kept),
-                    body = stringResource(R.string.settings_pettibox_has_no_servers_library),
-                    icon = Icons.Rounded.Lock
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_edited_two_devices),
-                    body = stringResource(R.string.settings_if_same_title_note_link),
-                    icon = Icons.Rounded.Devices
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_back_up_shelf),
-                    body = stringResource(R.string.settings_every_backup_always_keeps_copy),
-                    icon = Icons.Rounded.Download
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_restore_backup_2),
-                    body = stringResource(R.string.settings_new_phone_need_recover_tap),
-                    icon = Icons.Rounded.FolderOpen
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_bring_bookmarks_other_apps),
-                    body = stringResource(R.string.settings_coming_chrome_firefox_raindrop_io),
-                    icon = Icons.Rounded.FolderOpen
-                )
-                HelpItem(
-                    title = stringResource(R.string.settings_back_up_google_drive),
-                    body = stringResource(R.string.settings_connect_google_drive_backup_section),
-                    icon = Icons.Rounded.Cloud
-                )
-                }
-            }
-
-            Spacer(Modifier.height(16.dp))
-            SettingsSection(title = stringResource(R.string.settings_privacy)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        Icons.Rounded.Lock,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(24.dp)
-                    )
-                    Spacer(Modifier.width(12.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            stringResource(R.string.settings_lock_pettibox),
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            stringResource(R.string.settings_ask_fingerprint_face_phone_pin),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Switch(
-                        checked = appLockOn,
-                        onCheckedChange = { enabled ->
-                            val activity = ctx as? androidx.fragment.app.FragmentActivity
-                            when {
-                                !enabled -> scope.launch {
-                                    viewModel.setAppLock(false)
-                                    snackbarHostState.showSnackbar(ctx.getString(R.string.settings_app_lock_off))
-                                }
-                                !AppLockSession.isAvailable(ctx) -> scope.launch {
-                                    snackbarHostState.showSnackbar(
-                                        ctx.getString(R.string.settings_set_up_screen_lock_pin)
-                                    )
-                                }
-                                // Confirm it works before switching it on, so no one locks themselves out.
-                                activity != null -> AppLockSession.prompt(
-                                    activity,
-                                    title = ctx.getString(R.string.settings_turn_app_lock),
-                                    onSuccess = {
-                                        scope.launch {
-                                            viewModel.setAppLock(true)
-                                            snackbarHostState.showSnackbar(ctx.getString(R.string.settings_app_lock))
-                                        }
-                                    }
-                                )
-                            }
-                        }
-                    )
-                }
-                if (appLockOn && !appLockAvailable) {
-                    // The gate steps aside when there's nothing to unlock
-                    // with; say so instead of showing a switch that lies.
-                    Spacer(Modifier.height(10.dp))
-                    Text(
-                        stringResource(R.string.settings_paused_phone_has_no_screen),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.error
-                    )
-                } else if (appLockOn) {
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        stringResource(R.string.settings_lock_after_leaving),
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    LockAfterChoices(
-                        selectedMs = appLockAfterMs,
-                        onSelect = { ms -> scope.launch { viewModel.setAppLockAfterMs(ms) } }
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        stringResource(R.string.settings_locking_phones_screen_always_locks),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-
-                // Locked collections. Looks the same whether or not any exist,
-                // so Settings gives nothing away until after an unlock.
-                Spacer(Modifier.height(16.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        if (collectionsUnlocked) Icons.Rounded.LockOpen else Icons.Rounded.Lock,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(24.dp)
-                    )
-                    Spacer(Modifier.width(12.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            stringResource(R.string.settings_locked_collections),
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            stringResource(R.string.settings_lock_collection_its_edit_screen),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    TextButton(onClick = {
-                        val activity = ctx as? androidx.fragment.app.FragmentActivity
-                        when {
-                            collectionsUnlocked -> {
-                                AppLockSession.lockCollections()
-                                scope.launch { snackbarHostState.showSnackbar(ctx.getString(R.string.settings_locked_collections_hidden_again)) }
-                            }
-                            activity != null -> AppLockSession.unlockCollections(activity) {
-                                scope.launch {
-                                    if (viewModel.lockedCollectionCount() > 0) {
-                                        onOpenBrowse()
-                                    } else {
-                                        snackbarHostState.showSnackbar(
-                                            ctx.getString(R.string.settings_nothing_locked_yet_lock_collection)
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }) {
-                        Text(if (collectionsUnlocked) stringResource(R.string.settings_lock_again) else stringResource(R.string.settings_open), fontWeight = FontWeight.Bold)
-                    }
-                }
-                Spacer(Modifier.height(8.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Spacer(Modifier.width(36.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            stringResource(R.string.settings_show_locked_browse),
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            if (showLockedTile) stringResource(R.string.settings_locked_tile_bottom_browse_opens)
-                            else stringResource(R.string.settings_no_trace_browse_open_them),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Switch(
-                        checked = showLockedTile,
-                        onCheckedChange = { show -> scope.launch { viewModel.setShowLockedTile(show) } }
-                    )
-                }
-            }
-
-            Spacer(Modifier.height(16.dp))
-            SettingsSection(title = stringResource(R.string.settings_backup)) {
+            SettingsGroupTitle(stringResource(R.string.settings_group_library))
+            Spacer(Modifier.height(8.dp))
+            SettingsSection(
+                key = "backup",
+                title = stringResource(R.string.settings_backup),
+                icon = Icons.Rounded.Backup,
+                sections = sections,
+                spotlight = spotlight
+            ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
@@ -1827,9 +1218,14 @@ fun SettingsScreen(
                     Text(stringResource(R.string.settings_export_share_backup_file), fontWeight = FontWeight.Bold)
                 }
             }
-
-            Spacer(Modifier.height(16.dp))
-            SettingsSection(title = stringResource(R.string.settings_move_between_apps)) {
+            Spacer(Modifier.height(8.dp))
+            SettingsSection(
+                key = "move",
+                title = stringResource(R.string.settings_move_between_apps),
+                icon = Icons.Rounded.SwapHoriz,
+                sections = sections,
+                spotlight = spotlight
+            ) {
                 Text(
                     stringResource(R.string.settings_coming_chrome_firefox_raindrop_io_2),
                     style = MaterialTheme.typography.bodySmall,
@@ -1896,9 +1292,757 @@ fun SettingsScreen(
                     Text(stringResource(R.string.settings_export_links_csv), fontWeight = FontWeight.Bold)
                 }
             }
+            Spacer(Modifier.height(8.dp))
+            SettingsSection(
+                key = "collections",
+                title = stringResource(R.string.settings_collections),
+                icon = Icons.Rounded.GridView,
+                sections = sections,
+                spotlight = spotlight
+            ) {
+                CollectionsManager(
+                    collections = collections,
+                    onCreateClick = { showCreateCollection = true },
+                    onEditCollection = { editingCollection = it }
+                )
+                // One-tap cleanup for people who'd rather start from a
+                // blank grid than the prefilled starters. Only offered
+                // while starter collections still exist.
+                if (collections.any { !it.userCreated }) {
+                    Spacer(Modifier.height(10.dp))
+                    OutlinedButton(
+                        onClick = { showRemoveStarters = true },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Text(stringResource(R.string.settings_remove_starter_collections_2), fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+            SettingsGroupTitle(stringResource(R.string.settings_group_saving))
+            Spacer(Modifier.height(8.dp))
+            SettingsSection(
+                key = "ocr",
+                title = stringResource(R.string.settings_text_recognition),
+                icon = Icons.Rounded.DocumentScanner,
+                sections = sections,
+                spotlight = spotlight
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        Icons.AutoMirrored.Rounded.TextSnippet,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(24.dp)
+                    )
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.settings_auto_scan_images_pdfs_search),
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            stringResource(R.string.settings_applies_new_saves_only),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = autoScanOcr,
+                        onCheckedChange = { enabled ->
+                            scope.launch {
+                                viewModel.setAutoScanOcr(enabled)
+                                snackbarHostState.showSnackbar(
+                                    if (enabled) ctx.getString(R.string.settings_auto_scan_new_saves)
+                                    else ctx.getString(R.string.settings_auto_scan_off_new_saves)
+                                )
+                            }
+                        }
+                    )
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable { showOcrLanguages = true }
+                        .padding(vertical = 6.dp)
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.settings_languages_images),
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            ocrLanguagesSummary(ctx.resources, ocrLanguages),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Text(stringResource(R.string.settings_change), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                }
+                if (showOcrLanguages) {
+                    OcrLanguagesSheet(
+                        on = ocrLanguages,
+                        rereading = ocrRereading,
+                        readyNow = viewModel::readyOcrLanguages,
+                        failed = ocrFailed,
+                        isOnline = viewModel::isOnline,
+                        onRetry = viewModel::retryOcrLanguages,
+                        onToggle = { code, on -> viewModel.setOcrLanguage(code, on) },
+                        onDismiss = { showOcrLanguages = false }
+                    )
+                }
+                Spacer(Modifier.height(12.dp))
+                OutlinedButton(
+                    onClick = {
+                        scope.launch {
+                            busyLabel = ctx.getString(R.string.settings_queueing_text_scan)
+                            runCatching { viewModel.scanExistingSaves() }
+                                .onSuccess { count ->
+                                    snackbarHostState.showSnackbar(
+                                        if (count == 0) ctx.getString(R.string.settings_no_older_images_pdfs_need)
+                                        else ctx.resources.getQuantityString(R.plurals.settings_scan_queued, count, count)
+                                    )
+                                }
+                                .onFailure { snackbarHostState.showSnackbar(ctx.getString(R.string.settings_couldnt_queue_text_scan)) }
+                            busyLabel = null
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(18.dp)
+                ) {
+                    Text(stringResource(R.string.settings_scan_existing_saves), fontWeight = FontWeight.Bold)
+                }
+                Spacer(Modifier.height(14.dp))
+                Text(
+                    stringResource(R.string.settings_pdf_scan_limit),
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    stringResource(R.string.settings_higher_limits_make_more_pages),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(8.dp))
+                PageLimitChoices(
+                    selected = pdfPageLimit,
+                    onSelect = { limit ->
+                        scope.launch {
+                            val before = pdfPageLimit
+                            viewModel.setPdfPageLimit(limit)
+                            val all = limit == OcrPreferences.ALL_PDF_PAGES
+                            snackbarHostState.showSnackbar(
+                                when {
+                                    limit > before && all -> ctx.getString(R.string.settings_pdf_limit_raised_all)
+                                    limit > before -> ctx.getString(R.string.settings_pdf_limit_raised, limit)
+                                    all -> ctx.getString(R.string.settings_pdf_limit_lowered_all)
+                                    else -> ctx.getString(R.string.settings_pdf_limit_lowered, limit)
+                                }
+                            )
+                        }
+                    }
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            SettingsSection(
+                key = "offline",
+                title = stringResource(R.string.settings_offline_reading),
+                icon = Icons.Rounded.OfflinePin,
+                sections = sections,
+                spotlight = spotlight
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        Icons.AutoMirrored.Rounded.MenuBook,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(24.dp)
+                    )
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.settings_save_articles_read_offline),
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            stringResource(R.string.settings_when_save_link_keep_copy),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = keepOfflineCopies,
+                        onCheckedChange = { enabled ->
+                            scope.launch {
+                                viewModel.setKeepOfflineCopies(enabled)
+                                snackbarHostState.showSnackbar(
+                                    if (enabled) ctx.getString(R.string.settings_new_links_will_saved_offline)
+                                    else ctx.getString(R.string.settings_new_links_wont_saved_offline)
+                                )
+                            }
+                        }
+                    )
+                }
+                if (linksWithoutCopy > 0) {
+                    Spacer(Modifier.height(12.dp))
+                    OutlinedButton(
+                        onClick = {
+                            scope.launch {
+                                val queued = viewModel.saveCopiesForExistingLinks()
+                                snackbarHostState.showSnackbar(
+                                    if (queued == 0) ctx.getString(R.string.settings_none_older_links_can_saved)
+                                    else ctx.resources.getQuantityString(R.plurals.settings_offline_queued, queued, queued)
+                                )
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(18.dp)
+                    ) {
+                        Text(stringResource(R.string.settings_save_older_links_too, linksWithoutCopy), fontWeight = FontWeight.Bold)
+                    }
+                }
+                if (offlineCopyStats.count > 0) {
+                    Spacer(Modifier.height(10.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            pluralStringResource(R.plurals.settings_offline_articles_saved, offlineCopyStats.count, offlineCopyStats.count, formatStorage(offlineCopyStats.bytes)),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.weight(1f)
+                        )
+                        TextButton(onClick = { showRemoveOfflineCopies = true }) {
+                            Text(stringResource(R.string.settings_remove_all), color = MaterialTheme.colorScheme.error)
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            SettingsSection(
+                key = "reminders",
+                title = stringResource(R.string.settings_reminders),
+                icon = Icons.Rounded.NotificationsNone,
+                sections = sections,
+                spotlight = spotlight
+            ) {
+                Text(
+                    stringResource(R.string.settings_default_reminder_times),
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    stringResource(R.string.settings_when_tap_quick_reminder_time),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(10.dp))
+                ReminderTimeRow(
+                    icon = Icons.Rounded.LightMode,
+                    label = stringResource(R.string.settings_morning_time),
+                    sub = stringResource(R.string.settings_used_tomorrow_weekend_next_week),
+                    time = formatClock(morningReminderTime.hour, morningReminderTime.minute),
+                    onClick = { editingReminderTime = ReminderTimeTarget.MORNING }
+                )
+                Spacer(Modifier.height(8.dp))
+                ReminderTimeRow(
+                    icon = Icons.Rounded.DarkMode,
+                    label = stringResource(R.string.settings_evening_time),
+                    sub = stringResource(R.string.settings_used_tonight),
+                    time = formatClock(eveningReminderTime.hour, eveningReminderTime.minute),
+                    onClick = { editingReminderTime = ReminderTimeTarget.EVENING }
+                )
+                Spacer(Modifier.height(16.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        Icons.Rounded.AutoStories,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(24.dp)
+                    )
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.settings_weekly_shelf_nudge),
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            stringResource(R.string.settings_saturday_morning_one_thing_saved),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = weeklyNudge,
+                        onCheckedChange = { enabled ->
+                            val apply = {
+                                scope.launch {
+                                    viewModel.setWeeklyNudge(enabled)
+                                    snackbarHostState.showSnackbar(
+                                        if (enabled) ctx.getString(R.string.settings_youll_get_one_nudge_saturday)
+                                        else ctx.getString(R.string.settings_weekly_nudge_turned_off)
+                                    )
+                                }
+                                Unit
+                            }
+                            if (enabled) requestNotificationPermission { apply() } else apply()
+                        }
+                    )
+                }
+                Spacer(Modifier.height(16.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        Icons.Rounded.AccessTime,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(24.dp)
+                    )
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.settings_time_reminders),
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            if (hasExactAlarmPermission) {
+                                stringResource(R.string.settings_reminders_fire_exact_time_set)
+                            } else {
+                                stringResource(R.string.settings_android_may_delay_reminders_few)
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+                if (!hasExactAlarmPermission) {
+                    Spacer(Modifier.height(12.dp))
+                    NoticeBanner(
+                        text = stringResource(R.string.settings_dot_reminders_allow_alarms_reminders),
+                        action = stringResource(R.string.settings_open_settings),
+                        pose = KeeperPose.Reminder,
+                        onAction = {
+                            if (!viewModel.openExactAlarmSettings()) {
+                                scope.launch { snackbarHostState.showSnackbar(ctx.getString(R.string.settings_couldnt_open_alarm_settings)) }
+                            }
+                            hasExactAlarmPermission = viewModel.hasExactAlarmPermission()
+                        }
+                    )
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            SettingsSection(
+                key = "openwith",
+                title = stringResource(R.string.detail_open_2),
+                icon = Icons.Rounded.OpenInBrowser,
+                sections = sections,
+                spotlight = spotlight
+            ) {
+                OpenWithChoices()
+            }
+            SettingsGroupTitle(stringResource(R.string.settings_group_help))
+            Spacer(Modifier.height(8.dp))
+            SettingsSection(
+                key = "privacy",
+                title = stringResource(R.string.settings_privacy),
+                icon = Icons.Rounded.Lock,
+                sections = sections,
+                spotlight = spotlight
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        Icons.Rounded.Lock,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(24.dp)
+                    )
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.settings_lock_pettibox),
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            stringResource(R.string.settings_ask_fingerprint_face_phone_pin),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = appLockOn,
+                        onCheckedChange = { enabled ->
+                            val activity = ctx as? androidx.fragment.app.FragmentActivity
+                            when {
+                                !enabled -> scope.launch {
+                                    viewModel.setAppLock(false)
+                                    snackbarHostState.showSnackbar(ctx.getString(R.string.settings_app_lock_off))
+                                }
+                                !AppLockSession.isAvailable(ctx) -> scope.launch {
+                                    snackbarHostState.showSnackbar(
+                                        ctx.getString(R.string.settings_set_up_screen_lock_pin)
+                                    )
+                                }
+                                // Confirm it works before switching it on, so no one locks themselves out.
+                                activity != null -> AppLockSession.prompt(
+                                    activity,
+                                    title = ctx.getString(R.string.settings_turn_app_lock),
+                                    onSuccess = {
+                                        scope.launch {
+                                            viewModel.setAppLock(true)
+                                            snackbarHostState.showSnackbar(ctx.getString(R.string.settings_app_lock))
+                                        }
+                                    }
+                                )
+                            }
+                        }
+                    )
+                }
+                if (appLockOn && !appLockAvailable) {
+                    // The gate steps aside when there's nothing to unlock
+                    // with; say so instead of showing a switch that lies.
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        stringResource(R.string.settings_paused_phone_has_no_screen),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                } else if (appLockOn) {
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        stringResource(R.string.settings_lock_after_leaving),
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    LockAfterChoices(
+                        selectedMs = appLockAfterMs,
+                        onSelect = { ms -> scope.launch { viewModel.setAppLockAfterMs(ms) } }
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        stringResource(R.string.settings_locking_phones_screen_always_locks),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
 
-            Spacer(Modifier.height(16.dp))
-            SettingsSection(title = stringResource(R.string.settings_about)) {
+                // Locked collections. Looks the same whether or not any exist,
+                // so Settings gives nothing away until after an unlock.
+                Spacer(Modifier.height(16.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        if (collectionsUnlocked) Icons.Rounded.LockOpen else Icons.Rounded.Lock,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(24.dp)
+                    )
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.settings_locked_collections),
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            stringResource(R.string.settings_lock_collection_its_edit_screen),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    TextButton(onClick = {
+                        val activity = ctx as? androidx.fragment.app.FragmentActivity
+                        when {
+                            collectionsUnlocked -> {
+                                AppLockSession.lockCollections()
+                                scope.launch { snackbarHostState.showSnackbar(ctx.getString(R.string.settings_locked_collections_hidden_again)) }
+                            }
+                            activity != null -> AppLockSession.unlockCollections(activity) {
+                                scope.launch {
+                                    if (viewModel.lockedCollectionCount() > 0) {
+                                        onOpenBrowse()
+                                    } else {
+                                        snackbarHostState.showSnackbar(
+                                            ctx.getString(R.string.settings_nothing_locked_yet_lock_collection)
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }) {
+                        Text(if (collectionsUnlocked) stringResource(R.string.settings_lock_again) else stringResource(R.string.settings_open), fontWeight = FontWeight.Bold)
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Spacer(Modifier.width(36.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.settings_show_locked_browse),
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            if (showLockedTile) stringResource(R.string.settings_locked_tile_bottom_browse_opens)
+                            else stringResource(R.string.settings_no_trace_browse_open_them),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = showLockedTile,
+                        onCheckedChange = { show -> scope.launch { viewModel.setShowLockedTile(show) } }
+                    )
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            SettingsSection(
+                key = "help",
+                title = stringResource(R.string.settings_help),
+                icon = Icons.AutoMirrored.Rounded.HelpOutline,
+                sections = sections,
+                spotlight = spotlight
+            ) {
+                OutlinedButton(
+                    onClick = { tourOn = true },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Icon(Icons.Rounded.TouchApp, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.tour_take), fontWeight = FontWeight.Bold)
+                }
+                Spacer(Modifier.height(16.dp))
+                HelpFlow()
+                Spacer(Modifier.height(12.dp))
+                // The share-sheet flow is the app's core gesture and the
+                // hardest to explain in words — lead with the video.
+                OutlinedButton(
+                    onClick = {
+                        if (!HelpLinks.openShareDemo(ctx)) {
+                            scope.launch {
+                                snackbarHostState.showSnackbar(ctx.getString(R.string.settings_couldnt_open_video_no_browser))
+                            }
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.settings_watch_save_any_app), fontWeight = FontWeight.Bold)
+                }
+                Spacer(Modifier.height(10.dp))
+                OutlinedButton(
+                    onClick = { showHelpDetails = !showHelpDetails },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Text(
+                        if (showHelpDetails) stringResource(R.string.settings_hide_detailed_guide) else stringResource(R.string.settings_show_detailed_guide),
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+                if (showHelpDetails) {
+
+                // Grouped instead of a flat 10-row list — earlier the Help
+                // section just stacked HelpItem rows until they read as a
+                // FAQ dump. Three buckets keep each subsection short
+                // enough to scan, and let us add the new features
+                // (Favorites, Archive, Tags, Settings → New collection)
+                // without making the wall taller.
+                Spacer(Modifier.height(14.dp))
+                HelpGroupTitle(stringResource(R.string.settings_basics))
+                HelpItem(
+                    title = stringResource(R.string.settings_save_any_app),
+                    body = stringResource(R.string.settings_tap_share_another_app_choose),
+                    icon = Icons.Rounded.Share
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_add_pettibox),
+                    body = stringResource(R.string.settings_tap_button_home_add_note),
+                    icon = Icons.Rounded.PhoneAndroid
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_find_later),
+                    body = stringResource(R.string.settings_search_words_source_app_file),
+                    icon = Icons.Rounded.Search
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_make_new_collection),
+                    body = stringResource(R.string.settings_use_collections_above_create_rename),
+                    icon = Icons.Rounded.GridView
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_lots_collections_search_them),
+                    body = stringResource(R.string.settings_once_have_more_than_8),
+                    icon = Icons.Rounded.Search
+                )
+
+                Spacer(Modifier.height(14.dp))
+                HelpGroupTitle(stringResource(R.string.settings_get_more_out))
+                HelpItem(
+                    title = stringResource(R.string.settings_long_press_quick_actions),
+                    body = stringResource(R.string.settings_press_hold_any_save_pin),
+                    icon = Icons.Rounded.TouchApp
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_love_see_all_favorites),
+                    body = stringResource(R.string.settings_tap_heart_save_long_press),
+                    icon = Icons.Rounded.Favorite
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_tags_cut_across_collections),
+                    body = stringResource(R.string.settings_save_lives_one_collection_but),
+                    icon = Icons.Rounded.LocalOffer
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_edit_anytime_saves_itself),
+                    body = stringResource(R.string.settings_open_any_save_change_its),
+                    icon = Icons.Rounded.Edit
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_unread_read_later_list),
+                    body = stringResource(R.string.settings_anything_save_stays_browse_unread),
+                    icon = Icons.Rounded.AutoStories
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_widget_app_icon_shortcuts),
+                    body = stringResource(R.string.settings_long_press_pettibox_icon_new),
+                    icon = Icons.Rounded.Widgets
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_archive_when_youre_done),
+                    body = stringResource(R.string.settings_archived_saves_disappear_home_but),
+                    icon = Icons.Rounded.Archive
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_remind_me_later),
+                    body = stringResource(R.string.settings_tap_clock_any_save_save),
+                    icon = Icons.Rounded.AccessTime
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_read_links_offline),
+                    body = stringResource(R.string.settings_when_save_link_pettibox_keeps),
+                    icon = Icons.AutoMirrored.Rounded.MenuBook
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_pictures_every_link),
+                    body = stringResource(R.string.settings_links_show_picture_website_provides),
+                    icon = Icons.Rounded.Wallpaper
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_no_offline_copy),
+                    body = stringResource(R.string.settings_some_pages_cant_copied_paywalled),
+                    icon = Icons.AutoMirrored.Rounded.MenuBook
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_zoom_pictures_read_pdfs),
+                    body = stringResource(R.string.settings_tap_picture_open_full_screen),
+                    icon = Icons.Rounded.ZoomIn
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_text_recognition_optional),
+                    body = stringResource(R.string.settings_auto_scan_makes_text_screenshots),
+                    icon = Icons.AutoMirrored.Rounded.TextSnippet
+                )
+
+                Spacer(Modifier.height(14.dp))
+                HelpGroupTitle(stringResource(R.string.settings_backups_safety))
+                HelpItem(
+                    title = stringResource(R.string.settings_share_remove_safely),
+                    body = stringResource(R.string.settings_open_saved_item_share_one),
+                    icon = Icons.Rounded.Share
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_deleted_something_mistake),
+                    body = stringResource(R.string.settings_deleted_saves_wait_browse_recently),
+                    icon = Icons.Rounded.RestoreFromTrash
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_lock_pettibox),
+                    body = stringResource(R.string.settings_turn_app_lock_under_privacy),
+                    icon = Icons.Rounded.Lock
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_lock_collection),
+                    body = stringResource(R.string.settings_open_collection_tap_edit_turn),
+                    icon = Icons.Rounded.Lock
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_sync_between_devices),
+                    body = stringResource(R.string.settings_turn_sync_between_devices_each),
+                    icon = Icons.Rounded.Sync
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_where_my_library_kept),
+                    body = stringResource(R.string.settings_pettibox_has_no_servers_library),
+                    icon = Icons.Rounded.Lock
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_edited_two_devices),
+                    body = stringResource(R.string.settings_if_same_title_note_link),
+                    icon = Icons.Rounded.Devices
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_back_up_shelf),
+                    body = stringResource(R.string.settings_every_backup_always_keeps_copy),
+                    icon = Icons.Rounded.Download
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_restore_backup_2),
+                    body = stringResource(R.string.settings_new_phone_need_recover_tap),
+                    icon = Icons.Rounded.FolderOpen
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_bring_bookmarks_other_apps),
+                    body = stringResource(R.string.settings_coming_chrome_firefox_raindrop_io),
+                    icon = Icons.Rounded.FolderOpen
+                )
+                HelpItem(
+                    title = stringResource(R.string.settings_back_up_google_drive),
+                    body = stringResource(R.string.settings_connect_google_drive_backup_section),
+                    icon = Icons.Rounded.Cloud
+                )
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            SettingsSection(
+                key = "about",
+                title = stringResource(R.string.settings_about),
+                icon = Icons.Rounded.Info,
+                sections = sections,
+                spotlight = spotlight
+            ) {
                 Text(
                     stringResource(R.string.settings_enjoying_pettibox_ran_into_something),
                     style = MaterialTheme.typography.bodySmall,
@@ -1987,30 +2131,130 @@ fun SettingsScreen(
             Spacer(Modifier.height(20.dp))
             }
         }
+        if (tourOn) {
+            // Start folded, so "Tap a heading to open it" matches what is on screen.
+            LaunchedEffect(Unit) { sections.collapseAll() }
+            SpotlightTour(
+                state = spotlight,
+                steps = listOf(
+                    SpotlightStep("sync", stringResource(R.string.sync_sync_between_devices), stringResource(R.string.tour_sync_body)),
+                    SpotlightStep("language", stringResource(R.string.tour_sections_title), stringResource(R.string.tour_sections_body)),
+                    SpotlightStep("backup", stringResource(R.string.settings_backup), stringResource(R.string.tour_backup_body)),
+                    SpotlightStep("privacy", stringResource(R.string.settings_privacy), stringResource(R.string.tour_privacy_body)),
+                    SpotlightStep("help", stringResource(R.string.settings_help), stringResource(R.string.tour_help_body))
+                ),
+                scrollState = scrollState,
+                onFinish = { tourOn = false }
+            )
+        }
+        }
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun SettingsSection(
+    key: String,
     title: String,
+    icon: ImageVector,
+    sections: SettingsSections,
+    spotlight: SpotlightState,
     content: @Composable () -> Unit
 ) {
+    val expanded = key in sections.open
+    val requester = remember { BringIntoViewRequester() }
+    DisposableEffect(key) {
+        sections.requesters[key] = requester
+        onDispose { sections.requesters.remove(key) }
+    }
+    val chevron by animateFloatAsState(if (expanded) 180f else 0f, label = "chevron")
+    val scheme = MaterialTheme.colorScheme
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .bringIntoViewRequester(requester)
             .clip(RoundedCornerShape(14.dp))
-            .background(MaterialTheme.colorScheme.surface)
-            .padding(16.dp)
+            .background(scheme.surface)
     ) {
-        Text(
-            title,
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
-            color = MaterialTheme.colorScheme.onSurface
-        )
-        Spacer(Modifier.height(12.dp))
-        content()
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .spotlightTarget(spotlight, key)
+                .clickable(role = Role.Button) { sections.toggle(key) }
+                .semantics { stateDescription = if (expanded) "expanded" else "collapsed" }
+                .padding(horizontal = 14.dp, vertical = 12.dp)
+        ) {
+            Box(
+                Modifier
+                    .size(36.dp)
+                    .clip(CircleShape)
+                    .background(scheme.primary.copy(alpha = 0.10f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(icon, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(20.dp))
+            }
+            Spacer(Modifier.width(14.dp))
+            Text(
+                title,
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
+                color = scheme.onSurface,
+                modifier = Modifier.weight(1f)
+            )
+            Icon(
+                Icons.Rounded.ExpandMore,
+                contentDescription = null,
+                tint = scheme.onSurfaceVariant,
+                modifier = Modifier.rotate(chevron)
+            )
+        }
+        AnimatedVisibility(
+            visible = expanded,
+            enter = expandVertically() + fadeIn(),
+            exit = shrinkVertically() + fadeOut()
+        ) {
+            Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp)) {
+                content()
+            }
+        }
     }
 }
+
+/** Small heading over a group of sections. */
+@Composable
+private fun SettingsGroupTitle(title: String) {
+    Spacer(Modifier.height(20.dp))
+    Text(
+        title.uppercase(LocalConfiguration.current.locales[0]), // Turkish "dil" -> "DİL"
+        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp),
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(start = 4.dp)
+    )
+}
+
+/** Which sections are open. Survives rotation; starts all folded each time Settings opens. */
+@OptIn(ExperimentalFoundationApi::class)
+@Stable
+private class SettingsSections(initial: Set<String>) {
+    var open by mutableStateOf(initial)
+    val requesters = mutableMapOf<String, BringIntoViewRequester>()
+    fun toggle(key: String) { open = if (key in open) open - key else open + key }
+    fun show(key: String) { open = open + key }
+    fun collapseAll() { open = emptySet() }
+    suspend fun bringIntoView(key: String) { requesters[key]?.bringIntoView() }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun rememberSettingsSections(): SettingsSections = rememberSaveable(
+    saver = Saver(
+        save = { it.open.joinToString(",") },
+        restore = { saved -> SettingsSections(saved.split(',').filter { it.isNotEmpty() }.toSet()) }
+    )
+) { SettingsSections(emptySet()) }
+
+private const val TIPS_PREFS = "pettibox_tips"
+private const val TIP_SETTINGS_TOUR = "settings_tour_seen"
 
 /** One "where your backups go" line: icon, name, live status, optional trailing action. */
 @Composable

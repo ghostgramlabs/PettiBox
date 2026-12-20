@@ -391,4 +391,7 @@
     <string name="settings_open_with_some">PettiBox mở các mục này bằng ứng dụng bạn đã chọn. Quên một mục để được hỏi lại.</string>
     <string name="settings_open_with_files_of_type">Tệp %1$s</string>
     <string name="settings_open_with_forget">Quên</string>
+    <string name="sync_chrome_title">PettiBox cho Chrome</string>
+    <string name="sync_chrome_body">Lưu trang từ Chrome trên máy tính vào chính thư viện này. Gửi đường liên kết cho chính bạn, mở trên máy tính và đăng nhập bằng cùng tài khoản Google.</string>
+    <string name="sync_chrome_get">Gửi liên kết</string>
 </resources>

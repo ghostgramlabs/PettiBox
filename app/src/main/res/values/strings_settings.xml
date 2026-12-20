@@ -406,4 +406,7 @@
     <string name="settings_open_with_some">PettiBox opens these in the app you picked. Forget one to be asked again.</string>
     <string name="settings_open_with_files_of_type">%1$s files</string>
     <string name="settings_open_with_forget">Forget</string>
+    <string name="sync_chrome_title">PettiBox for Chrome</string>
+    <string name="sync_chrome_body">Save pages from Chrome on your computer into this same library. Send yourself the link, open it on your computer, and sign in with the same Google account.</string>
+    <string name="sync_chrome_get">Send link</string>
 </resources>

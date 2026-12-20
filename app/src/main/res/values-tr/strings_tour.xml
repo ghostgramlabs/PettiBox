@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings groups and the Settings spotlight tour. -->
+<resources>
+    <string name="settings_group_look">Görünüm ve dil</string>
+    <string name="settings_group_library">Kitaplığın</string>
+    <string name="settings_group_saving">Kaydetme ve okuma</string>
+    <string name="settings_group_help">Gizlilik ve yardım</string>
+    <string name="tour_step_count" formatted="true">%1$d / %2$d</string>
+    <string name="tour_skip">Geç</string>
+    <string name="tour_back">Geri</string>
+    <string name="tour_next">İleri</string>
+    <string name="tour_done">Tamam</string>
+    <string name="tour_take">Turu başlat</string>
+    <string name="tour_sync_body">Telefonlarında, tabletlerinde ve bilgisayarında aynı kitaplık. Chrome için PettiBox da burada.</string>
+    <string name="tour_sections_title">Açmak için bir başlığa dokun</string>
+    <string name="tour_sections_body">Ayarlar gruplanıp katlandı. İçinde ne olduğunu görmek için bir başlığa dokun, kapatmak için yeniden dokun.</string>
+    <string name="tour_backup_body">Her gece bu telefona, Google Drive\'a ya da seçtiğin bir klasöre güvenlik kopyası. Yedeği geri yükleme ve dışa aktarma da burada.</string>
+    <string name="tour_privacy_body">PettiBox\'ı parmak izi, yüz ya da PIN ile kilitle; kilidi açana kadar koleksiyonları gizle.</string>
+    <string name="tour_help_body">Herhangi bir uygulamadan kaydetmeyi anlatan kısa rehberi izle ya da bu turu buradan yeniden başlat.</string>
+</resources>

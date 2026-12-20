@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings groups and the Settings spotlight tour. -->
+<resources>
+    <string name="settings_group_look">రూపం &amp; భాష</string>
+    <string name="settings_group_library">మీ లైబ్రరీ</string>
+    <string name="settings_group_saving">సేవ్ చేయడం &amp; చదవడం</string>
+    <string name="settings_group_help">గోప్యత &amp; సహాయం</string>
+    <string name="tour_step_count" formatted="true">%2$dలో %1$d</string>
+    <string name="tour_skip">దాటవేయి</string>
+    <string name="tour_back">వెనుకకు</string>
+    <string name="tour_next">తర్వాత</string>
+    <string name="tour_done">పూర్తయింది</string>
+    <string name="tour_take">టూర్ చూడండి</string>
+    <string name="tour_sync_body">మీ ఫోన్‌లు, టాబ్లెట్‌లు, కంప్యూటర్‌లో ఒకే లైబ్రరీ. Chrome కోసం PettiBox కూడా ఇక్కడే ఉంది.</string>
+    <string name="tour_sections_title">తెరవడానికి శీర్షికను నొక్కండి</string>
+    <string name="tour_sections_body">సెట్టింగ్స్ గ్రూపులుగా మడిచి ఉన్నాయి. లోపల ఏముందో చూడటానికి ఏదైనా శీర్షికను నొక్కండి, మూసేయడానికి మళ్లీ నొక్కండి.</string>
+    <string name="tour_backup_body">ప్రతి రాత్రి ఈ ఫోన్‌లో, Google Driveలో లేదా మీరు ఎంచుకున్న ఫోల్డర్‌లో భద్రతా కాపీ. బ్యాకప్‌ను పునరుద్ధరించడం, ఎగుమతి కూడా ఇక్కడే.</string>
+    <string name="tour_privacy_body">వేలిముద్ర, ముఖం లేదా PINతో PettiBoxను లాక్ చేయండి, అన్‌లాక్ చేసే వరకు కలెక్షన్‌లను దాచండి.</string>
+    <string name="tour_help_body">ఏ యాప్ నుంచైనా సేవ్ చేసే చిన్న గైడ్ చూడండి, లేదా ఇక్కడి నుంచి ఈ టూర్‌ను మళ్లీ చూడండి.</string>
+</resources>

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash, randomBytes } from 'node:crypto';
 import { SyncEngine, memoryStore, deviceOf, shardName, urlKey, cleanTags } from '../sync/engine.js';
 import { encodeShard } from '../sync/codec.js';
-import { diff, KIND_COLLECTION, KIND_ITEM, F, shardOf } from '../sync/model.js';
+import { diff, KIND_COLLECTION, KIND_ITEM, F, shardOf, isTrashed } from '../sync/model.js';
 import { gzip, gunzip, md5 } from '../sync/bytes.js';
 
 /** The Drive folder: name -> { id, json, md5 }. */
@@ -108,6 +108,24 @@ test('locked collections and their saves never show in the browser', async () =>
   assert.deepEqual(lib.items.map((i) => i.title), ['Open']);
   assert.equal(lib.collections.find((c) => c.id === 'user_secret'), undefined);
   assert.ok(id);
+
+  // Saving a link that's hidden in the locked collection makes a new, visible
+  // save, as on the phone: no "already saved", no hint at the hidden one.
+  assert.equal(await phone.savedPage('https://example.com/private'), null);
+  const again = await phone.saveLink({ url: 'https://example.com/private', title: 'Private again' });
+  assert.equal(again.existed, false);
+  assert.notEqual(again.id, id);
+  assert.deepEqual((await phone.library()).items.map((i) => i.title).sort(), ['Open', 'Private again']);
+  assert.equal((await phone.savedPage('https://example.com/private'))?.id, again.id);
+
+  // One in Recently deleted inside the locked collection isn't brought back.
+  const { id: gone } = await phone.saveLink({ url: 'https://example.com/tucked', title: 'Tucked', cat: 'user_secret' });
+  await phone.trash(gone);
+  const fresh = await phone.saveLink({ url: 'https://example.com/tucked', title: 'Tucked' });
+  assert.equal(fresh.existed, false);
+  assert.notEqual(fresh.id, gone);
+  const hidden = await phone.record('item', gone);
+  assert.ok(isTrashed(hidden), 'the hidden save stays in Recently deleted');
 });
 
 test('a damaged file is skipped whole and picked up once it is fixed', async () => {

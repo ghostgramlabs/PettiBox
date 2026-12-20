@@ -42,9 +42,11 @@ SAO LƯU VÀ KHÔI PHỤC, KỂ CẢ LÊN GOOGLE DRIVE
 
 Bật sao lưu tự động mỗi đêm và kết nối Google Drive của riêng bạn. Bộ sưu tập, thẻ, ghi chú, tệp đính kèm và bài viết ngoại tuyến đều được bao gồm. Điện thoại mới? Khôi phục mọi thứ chỉ với vài lần chạm. PettiBox chỉ thấy các tệp sao lưu do chính nó tạo, không bao giờ thấy phần còn lại trong Drive của bạn.
 
-ĐỒNG BỘ ĐIỆN THOẠI VÀ MÁY TÍNH BẢNG
+ĐỒNG BỘ ĐIỆN THOẠI, MÁY TÍNH BẢNG VÀ MÁY TÍNH
 
 Bật đồng bộ để có cùng một thư viện trên các điện thoại và máy tính bảng Android, qua thư mục PettiBox trong Google Drive của riêng bạn. PettiBox không có máy chủ, và chúng tôi không thể thấy những gì bạn lưu.
+
+Dùng máy tính? Tìm "PettiBox" trên Chrome Web Store để lưu trang từ Chrome nữa.
 
 PETTIBOX NÓI NGÔN NGỮ CỦA BẠN
 

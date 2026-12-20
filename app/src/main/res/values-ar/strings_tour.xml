@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings groups and the Settings spotlight tour. -->
+<resources>
+    <string name="settings_group_look">المظهر واللغة</string>
+    <string name="settings_group_library">مكتبتك</string>
+    <string name="settings_group_saving">الحفظ والقراءة</string>
+    <string name="settings_group_help">الخصوصية والمساعدة</string>
+    <string name="tour_step_count" formatted="true">%1$d من %2$d</string>
+    <string name="tour_skip">تخطٍّ</string>
+    <string name="tour_back">رجوع</string>
+    <string name="tour_next">التالي</string>
+    <string name="tour_done">تم</string>
+    <string name="tour_take">ابدأ الجولة</string>
+    <string name="tour_sync_body">احتفظ بالمكتبة نفسها على هواتفك وأجهزتك اللوحية وحاسوبك. وستجد هنا PettiBox لمتصفح Chrome أيضًا.</string>
+    <string name="tour_sections_title">اضغط على عنوان لفتحه</string>
+    <string name="tour_sections_body">الإعدادات مجمّعة ومطويّة. اضغط على أي عنوان لترى ما بداخله، واضغط عليه مرة أخرى لإغلاقه.</string>
+    <string name="tour_backup_body">نسخ أمان كل ليلة على هذا الهاتف أو Google Drive أو مجلد تختاره. ويمكنك هنا أيضًا استعادة نسخة احتياطية وتصديرها.</string>
+    <string name="tour_privacy_body">اقفل PettiBox ببصمتك أو وجهك أو رقم PIN، وأخفِ المجموعات حتى تفتح قفلها.</string>
+    <string name="tour_help_body">شاهد الدليل القصير عن الحفظ من أي تطبيق، أو ابدأ هذه الجولة من جديد من هنا.</string>
+</resources>

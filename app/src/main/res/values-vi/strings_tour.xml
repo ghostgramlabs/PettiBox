@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings groups and the Settings spotlight tour. -->
+<resources>
+    <string name="settings_group_look">Giao diện &amp; ngôn ngữ</string>
+    <string name="settings_group_library">Thư viện của bạn</string>
+    <string name="settings_group_saving">Lưu &amp; đọc</string>
+    <string name="settings_group_help">Quyền riêng tư &amp; trợ giúp</string>
+    <string name="tour_step_count" formatted="true">%1$d/%2$d</string>
+    <string name="tour_skip">Bỏ qua</string>
+    <string name="tour_back">Quay lại</string>
+    <string name="tour_next">Tiếp</string>
+    <string name="tour_done">Xong</string>
+    <string name="tour_take">Xem hướng dẫn</string>
+    <string name="tour_sync_body">Cùng một thư viện trên điện thoại, máy tính bảng và máy tính. PettiBox cho Chrome cũng ở đây.</string>
+    <string name="tour_sections_title">Chạm vào tiêu đề để mở</string>
+    <string name="tour_sections_body">Cài đặt được nhóm lại và thu gọn. Chạm vào tiêu đề bất kỳ để xem bên trong, chạm lần nữa để đóng.</string>
+    <string name="tour_backup_body">Bản sao an toàn mỗi đêm trên điện thoại này, Google Drive hoặc thư mục bạn chọn. Khôi phục và xuất bản sao lưu cũng ở đây.</string>
+    <string name="tour_privacy_body">Khóa PettiBox bằng vân tay, khuôn mặt hoặc mã PIN, và ẩn bộ sưu tập cho đến khi bạn mở khóa.</string>
+    <string name="tour_help_body">Xem hướng dẫn ngắn về cách lưu từ mọi ứng dụng, hoặc xem lại hướng dẫn này từ đây.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings groups and the Settings spotlight tour. -->
+<resources>
+    <string name="settings_group_look">Вид и язык</string>
+    <string name="settings_group_library">Ваша библиотека</string>
+    <string name="settings_group_saving">Сохранение и чтение</string>
+    <string name="settings_group_help">Конфиденциальность и помощь</string>
+    <string name="tour_step_count" formatted="true">%1$d из %2$d</string>
+    <string name="tour_skip">Пропустить</string>
+    <string name="tour_back">Назад</string>
+    <string name="tour_next">Далее</string>
+    <string name="tour_done">Готово</string>
+    <string name="tour_take">Пройти обзор</string>
+    <string name="tour_sync_body">Одна библиотека на телефонах, планшетах и компьютере. Здесь же PettiBox для Chrome.</string>
+    <string name="tour_sections_title">Нажмите на заголовок, чтобы открыть</string>
+    <string name="tour_sections_body">Настройки сгруппированы и свёрнуты. Нажмите на заголовок, чтобы увидеть содержимое, и ещё раз, чтобы свернуть.</string>
+    <string name="tour_backup_body">Резервные копии каждую ночь на этом телефоне, в Google Диске или в выбранной папке. Здесь же восстановление и экспорт.</string>
+    <string name="tour_privacy_body">Блокируйте PettiBox отпечатком пальца, лицом или PIN-кодом и скрывайте коллекции до разблокировки.</string>
+    <string name="tour_help_body">Посмотрите короткое руководство о сохранении из любого приложения или пройдите этот обзор заново отсюда.</string>
+</resources>
