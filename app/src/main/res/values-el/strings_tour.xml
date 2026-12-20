@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings groups and the Settings spotlight tour. -->
+<resources>
+    <string name="settings_group_look">Εμφάνιση &amp; γλώσσα</string>
+    <string name="settings_group_library">Η βιβλιοθήκη σας</string>
+    <string name="settings_group_saving">Αποθήκευση &amp; ανάγνωση</string>
+    <string name="settings_group_help">Απόρρητο &amp; βοήθεια</string>
+    <string name="tour_step_count" formatted="true">%1$d από %2$d</string>
+    <string name="tour_skip">Παράλειψη</string>
+    <string name="tour_back">Πίσω</string>
+    <string name="tour_next">Επόμενο</string>
+    <string name="tour_done">Τέλος</string>
+    <string name="tour_take">Ξενάγηση</string>
+    <string name="tour_sync_body">Η ίδια βιβλιοθήκη σε κινητά, tablet και υπολογιστή. Εδώ θα βρείτε και το PettiBox για Chrome.</string>
+    <string name="tour_sections_title">Πατήστε έναν τίτλο για να ανοίξει</string>
+    <string name="tour_sections_body">Οι ρυθμίσεις είναι ομαδοποιημένες και κλειστές. Πατήστε έναν τίτλο για να δείτε τι περιέχει και ξανά για να κλείσει.</string>
+    <string name="tour_backup_body">Νυχτερινά αντίγραφα ασφαλείας σε αυτό το κινητό, στο Google Drive ή σε φάκελο της επιλογής σας. Εδώ γίνεται και επαναφορά και εξαγωγή.</string>
+    <string name="tour_privacy_body">Κλειδώστε το PettiBox με δακτυλικό αποτύπωμα, πρόσωπο ή PIN και κρύψτε συλλογές μέχρι να τις ξεκλειδώσετε.</string>
+    <string name="tour_help_body">Δείτε τον σύντομο οδηγό για αποθήκευση από οποιαδήποτε εφαρμογή ή ξεκινήστε ξανά αυτή την ξενάγηση από εδώ.</string>
+</resources>

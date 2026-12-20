@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings groups and the Settings spotlight tour. -->
+<resources>
+    <string name="settings_group_look">Aparência e idioma</string>
+    <string name="settings_group_library">Sua biblioteca</string>
+    <string name="settings_group_saving">Salvar e ler</string>
+    <string name="settings_group_help">Privacidade e ajuda</string>
+    <string name="tour_step_count" formatted="true">%1$d de %2$d</string>
+    <string name="tour_skip">Pular</string>
+    <string name="tour_back">Voltar</string>
+    <string name="tour_next">Próximo</string>
+    <string name="tour_done">Concluído</string>
+    <string name="tour_take">Fazer o tour</string>
+    <string name="tour_sync_body">A mesma biblioteca nos seus celulares, tablets e computador. O PettiBox para Chrome também está aqui.</string>
+    <string name="tour_sections_title">Toque em um título para abrir</string>
+    <string name="tour_sections_body">As configurações estão agrupadas e recolhidas. Toque em um título para ver o que tem dentro e toque de novo para fechar.</string>
+    <string name="tour_backup_body">Cópias de segurança toda noite neste celular, no Google Drive ou numa pasta que você escolher. Restaurar e exportar também ficam aqui.</string>
+    <string name="tour_privacy_body">Bloqueie o PettiBox com digital, rosto ou PIN, e oculte coleções até desbloqueá-las.</string>
+    <string name="tour_help_body">Assista ao guia curto de como salvar de qualquer app, ou faça este tour de novo daqui.</string>
+</resources>

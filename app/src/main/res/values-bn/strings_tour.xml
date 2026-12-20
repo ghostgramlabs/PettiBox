@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings groups and the Settings spotlight tour. -->
+<resources>
+    <string name="settings_group_look">চেহারা ও ভাষা</string>
+    <string name="settings_group_library">আপনার লাইব্রেরি</string>
+    <string name="settings_group_saving">সেভ ও পড়া</string>
+    <string name="settings_group_help">প্রাইভেসি ও সাহায্য</string>
+    <string name="tour_step_count" formatted="true">%2$d-এর %1$d</string>
+    <string name="tour_skip">বাদ দিন</string>
+    <string name="tour_back">পেছনে</string>
+    <string name="tour_next">পরের</string>
+    <string name="tour_done">হয়ে গেছে</string>
+    <string name="tour_take">ট্যুর দেখুন</string>
+    <string name="tour_sync_body">আপনার ফোন, ট্যাবলেট ও কম্পিউটারে একই লাইব্রেরি রাখুন। Chrome-এর জন্য PettiBox-ও এখানে।</string>
+    <string name="tour_sections_title">খুলতে শিরোনামে চাপুন</string>
+    <string name="tour_sections_body">সেটিংস ভাগ করে গুটিয়ে রাখা আছে। ভেতরে কী আছে দেখতে যেকোনো শিরোনামে চাপুন, বন্ধ করতে আবার চাপুন।</string>
+    <string name="tour_backup_body">প্রতি রাতে এই ফোন, Google Drive বা আপনার বাছাই করা ফোল্ডারে নিরাপত্তা কপি। ব্যাকআপ ফিরিয়ে আনা ও এক্সপোর্টও এখানে।</string>
+    <string name="tour_privacy_body">আঙুলের ছাপ, মুখ বা PIN দিয়ে PettiBox লক করুন, আর আনলক না করা পর্যন্ত কালেকশন লুকিয়ে রাখুন।</string>
+    <string name="tour_help_body">যেকোনো অ্যাপ থেকে সেভ করার ছোট গাইড দেখুন, বা এখান থেকে আবার এই ট্যুর দেখুন।</string>
+</resources>

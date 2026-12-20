@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings groups and the Settings spotlight tour. -->
+<resources>
+    <string name="settings_group_look">രൂപവും ഭാഷയും</string>
+    <string name="settings_group_library">നിങ്ങളുടെ ലൈബ്രറി</string>
+    <string name="settings_group_saving">സേവ് ചെയ്യലും വായനയും</string>
+    <string name="settings_group_help">സ്വകാര്യതയും സഹായവും</string>
+    <string name="tour_step_count" formatted="true">%2$d-ൽ %1$d</string>
+    <string name="tour_skip">ഒഴിവാക്കൂ</string>
+    <string name="tour_back">പിന്നോട്ട്</string>
+    <string name="tour_next">അടുത്തത്</string>
+    <string name="tour_done">പൂർത്തിയായി</string>
+    <string name="tour_take">ടൂർ കാണൂ</string>
+    <string name="tour_sync_body">ഫോണിലും ടാബ്‌ലെറ്റിലും കമ്പ്യൂട്ടറിലും ഒരേ ലൈബ്രറി. Chrome-നുള്ള PettiBox-ഉം ഇവിടെയുണ്ട്.</string>
+    <string name="tour_sections_title">തുറക്കാൻ തലക്കെട്ടിൽ ടാപ്പ് ചെയ്യൂ</string>
+    <string name="tour_sections_body">ക്രമീകരണങ്ങൾ ഗ്രൂപ്പുകളായി മടക്കി വെച്ചിരിക്കുന്നു. ഉള്ളിലുള്ളത് കാണാൻ ഏതെങ്കിലും തലക്കെട്ടിൽ ടാപ്പ് ചെയ്യൂ, അടയ്ക്കാൻ വീണ്ടും ടാപ്പ് ചെയ്യൂ.</string>
+    <string name="tour_backup_body">എല്ലാ രാത്രിയും ഈ ഫോണിലോ Google Drive-ലോ നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന ഫോൾഡറിലോ സുരക്ഷാ പകർപ്പ്. ബാക്കപ്പ് പുനഃസ്ഥാപിക്കലും എക്സ്പോർട്ടും ഇവിടെ.</string>
+    <string name="tour_privacy_body">വിരലടയാളം, മുഖം അല്ലെങ്കിൽ PIN ഉപയോഗിച്ച് PettiBox ലോക്ക് ചെയ്യൂ, അൺലോക്ക് ചെയ്യുംവരെ കളക്ഷനുകൾ മറച്ചുവെക്കൂ.</string>
+    <string name="tour_help_body">ഏത് ആപ്പിൽ നിന്നും സേവ് ചെയ്യുന്നതിനുള്ള ചെറിയ ഗൈഡ് കാണൂ, അല്ലെങ്കിൽ ഇവിടെ നിന്ന് ഈ ടൂർ വീണ്ടും കാണൂ.</string>
+</resources>

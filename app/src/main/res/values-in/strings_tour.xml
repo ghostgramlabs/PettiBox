@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings groups and the Settings spotlight tour. -->
+<resources>
+    <string name="settings_group_look">Tampilan &amp; bahasa</string>
+    <string name="settings_group_library">Pustakamu</string>
+    <string name="settings_group_saving">Menyimpan &amp; membaca</string>
+    <string name="settings_group_help">Privasi &amp; bantuan</string>
+    <string name="tour_step_count" formatted="true">%1$d dari %2$d</string>
+    <string name="tour_skip">Lewati</string>
+    <string name="tour_back">Kembali</string>
+    <string name="tour_next">Berikutnya</string>
+    <string name="tour_done">Selesai</string>
+    <string name="tour_take">Ikuti tur</string>
+    <string name="tour_sync_body">Pustaka yang sama di ponsel, tablet, dan komputermu. PettiBox untuk Chrome juga ada di sini.</string>
+    <string name="tour_sections_title">Ketuk judul untuk membukanya</string>
+    <string name="tour_sections_body">Setelan dikelompokkan dan dilipat. Ketuk judul mana pun untuk melihat isinya, lalu ketuk lagi untuk menutupnya.</string>
+    <string name="tour_backup_body">Salinan pengaman setiap malam di ponsel ini, Google Drive, atau folder pilihanmu. Pulihkan dan ekspor cadangan juga di sini.</string>
+    <string name="tour_privacy_body">Kunci PettiBox dengan sidik jari, wajah, atau PIN, dan sembunyikan koleksi sampai kamu membukanya.</string>
+    <string name="tour_help_body">Tonton panduan singkat menyimpan dari aplikasi apa pun, atau ikuti tur ini lagi dari sini.</string>
+</resources>
