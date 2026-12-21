@@ -121,20 +121,23 @@ fun SpotlightTour(
                 origin = c.positionInRoot()
                 areaSize = Size(c.size.width.toFloat(), c.size.height.toFloat())
             }
-            // Swallow every touch on the dimmed area; the card's buttons still get theirs first.
-            .pointerInput(Unit) {
-                awaitEachGesture {
-                    while (true) {
-                        val event = awaitPointerEvent()
-                        event.changes.forEach { it.consume() }
-                        if (event.changes.all { !it.pressed }) break
-                    }
-                }
-            }
     ) {
         Canvas(
             Modifier
                 .fillMaxSize()
+                // Swallow touches on the dimmed area so the screen below can't be used. This sits on
+                // the Canvas, a sibling under the card, not on the parent: a parent that consumes
+                // every event also consumes the finger's small moves during a tap, which makes the
+                // card's buttons cancel their clicks on a real phone and leaves the tour stuck.
+                .pointerInput(Unit) {
+                    awaitEachGesture {
+                        while (true) {
+                            val event = awaitPointerEvent()
+                            event.changes.forEach { it.consume() }
+                            if (event.changes.all { !it.pressed }) break
+                        }
+                    }
+                }
                 .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
         ) {
             drawRect(Color.Black.copy(alpha = 0.66f))

@@ -847,12 +847,15 @@ fun SettingsScreen(
     val spotlight = remember { SpotlightState() }
     val tips = remember { ctx.getSharedPreferences(TIPS_PREFS, Context.MODE_PRIVATE) }
     var tourOn by rememberSaveable { mutableStateOf(false) }
-    // Show the tour once, the first time Settings opens with the folded layout.
+    // Show the tour once, to new users only, the first time they open Settings. People who had the
+    // app before already know their way around; Help > Take the tour is there if they want it.
     LaunchedEffect(Unit) {
         if (!tips.getBoolean(TIP_SETTINGS_TOUR, false)) {
-            delay(500)
             tips.edit().putBoolean(TIP_SETTINGS_TOUR, true).apply()
-            tourOn = true
+            if (isNewInstall(ctx)) {
+                delay(500)
+                tourOn = true
+            }
         }
     }
 
@@ -2255,6 +2258,13 @@ private fun rememberSettingsSections(): SettingsSections = rememberSaveable(
 
 private const val TIPS_PREFS = "pettibox_tips"
 private const val TIP_SETTINGS_TOUR = "settings_tour_seen"
+
+/** Installs before this (2026-12-21 00:00 UTC) predate the tour: those users already know Settings. */
+private const val TOUR_NEW_INSTALL_SINCE_MS = 1_797_811_200_000L
+
+private fun isNewInstall(ctx: Context): Boolean = runCatching {
+    ctx.packageManager.getPackageInfo(ctx.packageName, 0).firstInstallTime >= TOUR_NEW_INSTALL_SINCE_MS
+}.getOrDefault(false)
 
 /** One "where your backups go" line: icon, name, live status, optional trailing action. */
 @Composable

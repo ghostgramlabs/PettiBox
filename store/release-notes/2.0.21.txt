@@ -1,0 +1,95 @@
+<en-US>
+New: PettiBox for Chrome. Save pages on your computer into the same library you have on your phone. In Settings > Sync between devices, tap Send link to send it to your computer, or search "PettiBox" in the Chrome Web Store. Sign in with the same Google account and turn on sync.
+
+Fixed: the Settings tour could get stuck. It now starts by itself only for new users (Help > Take the tour).
+</en-US>
+<ar>
+جديد: PettiBox لمتصفح Chrome. احفظ الصفحات على الكمبيوتر في المكتبة نفسها التي على هاتفك. تجده في الإعدادات > المزامنة بين الأجهزة، اضغط إرسال الرابط لإرساله إلى حاسوبك، أو ابحث عن "PettiBox" في سوق Chrome الإلكتروني. سجّل الدخول بحساب Google نفسه وشغّل المزامنة.
+
+إصلاح: كانت جولة الإعدادات قد تتوقف. أصبحت تبدأ تلقائيًا للمستخدمين الجدد فقط (المساعدة > ابدأ الجولة).
+</ar>
+<bn-BD>
+নতুন: Chrome-এর জন্য PettiBox। কম্পিউটারের পেজ সেভ করুন ফোনের সেই একই লাইব্রেরিতে। সেটিংস > ডিভাইসের মধ্যে সিঙ্ক-এ গিয়ে লিংক পাঠান চেপে কম্পিউটারে পাঠান, অথবা Chrome ওয়েব স্টোরে "PettiBox" খুঁজুন। একই Google অ্যাকাউন্টে সাইন ইন করে সিঙ্ক চালু করুন।
+
+ঠিক করা হয়েছে: সেটিংস ট্যুর আটকে যেতে পারত। এখন এটি নিজে থেকে শুধু নতুন ব্যবহারকারীদের দেখায় (সাহায্য > ট্যুর দেখুন)।
+</bn-BD>
+<de-DE>
+Neu: PettiBox für Chrome. Speichere Seiten am Computer in dieselbe Sammlung wie auf deinem Handy. Unter Einstellungen > Zwischen Geräten synchronisieren auf Link senden tippen und ihn an deinen Computer schicken oder im Chrome Web Store nach "PettiBox" suchen. Mit demselben Google-Konto anmelden und die Synchronisierung einschalten.
+
+Behoben: Die Einstellungs-Tour konnte hängen bleiben. Sie startet jetzt nur bei neuen Nutzern von selbst (Hilfe > Tour starten).
+</de-DE>
+<el-GR>
+Νέο: PettiBox για Chrome. Αποθήκευσε σελίδες από τον υπολογιστή στην ίδια βιβλιοθήκη με το κινητό σου. Στις Ρυθμίσεις > Συγχρονισμός μεταξύ συσκευών πάτα Αποστολή για να το στείλεις στον υπολογιστή ή αναζήτησε "PettiBox" στο Chrome Web Store. Συνδέσου με τον ίδιο λογαριασμό Google και ενεργοποίησε τον συγχρονισμό.
+
+Διορθώθηκε: η ξενάγηση των Ρυθμίσεων μπορούσε να κολλήσει. Τώρα ξεκινά μόνη της μόνο για νέους χρήστες (Βοήθεια > Ξενάγηση).
+</el-GR>
+<es-419>
+Nuevo: PettiBox para Chrome. Guarda páginas en tu computadora en la misma biblioteca que tienes en el teléfono. En Ajustes > Sincronizar entre dispositivos toca Enviar enlace para mandarlo a tu computadora, o busca "PettiBox" en Chrome Web Store. Inicia sesión con la misma cuenta de Google y activa la sincronización.
+
+Corregido: el recorrido de Ajustes podía trabarse. Ahora se abre por sí solo únicamente para usuarios nuevos (Ayuda > Ver el recorrido).
+</es-419>
+<es-ES>
+Nuevo: PettiBox para Chrome. Guarda páginas en tu ordenador en la misma biblioteca que tienes en el móvil. En Ajustes > Sincronizar entre dispositivos toca Enviar enlace para mandarlo a tu ordenador, o busca "PettiBox" en Chrome Web Store. Inicia sesión con la misma cuenta de Google y activa la sincronización.
+
+Corregido: el recorrido de Ajustes podía bloquearse. Ahora se abre por sí solo únicamente para usuarios nuevos (Ayuda > Ver el recorrido).
+</es-ES>
+<es-US>
+Nuevo: PettiBox para Chrome. Guarda páginas en tu computadora en la misma biblioteca que tienes en el teléfono. En Ajustes > Sincronizar entre dispositivos toca Enviar enlace para mandarlo a tu computadora, o busca "PettiBox" en Chrome Web Store. Inicia sesión con la misma cuenta de Google y activa la sincronización.
+
+Corregido: el recorrido de Ajustes podía trabarse. Ahora se abre por sí solo únicamente para usuarios nuevos (Ayuda > Ver el recorrido).
+</es-US>
+<fr-FR>
+Nouveau : PettiBox pour Chrome. Enregistrez des pages sur votre ordinateur dans la même bibliothèque que sur votre téléphone. Dans Paramètres > Synchronisation entre appareils, touchez Envoyer le lien pour l’envoyer sur votre ordinateur, ou cherchez « PettiBox » sur le Chrome Web Store. Connectez-vous avec le même compte Google et activez la synchronisation.
+
+Corrigé : la visite des Paramètres pouvait bloquer. Elle ne démarre seule que pour les nouveaux utilisateurs (Aide > Faire la visite).
+</fr-FR>
+<hi-IN>
+नया: Chrome के लिए PettiBox। कंप्यूटर पर पेज उसी लाइब्रेरी में सेव करें जो आपके फ़ोन में है। सेटिंग > डिवाइस के बीच सिंक में लिंक भेजें दबाकर उसे अपने कंप्यूटर पर भेजें, या Chrome वेब स्टोर में "PettiBox" खोजें। उसी Google खाते से साइन इन करें और सिंक चालू करें।
+
+ठीक किया गया: सेटिंग का टूर अटक सकता था। अब यह अपने-आप सिर्फ़ नए उपयोगकर्ताओं के लिए शुरू होता है (मदद > टूर देखें)।
+</hi-IN>
+<id>
+Baru: PettiBox untuk Chrome. Simpan halaman di komputer ke perpustakaan yang sama dengan di ponsel Anda. Di Setelan > Sinkronisasi antar perangkat, ketuk Kirim tautan untuk mengirimnya ke komputer, atau cari "PettiBox" di Chrome Web Store. Login dengan akun Google yang sama dan aktifkan sinkronisasi.
+
+Diperbaiki: tur Setelan bisa macet. Kini tur hanya mulai sendiri untuk pengguna baru (Bantuan > Ikuti tur).
+</id>
+<ja-JP>
+新機能：PettiBox for Chrome。パソコンで見ているページを、スマホと同じライブラリに保存できます。設定 > デバイス間で同期 の「リンクを送る」でパソコンに送るか、Chrome ウェブストアで「PettiBox」を検索してください。同じ Google アカウントでログインし、同期をオンにします。
+
+修正：設定のツアーが進めなくなることがありました。自動で始まるのは新しく使い始めた方だけになりました（ヘルプ > ツアーを見る）。
+</ja-JP>
+<ml-IN>
+പുതിയത്: Chrome-നുള്ള PettiBox. കമ്പ്യൂട്ടറിലെ പേജുകൾ ഫോണിലെ അതേ ലൈബ്രറിയിൽ സേവ് ചെയ്യാം. ക്രമീകരണം > ഉപകരണങ്ങൾക്കിടയിൽ സിങ്ക് എന്നതിൽ ലിങ്ക് അയക്കൂ ടാപ്പ് ചെയ്ത് കമ്പ്യൂട്ടറിലേക്ക് അയക്കുക, അല്ലെങ്കിൽ Chrome വെബ് സ്റ്റോറിൽ "PettiBox" തിരയുക. അതേ Google അക്കൗണ്ടിൽ സൈൻ ഇൻ ചെയ്ത് സിങ്ക് ഓണാക്കുക.
+
+പരിഹരിച്ചു: ക്രമീകരണ ടൂർ കുടുങ്ങിപ്പോകാമായിരുന്നു. ഇനി പുതിയ ഉപയോക്താക്കൾക്ക് മാത്രം സ്വയം തുടങ്ങും (സഹായം > ടൂർ കാണൂ).
+</ml-IN>
+<pt-BR>
+Novo: PettiBox para Chrome. Salve páginas no computador na mesma biblioteca do seu celular. Em Configurações > Sincronizar entre dispositivos, toque em Enviar link para mandar ao computador, ou pesquise "PettiBox" na Chrome Web Store. Entre com a mesma Conta do Google e ative a sincronização.
+
+Corrigido: o tour das Configurações podia travar. Agora ele só começa sozinho para novos usuários (Ajuda > Fazer o tour).
+</pt-BR>
+<ru-RU>
+Новое: PettiBox для Chrome. Сохраняйте страницы на компьютере в ту же библиотеку, что и на телефоне. В Настройки > Синхронизация между устройствами нажмите «Отправить ссылку», чтобы отправить её на компьютер, или найдите «PettiBox» в Интернет-магазине Chrome. Войдите в тот же аккаунт Google и включите синхронизацию.
+
+Исправлено: обзор настроек мог зависать. Теперь он сам запускается только у новых пользователей (Помощь > Пройти обзор).
+</ru-RU>
+<ta-IN>
+புதியது: Chrome-க்கான PettiBox. கணினியில் உள்ள பக்கங்களை உங்கள் ஃபோனில் உள்ள அதே லைப்ரரியில் சேமிக்கலாம். அமைப்புகள் > சாதனங்களுக்கு இடையே ஒத்திசைவு என்பதில் இணைப்பை அனுப்பு தட்டி கணினிக்கு அனுப்புங்கள், அல்லது Chrome இணைய அங்காடியில் "PettiBox" எனத் தேடுங்கள். அதே Google கணக்கில் உள்நுழைந்து ஒத்திசைவை இயக்குங்கள்.
+
+சரிசெய்யப்பட்டது: அமைப்புகள் சுற்றுப்பார்வை சிக்கிக்கொள்ளக்கூடும். இனி புதிய பயனர்களுக்கு மட்டுமே தானாகத் தொடங்கும் (உதவி > சுற்றுப்பார்வை).
+</ta-IN>
+<te-IN>
+కొత్తది: Chrome కోసం PettiBox. కంప్యూటర్‌లోని పేజీలను మీ ఫోన్‌లోని అదే లైబ్రరీలో సేవ్ చేయండి. సెట్టింగ్స్ > పరికరాల మధ్య సింక్‌లో లింక్ పంపండి నొక్కి కంప్యూటర్‌కు పంపండి, లేదా Chrome వెబ్ స్టోర్‌లో "PettiBox" కోసం వెతకండి. అదే Google ఖాతాతో సైన్ ఇన్ చేసి సింక్ ఆన్ చేయండి.
+
+సరిచేశాం: సెట్టింగ్స్ టూర్ ఆగిపోయేది. ఇకపై కొత్త వినియోగదారులకు మాత్రమే అదే మొదలవుతుంది (సహాయం > టూర్ చూడండి).
+</te-IN>
+<tr-TR>
+Yeni: Chrome için PettiBox. Bilgisayardaki sayfaları telefonundaki aynı kitaplığa kaydet. Ayarlar > Cihazlar arasında eşitle bölümünde Bağlantı gönder'e dokunup bilgisayarına gönder ya da Chrome Web Mağazası'nda "PettiBox" ara. Aynı Google hesabıyla giriş yap ve eşitlemeyi aç.
+
+Düzeltildi: Ayarlar turu takılı kalabiliyordu. Artık yalnızca yeni kullanıcılarda kendiliğinden başlıyor (Yardım > Turu başlat).
+</tr-TR>
+<vi>
+Mới: PettiBox cho Chrome. Lưu trang trên máy tính vào cùng thư viện với điện thoại của bạn. Trong Cài đặt > Đồng bộ giữa các thiết bị, chạm Gửi liên kết để gửi sang máy tính, hoặc tìm "PettiBox" trên Cửa hàng Chrome trực tuyến. Đăng nhập cùng tài khoản Google và bật đồng bộ.
+
+Đã sửa: hướng dẫn trong Cài đặt có thể bị kẹt. Giờ nó chỉ tự bắt đầu với người dùng mới (Trợ giúp > Xem hướng dẫn).
+</vi>
