@@ -3,7 +3,7 @@
 User-facing changes to PettiBox, newest first. Version numbers match the Google Play release
 (`versionName` in `app/build.gradle.kts`).
 
-## Unreleased
+## 2.0.21 - 2026-12-20
 
 - PettiBox for Chrome 0.2.3: signing in now works in Microsoft Edge, Brave and other
   Chromium browsers. They stopped at Google's "Access blocked: redirect_uri_mismatch" page.
