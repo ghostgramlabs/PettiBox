@@ -91,6 +91,12 @@ export function installFakeDrive() {
     throw new Error(`fake Drive: unhandled ${method} ${url}`);
   };
 
+  // drive.js only uses getAuthToken in Google Chrome; Node's own navigator isn't one.
+  Object.defineProperty(globalThis, 'navigator', {
+    value: { userAgentData: { brands: [{ brand: 'Google Chrome', version: '131' }] } },
+    configurable: true,
+    writable: true,
+  });
   globalThis.chrome = {
     identity: {
       getAuthToken: async () => ({ token: 'fake-token' }),

@@ -81,9 +81,23 @@ async function getTokenViaWebAuthFlow(interactive) {
   return token;
 }
 
+/**
+ * True only in Google Chrome, where getAuthToken uses the browser's own Google account.
+ * Brave, Edge, Opera, Vivaldi etc. may expose getAuthToken too, but with no Chrome sign-in it
+ * opens Google's page with the manifest's "Chrome Extension" client and a custom-scheme
+ * redirect, which Google rejects ("Error 400: invalid_request"). They use launchWebAuthFlow.
+ */
+export function isGoogleChrome(nav = globalThis.navigator) {
+  if (nav?.brave) return false;
+  const brands = nav?.userAgentData?.brands;
+  if (Array.isArray(brands)) return brands.some((b) => b?.brand === 'Google Chrome');
+  const ua = String(nav?.userAgent ?? '');
+  return /Chrome\//.test(ua) && !/Edg\/|OPR\/|Brave|Vivaldi|YaBrowser|SamsungBrowser/.test(ua);
+}
+
 /** An access token, or null when the user has to sign in (interactive shows Google's sheet). */
 export async function getToken(interactive) {
-  if (typeof chrome.identity?.getAuthToken !== 'function') {
+  if (typeof chrome.identity?.getAuthToken !== 'function' || !isGoogleChrome()) {
     try {
       return await getTokenViaWebAuthFlow(interactive);
     } catch (e) {
