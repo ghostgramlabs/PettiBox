@@ -11,7 +11,7 @@ Platform: **Firefox** only (not Firefox for Android).
 | Categories | Bookmarks |
 | Support email | ghostgramlabs@gmail.com |
 | Homepage | https://ghostgramlabs.com/PettiBox/ |
-| Privacy policy | https://ghostgramlabs.com/PettiBox/privacy.html (section 10 names Chrome only: add Firefox first) |
+| Privacy policy | https://ghostgramlabs.com/PettiBox/privacy.html (section 10 covers Firefox since 2026-12-24) |
 | License | Your choice; it should match the repository's LICENSE |
 | Source code needed? | No. Nothing is minified or built; the files are the source. |
 
