@@ -3,6 +3,20 @@
 User-facing changes to PettiBox, newest first. Version numbers match the Google Play release
 (`versionName` in `app/build.gradle.kts`).
 
+## Unreleased (Android: not on Google Play yet)
+
+- When connecting Google Drive fails, the message now ends with Google Play services' error
+  code, like "(8)", so a report says what went wrong.
+
+## Browser extension 0.2.5 - 2026-12-24
+
+- PettiBox for Firefox (140 or newer), submitted to Firefox Add-ons.
+- Brave, Edge and other Chromium browsers stay signed in after the browser is closed or an hour
+  has passed.
+- Signing in works in Chrome with "Allow Chrome sign-in" turned off.
+- Sign in always lets you pick the Google account, and being offline no longer looks like being
+  signed out.
+
 ## 2.0.21 - 2026-12-20
 
 - PettiBox for Chrome 0.2.3: signing in now works in Microsoft Edge, Brave and other

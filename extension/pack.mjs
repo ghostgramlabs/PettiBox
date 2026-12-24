@@ -1,7 +1,9 @@
 #!/usr/bin/env node
-// Packages only runtime extension files into a Chrome Web Store zip.
+// Packages only runtime extension files into a zip for the Chrome Web Store or, with --firefox,
+// for Firefox Add-ons (addons.mozilla.org).
 // Usage:
 //   node pack.mjs [--out dist/pettibox-extension.zip] [--client-id <oauth-client-id>] [--key <public-key> | --strip-key]
+//   node pack.mjs --firefox [--out dist/pettibox-firefox.zip]
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +13,7 @@ const EXT_DIR = dirname(fileURLToPath(import.meta.url));
 const RUNTIME_ENTRIES = [
   'manifest.json',
   'background.js',
+  'browser.js',
   'drive.js',
   'popup.html',
   'popup.css',
@@ -101,14 +104,47 @@ function collectFiles(entry) {
   return out;
 }
 
-export function packExtension({ outPath, clientId, key, stripKey = false } = {}) {
-  const manifest = JSON.parse(readFileSync(join(EXT_DIR, 'manifest.json'), 'utf8'));
+// Never change it: Firefox derives the Google sign-in address from it, and updates need it.
+export const FIREFOX_ID = 'pettibox@ghostgramlabs.com';
+
+/** The same extension as Firefox wants it described. Files are identical in both stores. */
+export function firefoxManifest(chromeManifest) {
+  const { key, oauth2, minimum_chrome_version, side_panel, options_page, ...manifest } = structuredClone(chromeManifest);
+  return {
+    ...manifest,
+    background: { scripts: [manifest.background.service_worker], type: 'module' },
+    permissions: manifest.permissions.filter((p) => p !== 'favicon' && p !== 'sidePanel'),
+    options_ui: { page: options_page, open_in_tab: true },
+    sidebar_action: {
+      default_panel: side_panel.default_path,
+      default_title: manifest.name,
+      default_icon: manifest.action.default_icon,
+      open_at_install: false,
+    },
+    // Ctrl+Shift+S takes a screenshot in Firefox.
+    commands: {
+      'save-page': { ...manifest.commands['save-page'], suggested_key: { default: 'Alt+Shift+S', mac: 'MacCtrl+Shift+S' } },
+    },
+    browser_specific_settings: {
+      gecko: {
+        id: FIREFOX_ID,
+        strict_min_version: '140.0', // the first to show the data notice below when installing
+        // All of it goes only to the user's own Google Drive and Google sign-in.
+        data_collection_permissions: { required: ['browsingActivity', 'websiteContent', 'personallyIdentifyingInfo'] },
+      },
+    },
+  };
+}
+
+export function packExtension({ outPath, clientId, key, stripKey = false, firefox = false } = {}) {
+  let manifest = JSON.parse(readFileSync(join(EXT_DIR, 'manifest.json'), 'utf8'));
   if (clientId) {
     manifest.oauth2 ??= {};
     manifest.oauth2.client_id = clientId;
   }
   if (stripKey) delete manifest.key;
   else if (key) manifest.key = key;
+  if (firefox) manifest = firefoxManifest(manifest);
 
   const files = [];
   for (const entry of RUNTIME_ENTRIES) {
@@ -121,7 +157,7 @@ export function packExtension({ outPath, clientId, key, stripKey = false } = {})
     }
   }
   files.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-  const dest = resolve(EXT_DIR, outPath ?? `dist/pettibox-extension-${manifest.version}.zip`);
+  const dest = resolve(EXT_DIR, outPath ?? `dist/pettibox-${firefox ? 'firefox' : 'extension'}-${manifest.version}.zip`);
   mkdirSync(dirname(dest), { recursive: true });
   const zip = buildZip(files);
   writeFileSync(dest, zip);
@@ -136,6 +172,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import
     else if (args[i] === '--client-id') opts.clientId = args[++i];
     else if (args[i] === '--key') opts.key = args[++i];
     else if (args[i] === '--strip-key') opts.stripKey = true;
+    else if (args[i] === '--firefox') opts.firefox = true;
     else throw new Error(`Unknown argument: ${args[i]}`);
   }
   const result = packExtension(opts);

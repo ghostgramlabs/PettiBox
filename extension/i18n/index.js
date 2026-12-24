@@ -4,6 +4,7 @@
 
 // Imported statically: an extension service worker may not load modules on demand,
 // and the background worker needs these for menus and the badge.
+import { BROWSER_NAME } from '../browser.js';
 import en from './locales/en.js';
 import es from './locales/es.js';
 import de from './locales/de.js';
@@ -162,6 +163,7 @@ export async function init(tag) {
 
 export function t(key, vars = null) {
   let str = activeMessages[key] ?? en[key] ?? key;
+  if (key === 'where_pc') str = str.replaceAll('Chrome', BROWSER_NAME); // "inside Chrome", in every language
   if (vars) {
     for (const [k, v] of Object.entries(vars)) {
       str = str.replaceAll(`{${k}}`, String(v ?? ''));

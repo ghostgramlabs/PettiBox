@@ -126,6 +126,8 @@ function el(tag, props = {}, ...kids) {
   e.append(...kids);
   return e;
 }
+/** Firefox, whose sidebar stands in for Chrome's side panel. */
+const hasSidebar = typeof chrome.sidebarAction?.open === 'function';
 const TYPE_ICON = { IMAGE: '🖼', PDF: '📄', FILE: '📎', NOTE: '📝', LINK: '🔗', VIDEO: '🎬' };
 
 /** A picture to show for a save: its card picture, or the photo itself when small enough. */
@@ -301,8 +303,11 @@ async function showPage() {
   try { path = new URL(url).pathname.replace(/\/$/, ''); } catch { /* ignore invalid URL */ }
   $('page-url').textContent = host(url) + path;
   $('page-url').title = url;
-  $('page-pic').replaceChildren(el('img', { id: 'page-favicon', alt: '',
-    src: chrome.runtime.getURL(`/_favicon/?pageUrl=${encodeURIComponent(url)}&size=32`) }));
+  // Firefox has no /_favicon/ but hands over the tab's icon itself. Only an inline one is used:
+  // loading a web address from here would tell the site.
+  const icon = !hasSidebar ? chrome.runtime.getURL(`/_favicon/?pageUrl=${encodeURIComponent(url)}&size=32`)
+    : (/^data:image\//i.test(tab.favIconUrl ?? '') ? tab.favIconUrl : null);
+  $('page-pic').replaceChildren(icon ? el('img', { id: 'page-favicon', alt: '', src: icon }) : el('span', { textContent: TYPE_ICON.LINK }));
   saved = await ask('savedPage', { url }).catch(() => null);
   if (saved) saved = normalize(saved);
   if (document.activeElement !== $('page-title')) $('page-title').value = saved?.title ?? tab.title ?? url;
@@ -632,7 +637,13 @@ $('theme-toggle')?.addEventListener('click', guard(async () => {
   await ask('setTheme', { theme: next });
 }));
 
-if (!isPanel && typeof chrome.sidePanel?.open === 'function') {
+if (!isPanel && hasSidebar) {
+  $('open-panel').hidden = false;
+  $('open-panel').addEventListener('click', guard(async () => {
+    await chrome.sidebarAction.open(); // first: Firefox only allows it straight from the click
+    window.close();
+  }));
+} else if (!isPanel && typeof chrome.sidePanel?.open === 'function') {
   $('open-panel').hidden = false;
   $('open-panel').addEventListener('click', guard(async () => {
     const [active] = await chrome.tabs.query({ active: true, currentWindow: true });

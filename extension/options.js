@@ -1,4 +1,5 @@
 import * as i18n from './i18n/index.js';
+import { BROWSER_NAME } from './browser.js';
 
 const $ = (id) => document.getElementById(id);
 const ask = async (type, args = {}) => {
@@ -49,6 +50,7 @@ async function refresh() {
     o.selected = i.id === s.interval;
     return o;
   }));
+  $('name').placeholder = BROWSER_NAME;
   $('name').value = s.deviceName;
   const devices = Object.values(s.devices ?? {});
   $('devices-box').hidden = devices.length === 0;

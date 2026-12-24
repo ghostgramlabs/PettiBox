@@ -118,10 +118,11 @@ async function mapLimit(list, limit, fn) {
 }
 
 export class SyncEngine {
-  constructor(store, transport, now = () => Date.now()) {
+  constructor(store, transport, now = () => Date.now(), deviceName = 'Chrome') {
     this.store = store;
     this.transport = transport;
     this.now = now;
+    this.deviceName = deviceName; // until the user names this browser
     this.running = null;
     this.lock = Promise.resolve();
   }
@@ -156,7 +157,7 @@ export class SyncEngine {
     const m = got[META] ?? {};
     let changed = false;
     if (!m.deviceId) { m.deviceId = randomHex(8); changed = true; }
-    if (!m.deviceName) { m.deviceName = 'Chrome'; changed = true; }
+    if (!m.deviceName) { m.deviceName = this.deviceName; changed = true; }
     m.clock ??= 0;
     // A computer isn't short of battery: check every 15 minutes, so a choice
     // made on a phone (or one waiting here) shows up soon.

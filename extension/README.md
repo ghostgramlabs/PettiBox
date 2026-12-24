@@ -13,6 +13,7 @@ Manifest V3, plain ES modules, no build step.
 | `sync/codec.js` | Record and device-file JSON, a port of `SyncCodec.kt` |
 | `sync/engine.js` | The browser's library and sync round (storage and Drive passed in) |
 | `sync/bytes.js` | gzip and MD5 for device files |
+| `browser.js` | Tells Firefox from Chrome and its relatives |
 | `drive.js` | Google Drive calls through `chrome.identity` |
 | `background.js` | Service worker: schedule, right-click save page/link/selection, file cache, popup requests |
 | `popup.*` | Save this tab, quick notes, search & filters, side panel mode, edit, conflict resolution |
@@ -77,6 +78,26 @@ justifications and privacy answers: `../store/chrome/CHROME_WEB_STORE_LISTING.md
    This writes `dist/pettibox-extension-<version>.zip` with only the runtime files (no `test/`,
    docs or `package.json`). `dist/` is git-ignored.
 3. Dashboard › the item › Package › **Upload new package**, then **Submit for review**.
+
+## Firefox
+
+The same files, packed with a different manifest (`firefoxManifest` in `pack.mjs`): Firefox 140 or
+newer on a computer.
+
+```
+node pack.mjs --firefox        # dist/pettibox-firefox-<version>.zip
+```
+
+- **Google sign-in (one time):** in Google Cloud Console, add this to the **Web application**
+  client `785489867134-t4tir03p…` › Authorized redirect URIs, exactly, with no slash at the end:
+  `http://127.0.0.1/mozoauth2/38d624e5cb2a9b13d569d305a1f6135a6e9116f5`
+  Google doesn't accept Firefox's own `extensions.allizom.org` address. The last part is the SHA-1
+  of the add-on ID, `pettibox@ghostgramlabs.com`, so the ID must never change.
+- **Try it:** `about:debugging#/runtime/this-firefox` › Load Temporary Add-on › pick the ZIP. It's
+  gone after Firefox restarts.
+- **Publish:** addons.mozilla.org. Texts: `../store/firefox/FIREFOX_LISTING.md`.
+- **Differences:** a sidebar instead of the side panel, and Alt+Shift+S saves the page
+  (Ctrl+Shift+S takes a screenshot in Firefox).
 
 ## What the browser doesn't do (yet)
 
