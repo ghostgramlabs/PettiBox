@@ -518,7 +518,11 @@ fun SettingsScreen(
             if (result.resultCode == Activity.RESULT_OK && viewModel.completeSyncConnect(result.data)) {
                 snackbarHostState.showSnackbar(ctx.getString(R.string.settings_sync_library_syncing_now))
             } else {
-                snackbarHostState.showSnackbar(ctx.getString(R.string.settings_sync_wasnt_turned))
+                val code = viewModel.driveConsentErrorCode(result.data)
+                snackbarHostState.showSnackbar(
+                    if (code == null) ctx.getString(R.string.settings_sync_wasnt_turned)
+                    else ctx.getString(R.string.settings_couldnt_reach_google_play_services).withCode(code)
+                )
             }
         }
     }
@@ -534,7 +538,10 @@ fun SettingsScreen(
                     }
                 }
                 .onFailure {
-                    snackbarHostState.showSnackbar(ctx.getString(R.string.settings_couldnt_reach_google_play_services))
+                    snackbarHostState.showSnackbar(
+                        ctx.getString(R.string.settings_couldnt_reach_google_play_services)
+                            .withCode(viewModel.driveErrorCode(it))
+                    )
                 }
         }
     }
@@ -547,7 +554,11 @@ fun SettingsScreen(
                 snackbarHostState.showSnackbar(ctx.getString(R.string.settings_google_drive_connected))
                 uploadToDriveNow()
             } else {
-                snackbarHostState.showSnackbar(ctx.getString(R.string.settings_google_drive_connection_was_cancelled))
+                val code = viewModel.driveConsentErrorCode(result.data)
+                snackbarHostState.showSnackbar(
+                    if (code == null) ctx.getString(R.string.settings_google_drive_connection_was_cancelled)
+                    else ctx.getString(R.string.settings_couldnt_reach_google_play_services).withCode(code)
+                )
             }
         }
     }
@@ -573,6 +584,7 @@ fun SettingsScreen(
                     busyLabel = null
                     snackbarHostState.showSnackbar(
                         ctx.getString(R.string.settings_couldnt_reach_google_play_services_2)
+                            .withCode(viewModel.driveErrorCode(it))
                     )
                 }
         }
@@ -607,7 +619,10 @@ fun SettingsScreen(
                 }
                 .onFailure {
                     busyLabel = null
-                    snackbarHostState.showSnackbar(ctx.getString(R.string.settings_couldnt_switch_google_account))
+                    snackbarHostState.showSnackbar(
+                        ctx.getString(R.string.settings_couldnt_switch_google_account)
+                            .withCode(viewModel.driveErrorCode(it))
+                    )
                 }
         }
     }
@@ -3049,3 +3064,6 @@ private fun OpenWithChoices() {
         }
     }
 }
+
+/** "Couldn't reach… (8)": the number is what support needs to tell failures apart. */
+private fun String.withCode(code: Int?): String = if (code == null) this else "$this ($code)"

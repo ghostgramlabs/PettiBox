@@ -453,6 +453,12 @@ class SettingsViewModel @Inject constructor(
         data class NeedsConsent(val pendingIntent: PendingIntent) : DriveConnectStep
     }
 
+    /** Play Services' code for a failed connect, so a report from a user says what went wrong. */
+    fun driveErrorCode(error: Throwable): Int? = driveAuth.errorCode(error)
+
+    /** The same for a consent sheet that ended without access; null when the user closed it. */
+    fun driveConsentErrorCode(data: Intent?): Int? = driveAuth.consentErrorCode(data)
+
     suspend fun beginDriveConnect(account: Account? = null): DriveConnectStep {
         val result = driveAuth.authorize(account)
         val pendingIntent = result.pendingIntent
