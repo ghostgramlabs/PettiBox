@@ -19,6 +19,7 @@ const area = () => {
 
 const flows = [];
 let silentAnswer = 'token';
+let silentGate = null; // holds a silent renewal open
 const session = area();
 const local = area();
 let n = 0;
@@ -31,6 +32,8 @@ globalThis.chrome = {
       flows.push(opts);
       const url = new URL(opts.url);
       const state = url.searchParams.get('state');
+      if (!opts.interactive && silentAnswer === 'offline') throw new Error('Authorization page could not be loaded.');
+      if (!opts.interactive && silentGate) await silentGate;
       if (!opts.interactive && silentAnswer !== 'token') {
         return `https://dicobjogmfbjcndkgmjgicmjddlocfnd.chromiumapp.org/#error=${silentAnswer}&state=${state}`;
       }
@@ -73,6 +76,41 @@ test('after sign-in, an expired token is renewed without a window, for the same 
   const url = new URL(silent.url);
   assert.equal(url.searchParams.get('prompt'), 'none');
   assert.equal(url.searchParams.get('login_hint'), 'me@example.com');
+});
+
+test('pressing Sign in always opens the account picker, token held or not', async () => {
+  let before = flows.length;
+  const first = await getToken(true); // a valid token is held
+  assert.equal(flows.length, before + 1);
+  assert.equal(flows.at(-1).interactive, true);
+  await expire();
+  before = flows.length;
+  assert.notEqual(await getToken(true), first);
+  assert.equal(flows.length, before + 1, 'no silent renewal of the old account first');
+  assert.equal(new URL(flows.at(-1).url).searchParams.get('prompt'), 'select_account');
+});
+
+test('offline is a network error, not signed out, and is tried again straight away', async () => {
+  silentAnswer = 'offline';
+  await expire();
+  await assert.rejects(getToken(false), (e) => e.status === 0);
+  silentAnswer = 'token';
+  assert.match(await getToken(false), /^tok-/);
+});
+
+test('a renewal that ends after sign-out is thrown away', async () => {
+  await expire();
+  let release;
+  silentGate = new Promise((r) => { release = r; });
+  const before = flows.length;
+  const pending = getToken(false);
+  while (flows.length === before) await new Promise((r) => setTimeout(r, 1));
+  await signOut();
+  release();
+  silentGate = null;
+  assert.equal(await pending, null);
+  assert.equal(await getToken(false), null);
+  await getToken(true); // signed in again for the tests below
 });
 
 test('when Google needs the user, silent renewal gives up quietly and backs off', async () => {

@@ -59,6 +59,7 @@ const WEB_AUTH_ACCOUNT_KEY = 'webAuthAccount';
 const SILENT_RETRY_MS = 5 * 60_000; // after a failed silent renewal, don't try again for a while
 let silentInFlight = null;
 let silentFailedAt = 0;
+let webAuthEpoch = 0; // moves on at every sign-in and sign-out
 
 async function webAuthAccount() {
   const got = await chrome.storage?.local?.get?.([WEB_AUTH_ACCOUNT_KEY]).catch(() => null);
@@ -79,24 +80,38 @@ function webAuthUrl({ prompt, loginHint, state }) {
   return url.toString();
 }
 
-/** The token from Google's redirect, or null when Google answered with an error (e.g. interaction_required). */
-async function takeWebAuthToken(redirected, state) {
-  if (!redirected) return null;
+/** What Google's redirect holds: { token, expiresAt }, or null for an error (e.g. interaction_required). */
+function readWebAuthRedirect(redirected, state) {
   const hash = new URLSearchParams(new URL(redirected).hash.slice(1));
-  if (hash.get('state') !== state) throw new Error('Google sign-in failed: mismatched state');
+  if (hash.get('state') !== state) throw new Error('mismatched state');
   const token = hash.get('access_token');
   if (!token) return null;
   const expiresIn = Number(hash.get('expires_in') || 3600);
-  webAuthCache = { token, expiresAt: Date.now() + Math.max(60, expiresIn - 60) * 1000 };
-  await chrome.storage?.session?.set?.({ [WEB_AUTH_KEY]: webAuthCache }).catch(() => {});
-  return token;
+  return { token, expiresAt: Date.now() + Math.max(60, expiresIn - 60) * 1000 };
 }
 
+async function keepWebAuthToken(got) {
+  webAuthCache = got;
+  await chrome.storage?.session?.set?.({ [WEB_AUTH_KEY]: got }).catch(() => {});
+}
+
+/** Forgets the token and the account; a renewal still under way is ignored when it ends. */
+async function forgetWebAuth() {
+  webAuthEpoch++;
+  silentInFlight = null;
+  await chrome.storage?.local?.remove?.([WEB_AUTH_ACCOUNT_KEY]).catch(() => {});
+  await clearWebAuthToken();
+}
+
+/** A new token without any window; null when Google wants the user, throws when it can't be reached. */
 async function renewWebAuthSilently() {
   const account = await webAuthAccount();
   if (!account || Date.now() - silentFailedAt < SILENT_RETRY_MS) return null;
-  silentInFlight ??= (async () => {
+  if (silentInFlight) return silentInFlight;
+  const epoch = webAuthEpoch;
+  const job = (async () => {
     const state = crypto.randomUUID();
+    let got = null;
     try {
       const redirected = await chrome.identity.launchWebAuthFlow({
         url: webAuthUrl({ prompt: 'none', loginHint: account.email, state }),
@@ -105,38 +120,53 @@ async function renewWebAuthSilently() {
         abortOnLoadForNonInteractive: false,
         timeoutMsForNonInteractive: 15_000,
       });
-      const token = await takeWebAuthToken(redirected, state);
-      if (!token) silentFailedAt = Date.now();
-      return token;
-    } catch {
+      got = redirected ? readWebAuthRedirect(redirected, state) : null;
+    } catch (e) {
+      // Offline (Wi-Fi not up yet after a restart, say) isn't signed out.
+      if (globalThis.navigator?.onLine === false || /could not be loaded/i.test(String(e?.message ?? ''))) {
+        throw new DriveError(0, 'network error');
+      }
+    }
+    // Signed out, or signed in again, meanwhile: this answer is for the old account.
+    if (epoch !== webAuthEpoch) return webAuthCache?.token ?? null;
+    if (!got) {
       silentFailedAt = Date.now();
       return null;
     }
-  })().finally(() => { silentInFlight = null; });
-  return silentInFlight;
+    await keepWebAuthToken(got);
+    return got.token;
+  })();
+  silentInFlight = job;
+  const done = () => { if (silentInFlight === job) silentInFlight = null; };
+  job.then(done, done);
+  return job;
 }
 
-async function getTokenViaWebAuthFlow(interactive) {
-  const cached = await loadWebAuthToken();
-  if (cached) return cached;
+/**
+ * The user pressed Sign in: always Google's own window, never a token already held. They may be
+ * here to switch to another account, or to grant Drive access they left out.
+ */
+async function signInWithWebAuth() {
   if (typeof chrome.identity?.launchWebAuthFlow !== 'function') return null;
-  const silent = await renewWebAuthSilently();
-  if (silent || !interactive) return silent;
-  if (!WEB_AUTH_CLIENT_ID) throw new Error('Google sign-in is not set up for this browser yet. It works in Google Chrome.');
   const state = crypto.randomUUID();
   const redirected = await chrome.identity.launchWebAuthFlow({ url: webAuthUrl({ prompt: 'select_account', state }), interactive: true });
   if (!redirected) return null;
-  const token = await takeWebAuthToken(redirected, state);
-  if (!token) throw new Error('Google sign-in failed: no access token returned');
+  const got = readWebAuthRedirect(redirected, state);
+  if (!got) throw new Error('no access token returned');
+  await forgetWebAuth();
   silentFailedAt = 0;
-  await rememberWebAuthAccount(token);
-  return token;
+  await keepWebAuthToken(got);
+  await rememberWebAuthAccount(got.token);
+  return got.token;
 }
 
 async function rememberWebAuthAccount(token) {
   let email = null;
   try {
-    const res = await fetch(`${API}/about?fields=user(emailAddress)`, { headers: { Authorization: `Bearer ${token}` } });
+    const res = await fetch(`${API}/about?fields=user(emailAddress)`, {
+      headers: { Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(10_000), // sign-in is waiting
+    });
     if (res.ok) email = (await res.json())?.user?.emailAddress ?? null;
   } catch { /* without a hint, silent renewal still works when one Google account is signed in */ }
   await chrome.storage?.local?.set?.({ [WEB_AUTH_ACCOUNT_KEY]: { email } }).catch(() => {});
@@ -156,38 +186,43 @@ export function isGoogleChrome(nav = globalThis.navigator) {
   return /Chrome\//.test(ua) && !/Edg\/|OPR\/|Brave|Vivaldi|YaBrowser|SamsungBrowser/.test(ua);
 }
 
-/** An access token, or null when the user has to sign in (interactive shows Google's sheet). */
+/**
+ * An access token, or null when the user has to sign in. Interactive shows Google's sheet.
+ * Not interactive, it throws a network DriveError when Google couldn't be reached: that says
+ * nothing about being signed out, so callers try again later instead of asking for a sign-in.
+ */
 export async function getToken(interactive) {
-  if (typeof chrome.identity?.getAuthToken !== 'function' || !isGoogleChrome()) {
-    try {
-      return await getTokenViaWebAuthFlow(interactive);
-    } catch (e) {
-      if (interactive) throw new Error(`Google sign-in failed: ${e?.message ?? e}`);
-      return null;
-    }
-  }
+  if (typeof chrome.identity?.getAuthToken !== 'function' || !isGoogleChrome()) return webAuthToken(interactive);
   try {
     const result = await chrome.identity.getAuthToken({ interactive });
-    return (typeof result === 'string' ? result : result?.token) || null;
+    const token = (typeof result === 'string' ? result : result?.token) || null;
+    if (token && interactive) await forgetWebAuth(); // Chrome's own account is in charge now
+    return token;
   } catch (e) {
-    if (/not supported|unsupported/i.test(String(e?.message ?? ''))) {
-      try {
-        return await getTokenViaWebAuthFlow(interactive);
-      } catch (webErr) {
-        if (interactive) throw new Error(`Google sign-in failed: ${webErr?.message ?? webErr}`);
-        return null;
-      }
-    }
+    // "The user turned off browser signin": Chrome's "Allow Chrome sign-in" is off (often by a
+    // work policy), so getAuthToken can never work here. Someone who signed in through the web
+    // flow because of that has a remembered account, and stays with it.
+    const unavailable = /not supported|unsupported|browser sign-?in/i.test(String(e?.message ?? ''));
+    if (unavailable || (!interactive && await webAuthAccount())) return webAuthToken(interactive);
     if (interactive) throw new Error(`Google sign-in failed: ${e?.message ?? e}`);
     return null;
   }
 }
 
+async function webAuthToken(interactive) {
+  if (!interactive) return (await loadWebAuthToken()) ?? renewWebAuthSilently();
+  try {
+    return await signInWithWebAuth();
+  } catch (e) {
+    throw new Error(`Google sign-in failed: ${e?.message ?? e}`);
+  }
+}
+
 export async function signOut() {
   known = null;
-  await chrome.storage?.local?.remove?.([WEB_AUTH_ACCOUNT_KEY]).catch(() => {});
-  const token = await getToken(false); // only a still-valid one now: nothing is renewed
-  await clearWebAuthToken();
+  const webToken = await loadWebAuthToken();
+  await forgetWebAuth(); // first, so nothing is renewed below
+  const token = webToken ?? await getToken(false);
   if (!token) return;
   await chrome.identity?.removeCachedAuthToken?.({ token }).catch(() => {});
   // Also revoke, so the next sign-in can pick a different account.

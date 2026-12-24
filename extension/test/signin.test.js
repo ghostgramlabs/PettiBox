@@ -36,3 +36,43 @@ test('Brave signs in with the Web client even though it has getAuthToken', async
   assert.equal(authUrl.searchParams.get('client_id'), WEB_AUTH_CLIENT_ID);
   assert.equal(authUrl.searchParams.get('redirect_uri'), 'https://dicobjogmfbjcndkgmjgicmjddlocfnd.chromiumapp.org/');
 });
+
+test('Chrome with "Allow Chrome sign-in" off signs in, and stays signed in, through the web flow', async () => {
+  setNavigator(brands('Chromium', 'Google Chrome'));
+  const local = {};
+  const prompts = [];
+  let failure = 'The user turned off browser signin';
+  globalThis.fetch = async () => new Response(JSON.stringify({ user: { emailAddress: 'me@example.com' } }));
+  globalThis.chrome = {
+    storage: { local: {
+      get: async ([k]) => (k in local ? { [k]: local[k] } : {}),
+      set: async (items) => { Object.assign(local, items); },
+      remove: async ([k]) => { delete local[k]; },
+    } },
+    identity: {
+      getAuthToken: async () => { throw new Error(failure); },
+      getRedirectURL: () => 'https://x.chromiumapp.org/',
+      launchWebAuthFlow: async ({ url }) => {
+        const q = new URL(url).searchParams;
+        prompts.push(q.get('prompt'));
+        return `https://x.chromiumapp.org/#access_token=chrome-${prompts.length}&expires_in=3600&state=${q.get('state')}`;
+      },
+    },
+  };
+  assert.equal(await getToken(true), 'chrome-1');
+  failure = 'The user is not signed in.'; // what a silent call may say instead
+  const realNow = Date.now;
+  Date.now = () => realNow() + 2 * 3600_000;
+  try {
+    assert.equal(await getToken(false), 'chrome-2');
+  } finally { Date.now = realNow; }
+  assert.deepEqual(prompts, ['select_account', 'none']);
+});
+
+test('declining in Chrome is still an error, not a second sign-in window', async () => {
+  let opened = false;
+  globalThis.chrome.identity.getAuthToken = async () => { throw new Error('The user did not approve access.'); };
+  globalThis.chrome.identity.launchWebAuthFlow = async () => { opened = true; };
+  await assert.rejects(getToken(true), /did not approve/);
+  assert.equal(opened, false);
+});
