@@ -52,33 +52,94 @@ async function clearWebAuthToken() {
   await chrome.storage?.session?.remove?.([WEB_AUTH_KEY]).catch(() => {});
 }
 
-async function getTokenViaWebAuthFlow(interactive) {
-  const cached = await loadWebAuthToken();
-  if (cached) return cached;
-  if (!interactive || typeof chrome.identity?.launchWebAuthFlow !== 'function') return null;
+// The account signed in through launchWebAuthFlow, kept across browser restarts. Its tokens last
+// an hour and there is no refresh token, so when one runs out a new one is fetched without any
+// window (prompt=none), using Google's own sign-in cookie in this browser. Removed on sign-out.
+const WEB_AUTH_ACCOUNT_KEY = 'webAuthAccount';
+const SILENT_RETRY_MS = 5 * 60_000; // after a failed silent renewal, don't try again for a while
+let silentInFlight = null;
+let silentFailedAt = 0;
+
+async function webAuthAccount() {
+  const got = await chrome.storage?.local?.get?.([WEB_AUTH_ACCOUNT_KEY]).catch(() => null);
+  return got?.[WEB_AUTH_ACCOUNT_KEY] ?? null;
+}
+
+function webAuthUrl({ prompt, loginHint, state }) {
   const manifest = chrome.runtime?.getManifest?.();
-  const clientId = WEB_AUTH_CLIENT_ID;
   const scopes = (manifest?.oauth2?.scopes ?? ['https://www.googleapis.com/auth/drive.file']).join(' ');
-  if (!clientId) throw new Error('Google sign-in is not set up for this browser yet. It works in Google Chrome.');
-  const redirectUri = chrome.identity.getRedirectURL();
-  const state = crypto.randomUUID();
-  const authUrl = new URL('https://accounts.google.com/o/oauth2/v2/auth');
-  authUrl.searchParams.set('client_id', clientId);
-  authUrl.searchParams.set('redirect_uri', redirectUri);
-  authUrl.searchParams.set('response_type', 'token');
-  authUrl.searchParams.set('scope', scopes);
-  authUrl.searchParams.set('prompt', 'select_account');
-  authUrl.searchParams.set('state', state);
-  const redirected = await chrome.identity.launchWebAuthFlow({ url: authUrl.toString(), interactive: true });
+  const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
+  url.searchParams.set('client_id', WEB_AUTH_CLIENT_ID);
+  url.searchParams.set('redirect_uri', chrome.identity.getRedirectURL());
+  url.searchParams.set('response_type', 'token');
+  url.searchParams.set('scope', scopes);
+  url.searchParams.set('prompt', prompt);
+  if (loginHint) url.searchParams.set('login_hint', loginHint);
+  url.searchParams.set('state', state);
+  return url.toString();
+}
+
+/** The token from Google's redirect, or null when Google answered with an error (e.g. interaction_required). */
+async function takeWebAuthToken(redirected, state) {
   if (!redirected) return null;
   const hash = new URLSearchParams(new URL(redirected).hash.slice(1));
   if (hash.get('state') !== state) throw new Error('Google sign-in failed: mismatched state');
   const token = hash.get('access_token');
+  if (!token) return null;
   const expiresIn = Number(hash.get('expires_in') || 3600);
-  if (!token) throw new Error('Google sign-in failed: no access token returned');
   webAuthCache = { token, expiresAt: Date.now() + Math.max(60, expiresIn - 60) * 1000 };
   await chrome.storage?.session?.set?.({ [WEB_AUTH_KEY]: webAuthCache }).catch(() => {});
   return token;
+}
+
+async function renewWebAuthSilently() {
+  const account = await webAuthAccount();
+  if (!account || Date.now() - silentFailedAt < SILENT_RETRY_MS) return null;
+  silentInFlight ??= (async () => {
+    const state = crypto.randomUUID();
+    try {
+      const redirected = await chrome.identity.launchWebAuthFlow({
+        url: webAuthUrl({ prompt: 'none', loginHint: account.email, state }),
+        interactive: false,
+        // Google's page may redirect from script after it loads: give it time to.
+        abortOnLoadForNonInteractive: false,
+        timeoutMsForNonInteractive: 15_000,
+      });
+      const token = await takeWebAuthToken(redirected, state);
+      if (!token) silentFailedAt = Date.now();
+      return token;
+    } catch {
+      silentFailedAt = Date.now();
+      return null;
+    }
+  })().finally(() => { silentInFlight = null; });
+  return silentInFlight;
+}
+
+async function getTokenViaWebAuthFlow(interactive) {
+  const cached = await loadWebAuthToken();
+  if (cached) return cached;
+  if (typeof chrome.identity?.launchWebAuthFlow !== 'function') return null;
+  const silent = await renewWebAuthSilently();
+  if (silent || !interactive) return silent;
+  if (!WEB_AUTH_CLIENT_ID) throw new Error('Google sign-in is not set up for this browser yet. It works in Google Chrome.');
+  const state = crypto.randomUUID();
+  const redirected = await chrome.identity.launchWebAuthFlow({ url: webAuthUrl({ prompt: 'select_account', state }), interactive: true });
+  if (!redirected) return null;
+  const token = await takeWebAuthToken(redirected, state);
+  if (!token) throw new Error('Google sign-in failed: no access token returned');
+  silentFailedAt = 0;
+  await rememberWebAuthAccount(token);
+  return token;
+}
+
+async function rememberWebAuthAccount(token) {
+  let email = null;
+  try {
+    const res = await fetch(`${API}/about?fields=user(emailAddress)`, { headers: { Authorization: `Bearer ${token}` } });
+    if (res.ok) email = (await res.json())?.user?.emailAddress ?? null;
+  } catch { /* without a hint, silent renewal still works when one Google account is signed in */ }
+  await chrome.storage?.local?.set?.({ [WEB_AUTH_ACCOUNT_KEY]: { email } }).catch(() => {});
 }
 
 /**
@@ -124,7 +185,8 @@ export async function getToken(interactive) {
 
 export async function signOut() {
   known = null;
-  const token = await getToken(false);
+  await chrome.storage?.local?.remove?.([WEB_AUTH_ACCOUNT_KEY]).catch(() => {});
+  const token = await getToken(false); // only a still-valid one now: nothing is renewed
   await clearWebAuthToken();
   if (!token) return;
   await chrome.identity?.removeCachedAuthToken?.({ token }).catch(() => {});

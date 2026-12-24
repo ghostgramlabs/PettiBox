@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "PettiBox",
   "short_name": "PettiBox",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Save pages to PettiBox and search your library. Syncs with the PettiBox app through your own Google Drive.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA24wqEREwtj/lGfF0/25tz0R8IfCGRQtgO5m92yUzwmFyB8kbx/Onfk5htUcaOfwVd9H7UOZzWFvoozAUQphZwaoiULt1alg2wh+njqUdGrSH1ntnwn27RpmCtQ1hED+/FyVB3m8xt6p3mAVBEngC68BbVxJA9eiFBPAOG+xjkzznRP5w/iWpPeN52oUcLo4nanS0Gq0u+dRlLo6V7x/f9XLKSnJlhUysIbW6iq3pUXbQ/0uVPCPIZUZluuLVXHLX/h6DWj9sKDNdmlESMeMSxXDffskwIQ0kNVZr/ZnO92eHHy/lEYQiL5z9NNUSYej4/FZfc7Jx4X1hTAsReuCvkwIDAQAB",
   "icons": {
