@@ -132,7 +132,8 @@ function openLibrary() {
   const fallback = () => chrome.action?.openPopup?.()
     ?? Promise.reject(new Error('no popup'));
   const inTab = () => chrome.tabs.create({ url: chrome.runtime.getURL('popup.html?mode=panel') });
-  const panel = windowId != null && typeof chrome.sidePanel?.open === 'function'
+  const panel = typeof chrome.sidebarAction?.open === 'function' ? chrome.sidebarAction.open() // Firefox
+    : windowId != null && typeof chrome.sidePanel?.open === 'function'
     ? chrome.sidePanel.open({ windowId })
     : Promise.reject(new Error('no side panel'));
   panel.catch(() => Promise.resolve(fallback()).catch(inTab)).catch(() => {});

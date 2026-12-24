@@ -1,7 +1,8 @@
-// Service worker: owns the sync engine. The popup and options page talk to it
+// Service worker (Firefox: event page): owns the sync engine. The popup and options page talk to it
 // by message, so every change goes through one queue. Chrome stops this
 // worker whenever it's idle; everything lasting is in chrome.storage.local.
 
+import { BROWSER_NAME } from './browser.js';
 import { SyncEngine, INTERVALS } from './sync/engine.js';
 import { shardOf } from './sync/model.js';
 import { driveTransport, getToken, signOut } from './drive.js';
@@ -11,7 +12,7 @@ const store = {
   get: (keys) => chrome.storage.local.get(keys),
   set: (items) => chrome.storage.local.set(items),
 };
-const engine = new SyncEngine(store, driveTransport);
+const engine = new SyncEngine(store, driveTransport, undefined, BROWSER_NAME);
 
 const ALARM_PERIODIC = 'sync-periodic';
 const ALARM_SOON = 'sync-soon';
@@ -434,7 +435,7 @@ const handlers = {
   },
   async setName({ name }) {
     const m = await engine.meta();
-    m.deviceName = String(name).trim().slice(0, 40) || 'Chrome';
+    m.deviceName = String(name).trim().slice(0, 40) || BROWSER_NAME;
     // Republish the files that hold records, so other devices see the new name.
     const held = new Set([...(await engine.records()).values()].map((r) => shardOf(r.id)));
     m.dirty = [...new Set([...m.dirty, ...(held.size ? held : [0])])];

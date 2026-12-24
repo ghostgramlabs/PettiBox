@@ -3,6 +3,7 @@
 // works across the app and the extension because drive.file access belongs to
 // the Google Cloud project, and both OAuth clients live in the one project.
 
+import { isFirefox } from './browser.js';
 import { gzip, gunzip, md5 } from './sync/bytes.js';
 import { SyncFormatError } from './sync/codec.js';
 
@@ -66,12 +67,23 @@ async function webAuthAccount() {
   return got?.[WEB_AUTH_ACCOUNT_KEY] ?? null;
 }
 
+/**
+ * Where Google sends the answer. Google only takes addresses whose domain we own, which rules out
+ * Firefox's extensions.allizom.org; Firefox accepts this loopback address in its place and never
+ * actually loads it. Both are registered on the Web client.
+ */
+function redirectUrl() {
+  const url = chrome.identity.getRedirectURL();
+  const id = /^https:\/\/([0-9a-f]+)\.extensions\.allizom\.org\//.exec(url)?.[1];
+  return id ? `http://127.0.0.1/mozoauth2/${id}` : url;
+}
+
 function webAuthUrl({ prompt, loginHint, state }) {
   const manifest = chrome.runtime?.getManifest?.();
   const scopes = (manifest?.oauth2?.scopes ?? ['https://www.googleapis.com/auth/drive.file']).join(' ');
   const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
   url.searchParams.set('client_id', WEB_AUTH_CLIENT_ID);
-  url.searchParams.set('redirect_uri', chrome.identity.getRedirectURL());
+  url.searchParams.set('redirect_uri', redirectUrl());
   url.searchParams.set('response_type', 'token');
   url.searchParams.set('scope', scopes);
   url.searchParams.set('prompt', prompt);
@@ -103,6 +115,16 @@ async function forgetWebAuth() {
   await clearWebAuthToken();
 }
 
+/** Any answer at all, even "not signed in", means the connection works. */
+async function canReachGoogle() {
+  try {
+    await fetch(`${API}/about?fields=kind`, { signal: AbortSignal.timeout(8_000) });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** A new token without any window; null when Google wants the user, throws when it can't be reached. */
 async function renewWebAuthSilently() {
   const account = await webAuthAccount();
@@ -117,13 +139,15 @@ async function renewWebAuthSilently() {
         url: webAuthUrl({ prompt: 'none', loginHint: account.email, state }),
         interactive: false,
         // Google's page may redirect from script after it loads: give it time to.
-        abortOnLoadForNonInteractive: false,
-        timeoutMsForNonInteractive: 15_000,
+        // (Firefox refuses options it doesn't know.)
+        ...(isFirefox ? {} : { abortOnLoadForNonInteractive: false, timeoutMsForNonInteractive: 15_000 }),
       });
       got = redirected ? readWebAuthRedirect(redirected, state) : null;
     } catch (e) {
       // Offline (Wi-Fi not up yet after a restart, say) isn't signed out.
-      if (globalThis.navigator?.onLine === false || /could not be loaded/i.test(String(e?.message ?? ''))) {
+      // Firefox says "Requires user interaction" for both, so there it's checked.
+      if (globalThis.navigator?.onLine === false || /could not be loaded/i.test(String(e?.message ?? ''))
+        || (isFirefox && !(await canReachGoogle()))) {
         throw new DriveError(0, 'network error');
       }
     }
