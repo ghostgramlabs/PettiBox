@@ -145,7 +145,7 @@ chrome.runtime.onStartup.addListener(async () => {
   await initI18n(m.lang ?? '').catch(() => {});
   await rebuildContextMenus();
   await schedule();
-  if (await getToken(false)) syncNow();
+  if (await isSignedIn()) syncNow();
 });
 
 chrome.alarms.onAlarm.addListener((alarm) => {
@@ -314,11 +314,20 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   } catch { /* ignore context menu errors on closed/restricted tabs */ }
 });
 
+/** Not being able to reach Google (offline, say) doesn't count as signed out; the sync round reports it. */
+async function isSignedIn() {
+  try {
+    return !!(await getToken(false));
+  } catch {
+    return true;
+  }
+}
+
 // Popup and options requests. Each returns a promise; errors come back as { error }.
 const handlers = {
   async state() {
     const m = await engine.meta();
-    const signedIn = !m.signedOut && !!(await getToken(false));
+    const signedIn = !m.signedOut && await isSignedIn();
     return {
       signedIn, account: m.account, deviceName: m.deviceName, interval: m.interval, intervals: INTERVALS,
       lang: m.lang ?? '', languages: LANGUAGES, theme: m.theme ?? 'system',
