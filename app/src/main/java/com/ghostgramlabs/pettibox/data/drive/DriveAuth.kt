@@ -2,9 +2,13 @@ package com.ghostgramlabs.pettibox.data.drive
 
 import android.accounts.Account
 import android.content.Context
+import android.content.Intent
+import android.util.Log
 import com.google.android.gms.auth.api.identity.AuthorizationRequest
 import com.google.android.gms.auth.api.identity.AuthorizationResult
 import com.google.android.gms.auth.api.identity.Identity
+import com.google.android.gms.common.api.ApiException
+import com.google.android.gms.common.api.CommonStatusCodes
 import com.google.android.gms.common.api.Scope
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.tasks.await
@@ -55,6 +59,24 @@ class DriveAuth @Inject constructor(
             .getOrNull()
             ?.takeIf { !it.hasResolution() }
             ?.accessToken
+
+    /**
+     * Why the consent sheet ended without access, as Play Services' status
+     * code; null when the user simply closed it.
+     */
+    fun consentErrorCode(data: Intent?): Int? {
+        if (data == null) return null
+        val error = runCatching {
+            Identity.getAuthorizationClient(context).getAuthorizationResultFromIntent(data)
+        }.exceptionOrNull() ?: return null
+        return errorCode(error)?.takeIf { it != CommonStatusCodes.CANCELED }
+    }
+
+    /** Play Services' status code for a failed [authorize], to show and to log; null if it has none. */
+    fun errorCode(error: Throwable): Int? {
+        Log.w("DriveAuth", "Google Drive access failed", error)
+        return (error as? ApiException)?.statusCode
+    }
 
     companion object {
         const val DRIVE_FILE_SCOPE = "https://www.googleapis.com/auth/drive.file"
