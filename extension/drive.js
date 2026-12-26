@@ -210,6 +210,42 @@ export function isGoogleChrome(nav = globalThis.navigator) {
   return /Chrome\//.test(ua) && !/Edg\/|OPR\/|Brave|Vivaldi|YaBrowser|SamsungBrowser/.test(ua);
 }
 
+// Vivaldi, Helium and others call themselves "Google Chrome", but have no browser sign-in behind
+// getAuthToken: it may never answer. So until it has once given a token here, a silent call that
+// stays unanswered means this isn't really Chrome, and the web flow is used instead.
+const CHROME_AUTH_KEY = 'chromeAuthWorked';
+const CHROME_AUTH_WAIT_MS = 5_000;
+let chromeAuthDead = false; // for this worker's lifetime
+
+async function chromeAuthWorked() {
+  const got = await chrome.storage?.local?.get?.([CHROME_AUTH_KEY]).catch(() => null);
+  return !!got?.[CHROME_AUTH_KEY];
+}
+
+/** getAuthToken's token or null. A silent call throws a network DriveError if it gets no answer. */
+async function chromeAuthToken(interactive) {
+  const asked = chrome.identity.getAuthToken({ interactive });
+  let timer;
+  const result = interactive ? await asked : await Promise.race([asked, new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new DriveError(0, 'network error')), CHROME_AUTH_WAIT_MS);
+  })]).finally(() => clearTimeout(timer));
+  const token = (typeof result === 'string' ? result : result?.token) || null;
+  if (token && !(await chromeAuthWorked())) await chrome.storage?.local?.set?.({ [CHROME_AUTH_KEY]: true }).catch(() => {});
+  return token;
+}
+
+/** True when getAuthToken doesn't answer. Asked before an interactive call, which can't be timed. */
+async function chromeAuthHangs() {
+  if (chromeAuthDead) return true;
+  if (await chromeAuthWorked()) return false;
+  try {
+    await chromeAuthToken(false);
+  } catch (e) {
+    chromeAuthDead = e instanceof DriveError; // any other error is an answer
+  }
+  return chromeAuthDead;
+}
+
 /**
  * An access token, or null when the user has to sign in. Interactive shows Google's sheet.
  * Not interactive, it throws a network DriveError when Google couldn't be reached: that says
@@ -217,17 +253,24 @@ export function isGoogleChrome(nav = globalThis.navigator) {
  */
 export async function getToken(interactive) {
   if (typeof chrome.identity?.getAuthToken !== 'function' || !isGoogleChrome()) return webAuthToken(interactive);
+  if (chromeAuthDead || (interactive && await chromeAuthHangs())) return webAuthToken(interactive);
+  // Signed in through the web flow: it stays in charge until Chrome's own sign-in replaces it.
+  if (!interactive && await webAuthAccount()) return webAuthToken(false);
   try {
-    const result = await chrome.identity.getAuthToken({ interactive });
-    const token = (typeof result === 'string' ? result : result?.token) || null;
+    const token = await chromeAuthToken(interactive);
     if (token && interactive) await forgetWebAuth(); // Chrome's own account is in charge now
     return token;
   } catch (e) {
+    if (e instanceof DriveError) { // no answer
+      if (await chromeAuthWorked()) throw e; // real Chrome on a slow connection
+      chromeAuthDead = true;
+      return webAuthToken(false);
+    }
     // "The user turned off browser signin": Chrome's "Allow Chrome sign-in" is off (often by a
     // work policy), so getAuthToken can never work here. Someone who signed in through the web
     // flow because of that has a remembered account, and stays with it.
     const unavailable = /not supported|unsupported|browser sign-?in/i.test(String(e?.message ?? ''));
-    if (unavailable || (!interactive && await webAuthAccount())) return webAuthToken(interactive);
+    if (unavailable) return webAuthToken(interactive);
     if (interactive) throw new Error(`Google sign-in failed: ${e?.message ?? e}`);
     return null;
   }
@@ -246,7 +289,7 @@ export async function signOut() {
   known = null;
   const webToken = await loadWebAuthToken();
   await forgetWebAuth(); // first, so nothing is renewed below
-  const token = webToken ?? await getToken(false);
+  const token = webToken ?? await getToken(false).catch(() => null);
   if (!token) return;
   await chrome.identity?.removeCachedAuthToken?.({ token }).catch(() => {});
   // Also revoke, so the next sign-in can pick a different account.
