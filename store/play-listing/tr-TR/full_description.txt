@@ -46,7 +46,7 @@ TELEFONUNU, TABLETİNİ VE BİLGİSAYARINI SENKRONİZE ET
 
 Senkronizasyonu aç; Android telefonlarında ve tabletlerinde, kendi Google Drive'ındaki PettiBox klasörü üzerinden aynı kütüphaneye sahip ol. PettiBox'ın sunucusu yok ve kaydettiklerini göremeyiz.
 
-Bilgisayarda mısın? Chrome Web Mağazası'nda "PettiBox" ara ve Chrome'dan da sayfa kaydet.
+Bilgisayarda mısın? Chrome, Edge, Brave veya Firefox için PettiBox uzantısını ekle.
 
 PETTIBOX SENİN DİLİNİ KONUŞUYOR
 

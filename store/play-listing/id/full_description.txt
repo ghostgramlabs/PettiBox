@@ -46,7 +46,7 @@ SINKRONKAN PONSEL, TABLET, DAN KOMPUTERMU
 
 Aktifkan sinkronisasi agar perpustakaan yang sama ada di ponsel dan tablet Android-mu, lewat folder PettiBox di Google Drive milikmu. PettiBox tidak punya server, dan kami tidak bisa melihat simpananmu.
 
-Di komputer? Cari "PettiBox" di Chrome Web Store untuk menyimpan halaman dari Chrome juga.
+Di komputer? Pasang ekstensi PettiBox untuk Chrome, Edge, Brave, atau Firefox.
 
 PETTIBOX BERBAHASA INDONESIA
 

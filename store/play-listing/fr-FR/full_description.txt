@@ -46,7 +46,7 @@ SYNCHRONISEZ TÉLÉPHONES, TABLETTES ET ORDINATEUR
 
 Activez la synchronisation pour garder la même bibliothèque sur vos téléphones et tablettes Android, via un dossier PettiBox dans votre propre Google Drive. PettiBox n'a pas de serveurs et ne voit pas ce que vous enregistrez.
 
-Sur un ordinateur ? Cherchez « PettiBox » dans le Chrome Web Store pour enregistrer aussi depuis Chrome.
+Sur un ordinateur ? Installez l'extension PettiBox pour Chrome, Edge, Brave ou Firefox.
 
 PETTIBOX PARLE VOTRE LANGUE
 

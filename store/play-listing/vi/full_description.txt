@@ -46,7 +46,7 @@ Bật sao lưu tự động mỗi đêm và kết nối Google Drive của riên
 
 Bật đồng bộ để có cùng một thư viện trên các điện thoại và máy tính bảng Android, qua thư mục PettiBox trong Google Drive của riêng bạn. PettiBox không có máy chủ, và chúng tôi không thể thấy những gì bạn lưu.
 
-Dùng máy tính? Tìm "PettiBox" trên Chrome Web Store để lưu trang từ Chrome nữa.
+Dùng máy tính? Cài tiện ích PettiBox cho Chrome, Edge, Brave hoặc Firefox.
 
 PETTIBOX NÓI NGÔN NGỮ CỦA BẠN
 

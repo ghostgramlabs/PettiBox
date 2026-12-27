@@ -7,6 +7,8 @@ User-facing changes to PettiBox, newest first. Version numbers match the Google 
 
 - When connecting Google Drive fails, the message now ends with Google Play services' error
   code, like "(8)", so a report says what went wrong.
+- Settings > Sync between devices names Chrome, Edge, Brave and Firefox, and Send link shares both
+  the Chrome Web Store and the Firefox Add-ons link.
 
 ## Browser extension 0.2.6 - 2026-12-26
 

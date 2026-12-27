@@ -46,7 +46,7 @@ Googleドライブにもバックアップ・復元
 
 同期をオンにすると、Androidのスマートフォンとタブレットで同じライブラリを使えます。あなた自身のGoogleドライブにある「PettiBox」フォルダを通して同期します。PettiBoxにはサーバーがなく、私たちがあなたの保存したものを見ることはありません。
 
-パソコンでは、Chrome ウェブストアで「PettiBox」を検索すると、Chrome からも保存できます。
+パソコンでは、Chrome、Edge、Brave、Firefox 用の PettiBox 拡張機能を使えます。
 
 日本語に対応
 

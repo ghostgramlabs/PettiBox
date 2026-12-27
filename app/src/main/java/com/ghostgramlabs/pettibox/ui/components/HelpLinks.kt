@@ -42,19 +42,20 @@ object HelpLinks {
     const val PRIVACY_POLICY_URL = "https://ghostgramlabs.com/PettiBox/privacy.html"
     const val TERMS_OF_USE_URL = "https://ghostgramlabs.com/PettiBox/terms.html"
 
-    /** PettiBox for Chrome on the Chrome Web Store: saves from a computer into the synced library. */
+    /** The browser extension saves from a computer into the synced library. Edge and Brave install the Chrome one. */
     const val CHROME_EXTENSION_URL = "https://chromewebstore.google.com/detail/dicobjogmfbjcndkgmjgicmjddlocfnd"
+    const val FIREFOX_EXTENSION_URL = "https://addons.mozilla.org/firefox/addon/pettibox/"
 
     /**
-     * Sends the Chrome Web Store link through the share sheet. Chrome on a phone can't install
-     * extensions, so people send it to themselves (email, chat) and open it on their computer.
+     * Sends both store links through the share sheet. A phone can't install the extension,
+     * so people send it to themselves (email, chat) and open it on their computer.
      */
-    fun shareChromeExtension(context: Context): Boolean = runCatching {
+    fun shareBrowserExtension(context: Context): Boolean = runCatching {
         val title = context.getString(R.string.sync_chrome_title)
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_SUBJECT, title)
-            putExtra(Intent.EXTRA_TEXT, "$title\n$CHROME_EXTENSION_URL")
+            putExtra(Intent.EXTRA_TEXT, "$title\n\nChrome, Edge, Brave: $CHROME_EXTENSION_URL\n\nFirefox: $FIREFOX_EXTENSION_URL")
         }
         context.startActivity(Intent.createChooser(send, title))
     }.isSuccess

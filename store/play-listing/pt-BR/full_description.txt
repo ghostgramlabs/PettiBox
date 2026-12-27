@@ -46,7 +46,7 @@ SINCRONIZE CELULARES, TABLETS E COMPUTADOR
 
 Ative a sincronização para ter a mesma biblioteca nos seus celulares e tablets Android, por meio de uma pasta PettiBox no seu próprio Google Drive. O PettiBox não tem servidores e não vê o que você salva.
 
-No computador? Procure "PettiBox" na Chrome Web Store para salvar páginas também pelo Chrome.
+No computador? Instale a extensão PettiBox para Chrome, Edge, Brave ou Firefox.
 
 O PETTIBOX FALA O SEU IDIOMA
 

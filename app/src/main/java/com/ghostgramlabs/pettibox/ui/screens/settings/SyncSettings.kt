@@ -113,7 +113,7 @@ fun SyncSettingsCard(
                 Text(stringResource(R.string.sync_turn_sync), fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.height(12.dp))
-            ChromeExtensionRow()
+            BrowserExtensionRow()
             return@Column
         }
 
@@ -280,7 +280,7 @@ fun SyncSettingsCard(
         }
 
         Spacer(Modifier.height(16.dp))
-        ChromeExtensionRow()
+        BrowserExtensionRow()
 
         Spacer(Modifier.height(12.dp))
         Text(
@@ -435,9 +435,9 @@ private fun RenameDeviceSheet(current: String, onDone: (String?) -> Unit) {
     }
 }
 
-/** PettiBox for Chrome: the same library on a computer, through the same Drive sync. */
+/** The browser extension: the same library on a computer, through the same Drive sync. */
 @Composable
-private fun ChromeExtensionRow() {
+private fun BrowserExtensionRow() {
     val scheme = MaterialTheme.colorScheme
     val context = LocalContext.current
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -455,8 +455,8 @@ private fun ChromeExtensionRow() {
                 color = scheme.onSurfaceVariant
             )
         }
-        // Phone Chrome can't install extensions, so the link is sent on to a computer, not opened here.
-        TextButton(onClick = { HelpLinks.shareChromeExtension(context) }) {
+        // A phone can't install the extension, so the link is sent on to a computer, not opened here.
+        TextButton(onClick = { HelpLinks.shareBrowserExtension(context) }) {
             Text(stringResource(R.string.sync_chrome_get), fontWeight = FontWeight.Bold)
         }
     }
