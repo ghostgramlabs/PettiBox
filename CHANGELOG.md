@@ -8,9 +8,16 @@ User-facing changes to PettiBox, newest first. Version numbers match the Google 
 - When connecting Google Drive fails, the message now ends with Google Play services' error
   code, like "(8)", so a report says what went wrong.
 
+## Browser extension 0.2.6 - 2026-12-26
+
+- Signing in works in Helium, Vivaldi and other browsers that identify themselves as Google Chrome.
+  It stayed on "Signing in…" and never opened Google's window.
+- The language list in settings no longer waits for the sign-in check; in those browsers it stayed
+  empty.
+
 ## Browser extension 0.2.5 - 2026-12-24
 
-- PettiBox for Firefox (140 or newer), submitted to Firefox Add-ons.
+- PettiBox for Firefox (140 or newer), on Firefox Add-ons since 2026-12-27.
 - Brave, Edge and other Chromium browsers stay signed in after the browser is closed or an hour
   has passed.
 - Signing in works in Chrome with "Allow Chrome sign-in" turned off.

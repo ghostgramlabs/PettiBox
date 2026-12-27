@@ -170,5 +170,6 @@ chrome.storage?.onChanged?.addListener?.((_changes, area) => {
 
 guard(async () => {
   await i18n.init();
+  renderLanguageSelect(i18n.currentTag()); // doesn't wait for the worker's sign-in check
   await refresh();
 })();
