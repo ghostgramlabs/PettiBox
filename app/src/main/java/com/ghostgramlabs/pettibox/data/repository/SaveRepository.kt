@@ -24,6 +24,7 @@ import com.ghostgramlabs.pettibox.data.backup.BackupSummaryCalculator
 import com.ghostgramlabs.pettibox.data.bookmarks.BookmarkCsvWriter
 import com.ghostgramlabs.pettibox.data.bookmarks.ImportedBookmark
 import com.ghostgramlabs.pettibox.data.lock.LockedCollections
+import com.ghostgramlabs.pettibox.data.suggest.FiledSave
 import com.ghostgramlabs.pettibox.data.util.AttachmentStore
 import com.ghostgramlabs.pettibox.data.util.TextUtils
 import com.ghostgramlabs.pettibox.domain.model.CategoryPalette
@@ -175,9 +176,22 @@ class SaveRepository @Inject constructor(
         categoryId: String,
         includeArchived: Boolean = false,
         sort: String = "NEWEST",
-        showLocked: Boolean = false
+        showLocked: Boolean = false,
+        tag: String? = null
     ): PagingSource<Int, SaveItemEntity> =
-        saveDao.pagedByCategory(categoryId, includeArchived, sort, showLocked)
+        saveDao.pagedByCategory(categoryId, includeArchived, sort, showLocked, tag)
+    fun observeTagsInCategory(categoryId: String, archived: Boolean): Flow<List<TagWithCount>> =
+        tagDao.observeTagsInCategory(categoryId, archived)
+
+    /** Live saves that aren't in any collection. */
+    fun pagedUnsorted(sort: String = "NEWEST"): PagingSource<Int, SaveItemEntity> = saveDao.pagedUnsorted(sort)
+    fun observeUnsortedTotal(): Flow<Int> = saveDao.observeUnsortedTotal()
+
+    suspend fun moveToCategory(ids: List<Long>, categoryId: String?) {
+        val now = System.currentTimeMillis()
+        // SQLite caps how many values one statement takes.
+        ids.chunked(500).forEach { saveDao.setCategory(it, categoryId, now) }
+    }
     fun pagedBySource(sourceApp: String): PagingSource<Int, SaveItemEntity> =
         saveDao.pagedBySource(sourceApp)
 
@@ -197,6 +211,9 @@ class SaveRepository @Inject constructor(
     /** Collection ids, most-recently-used first — orders the Save sheet chip row. */
     fun observeRecentCategoryIds(limit: Int = 12): Flow<List<String>> =
         saveDao.observeRecentCategoryIds(limit)
+    /** What collection suggestions learn from. */
+    suspend fun recentlyFiled(limit: Int = 1000): List<FiledSave> = saveDao.recentlyFiled(limit)
+    fun observeRecentlyFiled(limit: Int = 500): Flow<List<FiledSave>> = saveDao.observeRecentlyFiled(limit)
     fun observeTotal(): Flow<Int> = saveDao.observeTotal()
     fun observeArchivedTotal(): Flow<Int> = saveDao.observeArchivedTotal()
     fun observeFavoriteTotal(): Flow<Int> = saveDao.observeFavoriteTotal()

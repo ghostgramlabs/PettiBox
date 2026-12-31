@@ -75,4 +75,9 @@
     <string name="browse_hide_locked_collections">Ẩn bộ sưu tập đã khóa</string>
     <string name="browse_archive_title">Lưu trữ</string>
     <string name="browse_empty_action">Dọn sạch</string>
+    <string name="browse_not_sorted">Chưa sắp xếp</string>
+    <string name="browse_not_sorted_hint">Các mục chưa có bộ sưu tập. Chạm vào gợi ý để sắp xếp.</string>
+    <string name="browse_not_sorted_empty">Các mục chưa có bộ sưu tập sẽ chờ ở đây.</string>
+    <string name="browse_move">Chuyển</string>
+    <string name="browse_moved_to">Đã chuyển vào %1$s</string>
 </resources>

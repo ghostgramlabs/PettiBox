@@ -76,6 +76,21 @@ abstract class TagDao {
     )
     abstract fun observeTopTags(limit: Int = 20): Flow<List<TagWithCount>>
 
+    /** Tags on the saves of one collection, most used first. */
+    @Query(
+        """
+        SELECT t.id AS id, t.name AS name, COUNT(*) AS count
+        FROM tags t
+        JOIN item_tags it ON it.tag_id = t.id
+        JOIN save_items s ON s.id = it.item_id
+        WHERE s.category_id = :categoryId AND s.is_archived = :archived AND s.is_pending_delete = 0
+        GROUP BY t.id
+        ORDER BY count DESC, t.name COLLATE NOCASE ASC
+        LIMIT :limit
+        """
+    )
+    abstract fun observeTagsInCategory(categoryId: String, archived: Boolean, limit: Int = 30): Flow<List<TagWithCount>>
+
     @Query(
         """
         SELECT s.id FROM save_items s

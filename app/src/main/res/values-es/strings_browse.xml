@@ -87,4 +87,9 @@
     <string name="browse_hide_locked_collections">Ocultar colecciones bloqueadas</string>
     <string name="browse_archive_title">Archivo</string>
     <string name="browse_empty_action">Vaciar</string>
+    <string name="browse_not_sorted">Sin ordenar</string>
+    <string name="browse_not_sorted_hint">Guardados sin colección. Toca una sugerencia para colocarlos.</string>
+    <string name="browse_not_sorted_empty">Los guardados sin colección esperan aquí.</string>
+    <string name="browse_move">Mover</string>
+    <string name="browse_moved_to">Movido a %1$s</string>
 </resources>

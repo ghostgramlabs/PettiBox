@@ -81,4 +81,9 @@
     <string name="browse_hide_locked_collections">Απόκρυψη κλειδωμένων συλλογών</string>
     <string name="browse_archive_title">Αρχείο</string>
     <string name="browse_empty_action">Άδειασμα</string>
+    <string name="browse_not_sorted">Αταξινόμητα</string>
+    <string name="browse_not_sorted_hint">Αποθηκεύσεις χωρίς συλλογή. Πατήστε μια πρόταση για να μπουν στη θέση τους.</string>
+    <string name="browse_not_sorted_empty">Οι αποθηκεύσεις χωρίς συλλογή περιμένουν εδώ.</string>
+    <string name="browse_move">Μετακίνηση</string>
+    <string name="browse_moved_to">Μετακινήθηκε στη συλλογή %1$s</string>
 </resources>

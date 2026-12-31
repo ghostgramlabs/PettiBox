@@ -93,4 +93,9 @@
     <string name="browse_hide_locked_collections">Скрыть заблокированные коллекции</string>
     <string name="browse_archive_title">Архив</string>
     <string name="browse_empty_action">Очистить</string>
+    <string name="browse_not_sorted">Не разобрано</string>
+    <string name="browse_not_sorted_hint">Сохранённое без коллекции. Нажмите на подсказку, чтобы разложить по местам.</string>
+    <string name="browse_not_sorted_empty">Здесь ждёт сохранённое без коллекции.</string>
+    <string name="browse_move">Переместить</string>
+    <string name="browse_moved_to">Перемещено в «%1$s»</string>
 </resources>

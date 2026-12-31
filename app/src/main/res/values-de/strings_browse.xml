@@ -81,4 +81,9 @@
     <string name="browse_hide_locked_collections">Gesperrte Sammlungen ausblenden</string>
     <string name="browse_archive_title">Archiv</string>
     <string name="browse_empty_action">Leeren</string>
+    <string name="browse_not_sorted">Nicht sortiert</string>
+    <string name="browse_not_sorted_hint">Gespeichertes ohne Sammlung. Tippe auf einen Vorschlag, um es einzuordnen.</string>
+    <string name="browse_not_sorted_empty">Gespeichertes ohne Sammlung wartet hier.</string>
+    <string name="browse_move">Verschieben</string>
+    <string name="browse_moved_to">In %1$s verschoben</string>
 </resources>

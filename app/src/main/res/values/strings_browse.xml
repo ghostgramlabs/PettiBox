@@ -83,4 +83,9 @@
     <string name="browse_archive_title">Archive</string>
     <!-- Button: empty Recently deleted (a verb) -->
     <string name="browse_empty_action">Empty</string>
+    <string name="browse_not_sorted">Not sorted</string>
+    <string name="browse_not_sorted_hint">Saves without a collection. Tap a suggestion to file one.</string>
+    <string name="browse_not_sorted_empty">Saves without a collection wait here.</string>
+    <string name="browse_move">Move</string>
+    <string name="browse_moved_to">Moved to %1$s</string>
 </resources>

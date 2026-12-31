@@ -21,11 +21,13 @@ class MetadataFetcher @Inject constructor() {
         val oembed = withTimeoutOrNull(3_500L) { youtubeOEmbed(url) }
         withTimeoutOrNull(5_000L) {
             runCatching {
-                val doc = Jsoup.connect(url)
-                    .userAgent("Mozilla/5.0 (Android) PettiBox/1.0")
+                val response = Jsoup.connect(url)
+                    .userAgent(if (youtubeThumbnail(url) != null) YOUTUBE_USER_AGENT else USER_AGENT)
                     .timeout(4_000)
                     .followRedirects(true)
-                    .get()
+                    .execute()
+                val finalUrl = response.url().toString()
+                val doc = response.parse()
                 val imageUrl = doc.metaContent("og:image")
                     ?: doc.metaContent("twitter:image")
                     ?: youtubeThumbnail(url)
@@ -41,7 +43,8 @@ class MetadataFetcher @Inject constructor() {
                     siteName = doc.metaContent("og:site_name"),
                     author = oembed?.second
                         ?: doc.metaContent("author")
-                        ?: doc.metaContent("article:author")?.takeUnless { it.startsWith("http") }
+                        ?: doc.metaContent("article:author")?.takeUnless { it.startsWith("http") },
+                    facts = runCatching { PageFacts.from(doc, finalUrl) }.getOrDefault(PageFacts(finalUrl = finalUrl))
                 )
             }.getOrNull() ?: youtubeThumbnail(url)?.let { thumbnail ->
                 LinkMetadata(
@@ -61,6 +64,15 @@ class MetadataFetcher @Inject constructor() {
                 author = oembed?.second
             )
         }
+    }
+
+    private companion object {
+        const val USER_AGENT = "Mozilla/5.0 (Android) PettiBox/1.0"
+
+        // YouTube sends anything it doesn't take for a browser to an
+        // "unsupported browser" page, without the video's category and tags.
+        const val YOUTUBE_USER_AGENT = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 " +
+            "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 PettiBox/1.0"
     }
 
     private fun org.jsoup.nodes.Document.metaContent(prop: String): String? {

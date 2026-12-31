@@ -87,4 +87,9 @@
     <string name="browse_hide_locked_collections">Ocultar coleções bloqueadas</string>
     <string name="browse_archive_title">Arquivo</string>
     <string name="browse_empty_action">Esvaziar</string>
+    <string name="browse_not_sorted">Não organizados</string>
+    <string name="browse_not_sorted_hint">Itens sem coleção. Toque em uma sugestão para organizar.</string>
+    <string name="browse_not_sorted_empty">Itens sem coleção esperam aqui.</string>
+    <string name="browse_move">Mover</string>
+    <string name="browse_moved_to">Movido para %1$s</string>
 </resources>

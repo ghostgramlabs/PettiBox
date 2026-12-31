@@ -75,4 +75,9 @@
     <string name="browse_hide_locked_collections">ロックしたコレクションを隠す</string>
     <string name="browse_archive_title">アーカイブ</string>
     <string name="browse_empty_action">空にする</string>
+    <string name="browse_not_sorted">未整理</string>
+    <string name="browse_not_sorted_hint">コレクションに入っていない保存です。候補をタップすると移動できます。</string>
+    <string name="browse_not_sorted_empty">コレクションに入っていない保存はここに表示されます。</string>
+    <string name="browse_move">移動</string>
+    <string name="browse_moved_to">%1$s に移動しました</string>
 </resources>

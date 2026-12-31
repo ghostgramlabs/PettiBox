@@ -81,4 +81,9 @@
     <string name="browse_hide_locked_collections">Kilitli koleksiyonları gizle</string>
     <string name="browse_archive_title">Arşiv</string>
     <string name="browse_empty_action">Boşalt</string>
+    <string name="browse_not_sorted">Düzenlenmemiş</string>
+    <string name="browse_not_sorted_hint">Koleksiyonu olmayan kayıtlar. Yerleştirmek için bir öneriye dokun.</string>
+    <string name="browse_not_sorted_empty">Koleksiyonu olmayan kayıtlar burada bekler.</string>
+    <string name="browse_move">Taşı</string>
+    <string name="browse_moved_to">%1$s koleksiyonuna taşındı</string>
 </resources>

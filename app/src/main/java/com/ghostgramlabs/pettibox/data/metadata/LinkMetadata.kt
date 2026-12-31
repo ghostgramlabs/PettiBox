@@ -6,7 +6,9 @@ data class LinkMetadata(
     val imageUrl: String?,
     val siteName: String?,
     /** Channel or writer, when the page says. */
-    val author: String? = null
+    val author: String? = null,
+    /** What the page says it is, for suggesting a collection. */
+    val facts: PageFacts = PageFacts()
 ) {
     /**
      * Who / where / what, as one searchable block — so a video or post

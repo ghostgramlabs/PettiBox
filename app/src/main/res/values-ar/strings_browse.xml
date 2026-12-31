@@ -105,4 +105,9 @@
     <string name="browse_hide_locked_collections">إخفاء المجموعات المقفلة</string>
     <string name="browse_archive_title">الأرشيف</string>
     <string name="browse_empty_action">تفريغ</string>
+    <string name="browse_not_sorted">غير مرتّبة</string>
+    <string name="browse_not_sorted_hint">عناصر محفوظة بلا مجموعة. انقر على اقتراح لنقل العنصر إليه.</string>
+    <string name="browse_not_sorted_empty">تنتظر هنا العناصر المحفوظة التي ليست في أي مجموعة.</string>
+    <string name="browse_move">نقل</string>
+    <string name="browse_moved_to">نُقل إلى %1$s</string>
 </resources>

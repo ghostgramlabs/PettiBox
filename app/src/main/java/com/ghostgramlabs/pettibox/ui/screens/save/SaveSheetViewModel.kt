@@ -13,13 +13,16 @@ import com.ghostgramlabs.pettibox.data.local.AttachmentEntity
 import com.ghostgramlabs.pettibox.data.local.CategoryEntity
 import com.ghostgramlabs.pettibox.data.local.SaveItemEntity
 import com.ghostgramlabs.pettibox.data.article.ArticleRepository
+import com.ghostgramlabs.pettibox.data.metadata.LinkMetadata
 import com.ghostgramlabs.pettibox.data.metadata.MetadataFetcher
+import com.ghostgramlabs.pettibox.data.metadata.PageFacts
 import com.ghostgramlabs.pettibox.data.metadata.PageSnapshotWorker
 import com.ghostgramlabs.pettibox.data.metadata.ThumbnailWorker
 import com.ghostgramlabs.pettibox.data.ocr.OcrWorker
 import com.ghostgramlabs.pettibox.data.ocr.PdfTextWorker
 import com.ghostgramlabs.pettibox.data.preferences.OcrPreferences
 import com.ghostgramlabs.pettibox.data.repository.SaveRepository
+import com.ghostgramlabs.pettibox.data.suggest.CategorySuggester
 import com.ghostgramlabs.pettibox.data.util.AttachmentStore
 import com.ghostgramlabs.pettibox.data.util.TextUtils
 import com.ghostgramlabs.pettibox.domain.model.ContentType
@@ -27,6 +30,8 @@ import com.ghostgramlabs.pettibox.domain.model.SourceApp
 import com.ghostgramlabs.pettibox.ui.components.NewCollection
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -34,6 +39,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.concurrent.atomic.AtomicLong
 import java.util.UUID
 import javax.inject.Inject
@@ -65,7 +71,7 @@ data class SaveSheetState(
     // schedules the worker.
     val remindAt: Long? = null,
     val selectedCategory: String? = null,
-    // Category id we'd suggest based on URL/title heuristics — null
+    // Category id we'd suggest (see CategorySuggester) — null
     // when we have no good guess. The chip with this id renders with
     // a primary-colored border so the user notices, but is NOT
     // pre-selected (auto-saving to the wrong place is worse than no
@@ -165,18 +171,46 @@ class SaveSheetViewModel @Inject constructor(
             sourceApp = source,
             contentType = type,
             isResolving = firstUrl != null,
-            suggestedCategory = suggestCategoryId(firstUrl, source, initialTitle)
+            // Added from inside a collection: that one is picked, and as the
+            // suggestion it also leads the list, so the check is in view.
+            selectedCategory = share.categoryId,
+            suggestedCategory = share.categoryId
         )
+
+        // A blank note's or picture's stand-in title says nothing about it.
+        val sharedTitle = initialTitle.takeIf { it != fallbackTitle }
+        val sharedText = share.text?.takeIf { it.isNotBlank() }
+        val evidence = viewModelScope.async(Dispatchers.Default) {
+            loadCategoriesOnce() to runCatching { repo.recentlyFiled() }.getOrDefault(emptyList())
+        }
+        suspend fun suggestFrom(title: String?, details: String?, meta: LinkMetadata? = null): String? {
+            val (cats, history) = evidence.await()
+            return withContext(Dispatchers.Default) {
+                CategorySuggester.suggest(
+                    url = firstUrl, title = title, details = details, categories = cats, history = history,
+                    author = meta?.author, facts = meta?.facts ?: PageFacts()
+                )
+            }
+        }
 
         if (firstUrl != null) {
             viewModelScope.launch {
-                val cats = loadCategoriesOnce()
                 // Surface a "you already saved this" nudge fast (cheap indexed
                 // lookup), before the slower metadata fetch resolves.
                 val dup = runCatching { repo.findByUrl(firstUrl) }.getOrNull()
                 if (generation != ingestGeneration.get()) return@launch
                 if (dup != null) _state.value = _state.value.copy(duplicateOf = dup)
+                val early = suggestFrom(sharedTitle, sharedText)
+                if (generation != ingestGeneration.get()) return@launch
+                if (_state.value.selectedCategory == null) update { it.copy(suggestedCategory = early) }
                 val meta = metadata.fetch(firstUrl)
+                // Again with the page's own title and description, which say
+                // more than a bare link does.
+                val better = if (meta == null) null else suggestFrom(
+                    listOfNotNull(sharedTitle, meta.title).distinct().joinToString("\n"),
+                    listOfNotNull(sharedText, meta.searchableDetails()).joinToString("\n"),
+                    meta
+                )
                 if (generation != ingestGeneration.get()) return@launch
                 val current = _state.value
                 val richerTitle = meta?.title?.takeIf { it.isNotBlank() }
@@ -188,29 +222,16 @@ class SaveSheetViewModel @Inject constructor(
                     description = meta?.description,
                     linkDetails = meta?.searchableDetails(),
                     isResolving = false,
-                    // Re-run suggestion with the metadata-resolved title (often
-                    // more descriptive than the raw share text) so a YouTube URL
-                    // whose share text was just the link still suggests "Music"
-                    // once we know the page title. A user collection named in the
-                    // content wins; otherwise the keyword heuristic. Don't move
-                    // the border out from under a user who's already picked.
-                    suggestedCategory = if (current.selectedCategory == null)
-                        bestSuggestion(firstUrl, source, resolvedTitle, current.suggestedCategory, cats)
+                    // Don't move the hint out from under a user who's already picked.
+                    suggestedCategory = if (current.selectedCategory == null) better ?: current.suggestedCategory
                     else current.suggestedCategory
                 )
             }
         } else {
-            // No URL to fetch, but once collections load we can still suggest a
-            // user collection named in the shared text/title.
             viewModelScope.launch {
-                val cats = loadCategoriesOnce()
+                val suggestion = suggestFrom(sharedTitle, sharedText)
                 if (generation != ingestGeneration.get()) return@launch
-                val current = _state.value
-                if (current.selectedCategory != null) return@launch
-                _state.value = current.copy(
-                    suggestedCategory =
-                        bestSuggestion(null, source, current.title, current.suggestedCategory, cats)
-                )
+                if (_state.value.selectedCategory == null) update { it.copy(suggestedCategory = suggestion) }
             }
         }
     }
@@ -255,120 +276,6 @@ class SaveSheetViewModel @Inject constructor(
             else -> null
         }
     }.getOrNull()
-
-    /**
-     * The single chip we border as a hint. A user's own collection named in the
-     * content beats everything (most personal signal); otherwise we keep the
-     * first keyword-heuristic guess we had, or compute one. Never pre-selects —
-     * a wrong border costs nothing, a wrong auto-save would cost trust.
-     */
-    private fun bestSuggestion(
-        url: String?,
-        source: SourceApp,
-        title: String?,
-        existing: String?,
-        categories: List<CategoryEntity>
-    ): String? {
-        val haystack = listOfNotNull(url, title).joinToString(" ").lowercase()
-        matchUserCollection(haystack, categories)?.let { return it }
-        return existing ?: suggestCategoryId(url, source, title)
-    }
-
-    /**
-     * Suggests a user-created collection whose name (as a whole word) or emoji
-     * appears in the shared content. Seeded collections are left to
-     * [suggestCategoryId]'s richer keyword rules. Longest name wins so
-     * "Work trips" beats "Work"; names under 3 chars are too noisy to match on.
-     */
-    private fun matchUserCollection(haystack: String, categories: List<CategoryEntity>): String? {
-        if (haystack.isBlank()) return null
-        return categories
-            .filter { it.userCreated && it.name.length >= 3 }
-            .sortedByDescending { it.name.length }
-            .firstOrNull { c ->
-                val name = c.name.lowercase()
-                Regex("\\b${Regex.escape(name)}\\b").containsMatchIn(haystack) ||
-                    (c.emoji.isNotBlank() && c.emoji in haystack)
-            }
-            ?.id
-    }
-
-    /**
-     * Best-effort category suggestion based on the URL host, source app,
-     * and title text. Only returns one of the seeded default category
-     * ids — user-created collections aren't auto-suggested because they
-     * have no semantic mapping. Returns null when the signal is too weak,
-     * so the user gets a neutral chip row instead of a wrong nudge.
-     */
-    private fun suggestCategoryId(url: String?, source: SourceApp, title: String?): String? {
-        val haystack = listOfNotNull(url, title).joinToString(" ").lowercase()
-        if (haystack.isBlank()) return null
-        return suggestCategoryIdFromText(haystack, source) ?: when {
-            // Music / video — these dominate share traffic for many users
-            Regex("youtube\\.com|youtu\\.be|soundcloud|spotify\\.com|music\\.apple|bandcamp")
-                .containsMatchIn(haystack) -> "music"
-            // Recipes — strong signal from URL or "recipe"/"ingredients" in title
-            Regex("allrecipes|foodnetwork|food52|epicurious|seriouseats|smittenkitchen|nytimes\\.com/recipes|cooking\\.nytimes|bonappetit\\.com")
-                .containsMatchIn(haystack) ||
-                "recipe" in haystack ||
-                "ingredients" in haystack -> "recipes"
-            // Travel
-            Regex("airbnb|booking\\.com|kayak|expedia|tripadvisor|hotels\\.com|skyscanner|lonelyplanet")
-                .containsMatchIn(haystack) -> "travel"
-            // Long-form reads — major article platforms + news
-            Regex("medium\\.com|substack\\.com|longreads|nytimes\\.com|theguardian\\.com|wired\\.com|theatlantic|newyorker\\.com|technologyreview")
-                .containsMatchIn(haystack) -> "read_later"
-            // Fitness
-            Regex("strava\\.com|peloton|fitbod|myfitnesspal").containsMatchIn(haystack) ||
-                "workout" in haystack || "fitness " in haystack -> "fitness"
-            // Finance
-            Regex("bloomberg|investing\\.com|marketwatch|finance\\.yahoo|wsj\\.com")
-                .containsMatchIn(haystack) -> "finance"
-            else -> null
-        }
-    }
-
-    private fun suggestCategoryIdFromText(haystack: String, source: SourceApp): String? =
-        when {
-            source == SourceApp.MAPS ||
-                haystack.hasAny("restaurant", "cafe", "coffee shop", "menu", "brunch", "dinner spot", "lunch spot") ||
-                haystack.matchesAny("yelp|zomato|opentable|resy|doordash|ubereats|swiggy|maps\\.app\\.goo\\.gl|google\\.com/maps") -> "food_spots"
-            source == SourceApp.SPOTIFY ||
-                haystack.matchesAny("spotify\\.com|soundcloud|music\\.apple|bandcamp|song|album|playlist|lyrics") -> "music"
-            source == SourceApp.YOUTUBE ||
-                haystack.matchesAny("youtube\\.com|youtu\\.be|netflix|primevideo|hotstar|hulu|disneyplus|imdb|letterboxd|trailer|movie|series|episode|watch later") -> "watch"
-            haystack.matchesAny("goodreads|kindle|audible|bookshop\\.org|barnesandnoble|storytel") ||
-                haystack.hasAny("book", "novel", "author", "reading list") -> "books"
-            haystack.matchesAny("allrecipes|foodnetwork|food52|epicurious|seriouseats|smittenkitchen|nytimes\\.com/recipes|cooking\\.nytimes|bonappetit\\.com|tasty\\.co") ||
-                haystack.hasAny("recipe", "ingredients", "cook time", "bake", "meal prep") -> "recipes"
-            haystack.matchesAny("airbnb|booking\\.com|kayak|expedia|tripadvisor|hotels\\.com|skyscanner|lonelyplanet|makemytrip|cleartrip") ||
-                haystack.hasAny("itinerary", "flight", "hotel", "visa", "things to do in") -> "travel"
-            source == SourceApp.AMAZON ||
-                haystack.matchesAny("amazon\\.|flipkart|etsy|ebay|walmart|target\\.com|bestbuy|myntra|ajio") ||
-                haystack.hasAny("buy", "cart", "wishlist", "price drop", "coupon") -> "shopping"
-            haystack.matchesAny("github\\.com|stackoverflow|developer\\.android|dev\\.to|npmjs|android\\.com|kotlinlang|jetbrains") ||
-                haystack.hasAny("api", "sdk", "github", "debug", "programming", "kotlin", "android development") -> "tech"
-            haystack.matchesAny("coursera|udemy|edx|skillshare|khanacademy|duolingo|masterclass") ||
-                haystack.hasAny("course", "tutorial", "lesson", "learn ", "study", "certification") -> "learning"
-            haystack.hasAny("gift", "birthday", "anniversary", "present idea", "christmas gift", "wishlist") -> "gifts"
-            haystack.matchesAny("headspace|calm\\.com|strava\\.com|peloton|fitbod|myfitnesspal") ||
-                haystack.hasAny("meditation", "yoga", "sleep", "wellness", "workout", "fitness ", "health") -> "health"
-            haystack.matchesAny("pinterest\\.|behance|dribbble|figma\\.com") ||
-                haystack.hasAny("inspiration", "moodboard", "idea", "ideas", "design") -> "ideas"
-            haystack.matchesAny("bloomberg|investing\\.com|marketwatch|finance\\.yahoo|wsj\\.com|moneycontrol|zerodha|groww") ||
-                haystack.hasAny("stock", "mutual fund", "budget", "invoice", "tax", "investment") -> "finance"
-            haystack.matchesAny("vogue|gq\\.com|hm\\.com|zara\\.com|uniqlo|nike\\.com|adidas") ||
-                haystack.hasAny("outfit", "style", "fashion", "shoes", "dress") -> "style"
-            haystack.matchesAny("medium\\.com|substack\\.com|longreads|nytimes\\.com|theguardian\\.com|wired\\.com|theatlantic|newyorker\\.com|technologyreview") ||
-                haystack.hasAny("article", "newsletter", "essay", "blog post") -> "read_later"
-            else -> null
-        }
-
-    private fun String.matchesAny(pattern: String): Boolean =
-        Regex(pattern, RegexOption.IGNORE_CASE).containsMatchIn(this)
-
-    private fun String.hasAny(vararg needles: String): Boolean =
-        needles.any { it in this }
 
     fun setMode(m: SaveMode) = update { it.copy(mode = m) }
     fun setTitle(t: String) = update { it.copy(title = t) }

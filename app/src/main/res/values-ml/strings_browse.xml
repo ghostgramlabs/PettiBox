@@ -81,4 +81,9 @@
     <string name="browse_hide_locked_collections">ലോക്ക് ചെയ്ത കളക്ഷനുകൾ മറയ്ക്കുക</string>
     <string name="browse_archive_title">ആർക്കൈവ്</string>
     <string name="browse_empty_action">ശൂന്യമാക്കുക</string>
+    <string name="browse_not_sorted">അടുക്കാത്തവ</string>
+    <string name="browse_not_sorted_hint">ഒരു കളക്ഷനിലും ഇല്ലാത്തവ. മാറ്റാൻ ഒരു നിർദ്ദേശത്തിൽ ടാപ്പ് ചെയ്യൂ.</string>
+    <string name="browse_not_sorted_empty">ഒരു കളക്ഷനിലും ഇല്ലാത്തവ ഇവിടെ കാണാം.</string>
+    <string name="browse_move">മാറ്റുക</string>
+    <string name="browse_moved_to">%1$s-ലേക്ക് മാറ്റി</string>
 </resources>

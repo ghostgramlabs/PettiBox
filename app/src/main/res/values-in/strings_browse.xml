@@ -75,4 +75,9 @@
     <string name="browse_hide_locked_collections">Sembunyikan koleksi terkunci</string>
     <string name="browse_archive_title">Arsip</string>
     <string name="browse_empty_action">Kosongkan</string>
+    <string name="browse_not_sorted">Belum dirapikan</string>
+    <string name="browse_not_sorted_hint">Simpanan tanpa koleksi. Ketuk saran untuk memasukkannya.</string>
+    <string name="browse_not_sorted_empty">Simpanan tanpa koleksi menunggu di sini.</string>
+    <string name="browse_move">Pindahkan</string>
+    <string name="browse_moved_to">Dipindahkan ke %1$s</string>
 </resources>

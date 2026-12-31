@@ -13,7 +13,9 @@ data class IncomingShare(
     val fileUris: List<Uri> = emptyList(),
     val mimeType: String? = null,
     /** Package of the app that shared this, when Android tells us (Activity.referrer). */
-    val senderPackage: String? = null
+    val senderPackage: String? = null,
+    /** Collection to start with picked: the one the user pressed "+" in. */
+    val categoryId: String? = null
 ) {
     val hasAnything: Boolean
         get() = !text.isNullOrBlank() || urls.isNotEmpty() || imageUris.isNotEmpty() || fileUris.isNotEmpty()
@@ -30,7 +32,7 @@ data class IncomingShare(
                     arrayListOf(
                         it.text, ArrayList(it.urls),
                         ArrayList(it.imageUris.map(Uri::toString)), ArrayList(it.fileUris.map(Uri::toString)),
-                        it.mimeType, it.senderPackage
+                        it.mimeType, it.senderPackage, it.categoryId
                     )
                 }
             },
@@ -43,7 +45,8 @@ data class IncomingShare(
                     imageUris = (v[2] as List<String>).map(Uri::parse),
                     fileUris = (v[3] as List<String>).map(Uri::parse),
                     mimeType = v[4] as String?,
-                    senderPackage = v[5] as String?
+                    senderPackage = v[5] as String?,
+                    categoryId = v[6] as String?
                 )
             }
         )

@@ -9,14 +9,9 @@ import androidx.compose.ui.res.stringResource
 import com.ghostgramlabs.pettibox.R
 
 import android.app.Activity
-import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.provider.Settings
 import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -34,7 +29,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -51,24 +45,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.AttachFile
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.ContentPaste
-import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.GridView
-import androidx.compose.material.icons.rounded.Image
-import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -77,13 +62,11 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -119,8 +102,9 @@ import com.ghostgramlabs.pettibox.ui.components.NewCollectionChip
 import com.ghostgramlabs.pettibox.ui.components.SectionHeader
 import com.ghostgramlabs.pettibox.data.preferences.RatingPreferences
 import com.ghostgramlabs.pettibox.ui.nav.AppLaunch
-import com.ghostgramlabs.pettibox.ui.screens.save.IncomingShare
-import com.ghostgramlabs.pettibox.ui.screens.save.SaveSheet
+import com.ghostgramlabs.pettibox.ui.screens.save.AddFab
+import com.ghostgramlabs.pettibox.ui.screens.save.AddFlow
+import com.ghostgramlabs.pettibox.ui.screens.save.rememberAddFlowState
 import com.ghostgramlabs.pettibox.ui.theme.isLightTheme
 import kotlinx.coroutines.launch
 
@@ -185,12 +169,9 @@ fun HomeScreen(
         )
     }
 
-    // Routing state for the manual-add flow. The chooser sheet sets one of
-    // these; SaveSheet renders when [pendingShare] is non-null.
-    var showChooser by remember { mutableStateOf(false) }
-    var showLinkDialog by remember { mutableStateOf(false) }
-    // Saveable so an open Save sheet survives rotation instead of vanishing.
-    var pendingShare by rememberSaveable(stateSaver = IncomingShare.Saver) { mutableStateOf<IncomingShare?>(null) }
+    // The "+" flow: chooser, link sheet and Save sheet.
+    val addFlow = rememberAddFlowState()
+    AddFlow(addFlow, onOpenItem = onOpenItem)
     var isImportingDiscoveredBackup by remember { mutableStateOf(false) }
 
     // Milestone rating prompt: when the shelf crosses a save-count mark
@@ -209,42 +190,12 @@ fun HomeScreen(
         }
     }
 
-    val pickImages = rememberLauncherForActivityResult(
-        ActivityResultContracts.PickMultipleVisualMedia(maxItems = 10)
-    ) { uris: List<Uri> ->
-        if (uris.isNotEmpty()) {
-            pendingShare = IncomingShare(imageUris = uris, mimeType = "image/*")
-        }
-    }
-    // Several files at once (e.g. a batch of PDFs) become one save; the
-    // Save sheet types each file from the file itself.
-    val pickFile = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenMultipleDocuments()
-    ) { uris: List<Uri> ->
-        if (uris.isNotEmpty()) {
-            // Take a persistable read grant so SaveSheet can ingest the files
-            // even if the user navigates away first.
-            uris.forEach { uri ->
-                runCatching {
-                    ctx.contentResolver.takePersistableUriPermission(
-                        uri,
-                        android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
-                    )
-                }
-            }
-            val mime = if (uris.size == 1) ctx.contentResolver.getType(uris.first()) else null
-            pendingShare = IncomingShare(fileUris = uris, mimeType = mime)
-        }
-    }
-
-    val openQuickNote = { pendingShare = IncomingShare() }
-
     // "+" flows opened from an app-icon shortcut or the widget.
     LaunchedEffect(pendingAction) {
         when (pendingAction ?: return@LaunchedEffect) {
-            AppLaunch.NewNote -> openQuickNote()
-            AppLaunch.AddLink -> showLinkDialog = true
-            AppLaunch.AddChooser -> showChooser = true
+            AppLaunch.NewNote -> addFlow.openNote()
+            AppLaunch.AddLink -> addFlow.openLink()
+            AppLaunch.AddChooser -> addFlow.openChooser()
             else -> Unit
         }
         onPendingActionConsumed()
@@ -325,80 +276,7 @@ fun HomeScreen(
             onAdd = {
                 viewModel.completeOnboarding()
                 // The button promises a note, so go straight to one.
-                openQuickNote()
-            }
-        )
-    }
-
-    pendingShare?.let { share ->
-        SaveSheet(
-            incoming = share,
-            onDismiss = { pendingShare = null },
-            onSaved = { pendingShare = null },
-            onOpenExisting = { id ->
-                pendingShare = null
-                onOpenItem(id)
-            }
-        )
-    }
-
-    if (showChooser) {
-        AddChooserSheet(
-            onDismiss = { showChooser = false },
-            onPickNote = {
-                showChooser = false
-                openQuickNote()
-            },
-            onPickLink = {
-                showChooser = false
-                showLinkDialog = true
-            },
-            onPickPaste = {
-                showChooser = false
-                // Manual one-tap "direct copy to PettiBox": read the
-                // primary clip, route URLs to a LINK save and anything
-                // else to a NOTE — both via the existing SaveSheet so
-                // the user can still tweak title/category before
-                // committing. Reading happens on tap, not on chooser
-                // open, so we don't trigger the Android 12+ "pasted
-                // from clipboard" toast for users who didn't pick this.
-                val text = readClipboardText(ctx)?.trim().orEmpty()
-                if (text.isBlank()) {
-                    Toast.makeText(ctx, ctx.getString(R.string.home_nothing_clipboard_save), Toast.LENGTH_SHORT).show()
-                } else {
-                    val isUrl = text.startsWith("http://", ignoreCase = true) ||
-                        text.startsWith("https://", ignoreCase = true)
-                    pendingShare = if (isUrl) {
-                        IncomingShare(text = text, urls = listOf(text), mimeType = "text/plain")
-                    } else {
-                        IncomingShare(text = text, mimeType = "text/plain")
-                    }
-                }
-            },
-            onPickImage = {
-                showChooser = false
-                pickImages.launch(
-                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                )
-            },
-            onPickFile = {
-                showChooser = false
-                pickFile.launch(arrayOf("*/*"))
-            }
-        )
-    }
-
-    if (showLinkDialog) {
-        AddLinkSheet(
-            initial = clipboardUrl(ctx).orEmpty(),
-            onDismiss = { showLinkDialog = false },
-            onConfirm = { url ->
-                showLinkDialog = false
-                pendingShare = IncomingShare(
-                    text = url,
-                    urls = listOf(url),
-                    mimeType = "text/plain"
-                )
+                addFlow.openNote()
             }
         )
     }
@@ -477,21 +355,10 @@ fun HomeScreen(
             // entry point exactly when a new user is looking for it was
             // backwards. Only the initial load hides it, to avoid a flash.
             if (!state.isLoading) {
-                // Squircle shape is SHARED across both themes (same geometry
-                // rule as the nav dock) so they match. Only the lift differs as
-                // per-mode treatment: a flat 3 dp paper-cut in light, the
-                // floatier default 6 dp in dark. Persimmon identity kept.
-                val light = isLightTheme()
-                FloatingActionButton(
-                    onClick = { showChooser = true },
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
-                    shape = RoundedCornerShape(20.dp),
-                    elevation = FloatingActionButtonDefaults.elevation(
-                        defaultElevation = if (light) 3.dp else 6.dp,
-                        pressedElevation = if (light) 6.dp else 12.dp
-                    )
-                ) { Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.home_add_shelf)) }
+                AddFab(
+                    contentDescription = stringResource(R.string.home_add_shelf),
+                    onClick = { addFlow.openChooser() }
+                )
             }
         }
     ) { padding ->
@@ -531,7 +398,7 @@ fun HomeScreen(
                         // image / file) \u2014 not the bare quick-note editor,
                         // which nudged first-time users into creating an
                         // empty note as their first "save".
-                        onAdd = { showChooser = true },
+                        onAdd = { addFlow.openChooser() },
                         modifier = Modifier.padding(horizontal = 16.dp)
                     )
                     Spacer(Modifier.height(10.dp))
@@ -1435,223 +1302,6 @@ private fun ShelfLine(
             )
         )
     }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun AddChooserSheet(
-    onDismiss: () -> Unit,
-    onPickNote: () -> Unit,
-    onPickLink: () -> Unit,
-    onPickPaste: () -> Unit,
-    onPickImage: () -> Unit,
-    onPickFile: () -> Unit
-) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        // Was Color.Transparent, which left the title + rows floating on the
-        // dimmed app with no panel behind them. A solid paper panel (matching
-        // the other sheets) makes it read as one cohesive popup; the rows use
-        // the brighter `surface` so they still lift off it.
-        containerColor = MaterialTheme.colorScheme.background,
-        shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
-    ) {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp)
-                .padding(top = 4.dp, bottom = 20.dp)
-                .navigationBarsPadding()
-        ) {
-            Text(
-                stringResource(R.string.home_add_shelf_2),
-                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold),
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                stringResource(R.string.home_pick_what_youre_saving),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(Modifier.height(16.dp))
-            ChooserRow(
-                icon = Icons.Rounded.EditNote,
-                title = stringResource(R.string.content_note),
-                subtitle = stringResource(R.string.home_jot_quick_thought),
-                onClick = onPickNote
-            )
-            Spacer(Modifier.height(8.dp))
-            ChooserRow(
-                icon = Icons.Rounded.Link,
-                title = stringResource(R.string.content_link),
-                subtitle = stringResource(R.string.home_paste_url_well_fetch_title),
-                onClick = onPickLink
-            )
-            Spacer(Modifier.height(8.dp))
-            // One-tap clipboard import — sits next to Link/Note since it
-            // routes to whichever fits what's on the clipboard. Saves a
-            // detour through the Link dialog or the Note paste-keyboard
-            // dance, and is the manual replacement for the auto-capture
-            // flow that was removed.
-            ChooserRow(
-                icon = Icons.Rounded.ContentPaste,
-                title = stringResource(R.string.home_paste),
-                subtitle = stringResource(R.string.home_save_whatevers_clipboard),
-                onClick = onPickPaste
-            )
-            Spacer(Modifier.height(8.dp))
-            ChooserRow(
-                icon = Icons.Rounded.Image,
-                title = stringResource(R.string.home_picture),
-                subtitle = stringResource(R.string.home_gallery),
-                onClick = onPickImage
-            )
-            Spacer(Modifier.height(8.dp))
-            ChooserRow(
-                icon = Icons.Rounded.AttachFile,
-                title = stringResource(R.string.content_file),
-                subtitle = stringResource(R.string.home_pdf_document_anything),
-                onClick = onPickFile
-            )
-        }
-    }
-}
-
-@Composable
-private fun ChooserRow(
-    icon: ImageVector,
-    title: String,
-    subtitle: String,
-    onClick: () -> Unit
-) {
-    val scheme = MaterialTheme.colorScheme
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(scheme.surface)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 14.dp)
-    ) {
-        Box(
-            Modifier
-                .size(44.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(scheme.primary.copy(alpha = 0.14f)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(icon, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(22.dp))
-        }
-        Spacer(Modifier.width(14.dp))
-        Column(Modifier.weight(1f)) {
-            Text(
-                title,
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                color = scheme.onSurface
-            )
-            Text(
-                subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = scheme.onSurfaceVariant
-            )
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun AddLinkSheet(
-    initial: String,
-    onDismiss: () -> Unit,
-    onConfirm: (String) -> Unit
-) {
-    var text by remember { mutableStateOf(initial) }
-    val trimmed = text.trim()
-    val isValid = trimmed.startsWith("http://", ignoreCase = true) ||
-        trimmed.startsWith("https://", ignoreCase = true)
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.background,
-        shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
-    ) {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp)
-                .padding(top = 4.dp, bottom = 20.dp)
-                .navigationBarsPadding()
-        ) {
-            Text(
-                stringResource(R.string.shortcut_link_long),
-                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold),
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                stringResource(R.string.home_paste_url_well_fetch_title_2),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(Modifier.height(16.dp))
-            OutlinedTextField(
-                value = text,
-                onValueChange = { text = it },
-                placeholder = { Text("https://...") },
-                singleLine = true,
-                shape = RoundedCornerShape(16.dp),
-                modifier = Modifier.fillMaxWidth()
-            )
-            if (initial.isNotBlank() && initial == text) {
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    stringResource(R.string.home_pulled_clipboard),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Spacer(Modifier.height(20.dp))
-            Row(
-                horizontalArrangement = Arrangement.End,
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.settings_cancel)) }
-                Spacer(Modifier.width(8.dp))
-                Button(
-                    enabled = isValid,
-                    onClick = { onConfirm(trimmed) },
-                    shape = RoundedCornerShape(12.dp)
-                ) { Text(stringResource(R.string.settings_save), fontWeight = FontWeight.Bold) }
-            }
-        }
-    }
-}
-
-private fun clipboardUrl(ctx: Context): String? {
-    val text = readClipboardText(ctx)?.trim().orEmpty()
-    if (text.isBlank()) return null
-    val starts = text.startsWith("http://", ignoreCase = true) ||
-        text.startsWith("https://", ignoreCase = true)
-    return if (starts) text else null
-}
-
-/**
- * One-shot read of the primary clip, used by the manual Add-Link sheet
- * to pre-fill the URL field. Triggers the Android 12+ system "PettiBox
- * pasted from clipboard" toast — fine here because the user just
- * actively opened the link-add flow themselves.
- */
-private fun readClipboardText(ctx: Context): String? {
-    val cm = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager ?: return null
-    return runCatching {
-        cm.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(ctx)?.toString()
-    }.getOrNull()
 }
 
 /**

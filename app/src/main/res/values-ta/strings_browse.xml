@@ -81,4 +81,9 @@
     <string name="browse_hide_locked_collections">பூட்டிய கலெக்ஷன்களை மறை</string>
     <string name="browse_archive_title">காப்பகம்</string>
     <string name="browse_empty_action">காலி செய்</string>
+    <string name="browse_not_sorted">வகைப்படுத்தாதவை</string>
+    <string name="browse_not_sorted_hint">எந்த கலெக்ஷனிலும் இல்லாதவை. நகர்த்த ஒரு பரிந்துரையைத் தட்டுங்கள்.</string>
+    <string name="browse_not_sorted_empty">எந்த கலெக்ஷனிலும் இல்லாதவை இங்கே இருக்கும்.</string>
+    <string name="browse_move">நகர்த்து</string>
+    <string name="browse_moved_to">%1$s-க்கு நகர்த்தப்பட்டது</string>
 </resources>

@@ -81,4 +81,9 @@
     <string name="browse_hide_locked_collections">लॉक किए गए कलेक्शन छिपाएँ</string>
     <string name="browse_archive_title">आर्काइव</string>
     <string name="browse_empty_action">खाली करें</string>
+    <string name="browse_not_sorted">बिना कलेक्शन</string>
+    <string name="browse_not_sorted_hint">ये सेव किसी कलेक्शन में नहीं हैं। सुझाव पर टैप करके जगह दें।</string>
+    <string name="browse_not_sorted_empty">जो सेव किसी कलेक्शन में नहीं हैं, वे यहाँ रहते हैं।</string>
+    <string name="browse_move">ले जाएँ</string>
+    <string name="browse_moved_to">%1$s में ले जाया गया</string>
 </resources>

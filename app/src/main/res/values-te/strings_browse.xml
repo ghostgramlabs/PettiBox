@@ -81,4 +81,9 @@
     <string name="browse_hide_locked_collections">లాక్ చేసిన కలెక్షన్‌లను దాచండి</string>
     <string name="browse_archive_title">ఆర్కైవ్</string>
     <string name="browse_empty_action">ఖాళీ చేయండి</string>
+    <string name="browse_not_sorted">సర్దనివి</string>
+    <string name="browse_not_sorted_hint">ఏ కలెక్షన్‌లోనూ లేనివి. తరలించడానికి ఒక సూచనపై నొక్కండి.</string>
+    <string name="browse_not_sorted_empty">ఏ కలెక్షన్‌లోనూ లేనివి ఇక్కడ ఉంటాయి.</string>
+    <string name="browse_move">తరలించండి</string>
+    <string name="browse_moved_to">%1$sకు తరలించబడింది</string>
 </resources>

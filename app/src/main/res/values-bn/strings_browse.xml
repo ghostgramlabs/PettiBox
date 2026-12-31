@@ -81,4 +81,9 @@
     <string name="browse_hide_locked_collections">লক করা কালেকশন লুকান</string>
     <string name="browse_archive_title">আর্কাইভ</string>
     <string name="browse_empty_action">খালি করুন</string>
+    <string name="browse_not_sorted">গোছানো হয়নি</string>
+    <string name="browse_not_sorted_hint">কোনো কালেকশনে নেই এমন সেভ। সরাতে একটি সাজেশনে ট্যাপ করুন।</string>
+    <string name="browse_not_sorted_empty">কোনো কালেকশনে নেই এমন সেভ এখানে থাকে।</string>
+    <string name="browse_move">সরান</string>
+    <string name="browse_moved_to">%1$s-এ সরানো হয়েছে</string>
 </resources>

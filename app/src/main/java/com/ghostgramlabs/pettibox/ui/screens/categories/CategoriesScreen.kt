@@ -14,9 +14,13 @@ import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -56,6 +60,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Inbox
 import androidx.compose.material.icons.rounded.LocalOffer
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Unarchive
@@ -73,6 +78,7 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -92,6 +98,7 @@ import com.ghostgramlabs.pettibox.data.local.CategoryEntity
 import com.ghostgramlabs.pettibox.data.local.SaveItemEntity
 import com.ghostgramlabs.pettibox.data.local.TagWithCount
 import com.ghostgramlabs.pettibox.ui.components.CategoryChip
+import com.ghostgramlabs.pettibox.ui.components.CollectionPickerSheet
 import com.ghostgramlabs.pettibox.ui.components.CollectionColorSeeds
 import com.ghostgramlabs.pettibox.ui.components.CollectionEmojiSeeds
 import com.ghostgramlabs.pettibox.ui.components.EmptyState
@@ -106,6 +113,9 @@ import com.ghostgramlabs.pettibox.ui.components.EditCollectionDialog
 import com.ghostgramlabs.pettibox.ui.components.NewCollectionChip
 import com.ghostgramlabs.pettibox.ui.components.toLongHex
 import com.ghostgramlabs.pettibox.ui.lock.AppLockSession
+import com.ghostgramlabs.pettibox.ui.screens.save.AddFab
+import com.ghostgramlabs.pettibox.ui.screens.save.AddFlow
+import com.ghostgramlabs.pettibox.ui.screens.save.rememberAddFlowState
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -131,6 +141,8 @@ fun CategoriesScreen(
     }
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
+    val collectionTags by viewModel.collectionTags.collectAsStateWithLifecycle()
+    val tagFilter by viewModel.tagFilter.collectAsStateWithLifecycle()
 
     if (showDeleteCategory && selectedCategory != null) {
         AlertDialog(
@@ -326,10 +338,60 @@ fun CategoriesScreen(
         )
     }
 
+    // Moving one or many saves, with an Undo that puts each back where it was.
+    val moveWithUndo: (List<SaveItemEntity>, suspend () -> Pair<String, String>) -> Unit = { items, target ->
+        selectedItems = emptySet()
+        selectionMode = false
+        scope.launch {
+            val (id, name) = target()
+            viewModel.moveItems(items, id)
+            // Filing several in a row: the latest message replaces the one before.
+            snackbarHostState.currentSnackbarData?.dismiss()
+            val result = snackbarHostState.showSnackbar(
+                message = ctx.getString(R.string.browse_moved_to, name),
+                actionLabel = ctx.getString(R.string.detail_undo),
+                duration = SnackbarDuration.Long
+            )
+            if (result == SnackbarResult.ActionPerformed) viewModel.undoMove(items)
+        }
+    }
+    var movingItems by remember { mutableStateOf<List<SaveItemEntity>?>(null) }
+    movingItems?.let { items ->
+        CollectionPickerSheet(
+            // Not the one they're already in.
+            categories = state.categories.filter { it.id != selectedCategory?.id },
+            currentCategoryId = null,
+            onPick = { id ->
+                state.categories.firstOrNull { it.id == id }?.let { c -> moveWithUndo(items) { c.id to c.displayName } }
+            },
+            onCreate = { nc -> moveWithUndo(items) { viewModel.createCollectionFor(nc) to nc.name } },
+            onDismiss = { movingItems = null }
+        )
+    }
+
+    // "+" inside a collection saves straight into it.
+    val addFlow = rememberAddFlowState()
+    val saveHereLabel = selectedCategory?.let { stringResource(R.string.save_save_3, it.displayName) }
+    AddFlow(addFlow, onOpenItem = onOpenItem, chooserTitle = saveHereLabel)
+
     Scaffold(
         containerColor = androidx.compose.ui.graphics.Color.Transparent,
         contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0),
-        snackbarHost = { SnackbarHost(snackbarHostState) }
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        floatingActionButton = {
+            // Not while selecting, nor in the archived view, where a new save
+            // wouldn't show up.
+            if (selectedCategory != null && saveHereLabel != null && !selectionMode && !state.showArchived) {
+                AddFab(
+                    contentDescription = saveHereLabel,
+                    onClick = {
+                        // Or the new save would be missing from the filtered list.
+                        viewModel.setTagFilter(null)
+                        addFlow.openChooser(selectedCategory.id)
+                    }
+                )
+            }
+        }
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             when (destination) {
@@ -343,6 +405,7 @@ fun CategoriesScreen(
                     onOpenTags = { viewModel.navigate(BrowseDestination.TagList) },
                     onOpenUnread = { viewModel.navigate(BrowseDestination.Unread) },
                     onOpenTrash = { viewModel.navigate(BrowseDestination.Trash) },
+                    onOpenUnsorted = { viewModel.navigate(BrowseDestination.Unsorted) },
                     onNewCollection = { name -> createCollectionName = name },
                     onToggleLockedCollections = {
                         if (state.collectionsUnlocked) AppLockSession.lockCollections()
@@ -417,6 +480,16 @@ fun CategoriesScreen(
                             )
                         }
                     },
+                    onMoveSelected = { movingItems = it },
+                    tags = collectionTags,
+                    tagFilter = tagFilter,
+                    onTagFilter = { tag ->
+                        // Or some selected saves would be out of sight.
+                        selectedItems = emptySet()
+                        viewModel.setTagFilter(tag)
+                    },
+                    suggestionFor = viewModel::suggestionFor,
+                    onAcceptSuggestion = { item, c -> moveWithUndo(listOf(item)) { c.id to c.displayName } },
                     onEmptyTrash = { showEmptyTrash = true },
                     canEmptyTrash = state.trashCount > 0,
                     onOpenItem = onOpenItem,
@@ -441,6 +514,7 @@ private fun BrowseGrid(
     onOpenTags: () -> Unit,
     onOpenUnread: () -> Unit,
     onOpenTrash: () -> Unit,
+    onOpenUnsorted: () -> Unit,
     onNewCollection: (initialName: String) -> Unit,
     onToggleLockedCollections: () -> Unit
 ) {
@@ -478,6 +552,14 @@ private fun BrowseGrid(
                 // archived saves are reachable), Tags = the hub.
                 SpecialRow(
                     items = listOfNotNull(
+                        // First, and only while there's something to tidy.
+                        if (state.unsortedCount > 0) SpecialEntry(
+                            icon = Icons.Rounded.Inbox,
+                            label = stringResource(R.string.browse_not_sorted),
+                            count = state.unsortedCount,
+                            accent = UnsortedAccent,
+                            onClick = onOpenUnsorted
+                        ) else null,
                         SpecialEntry(
                             icon = Icons.Rounded.AutoStories,
                             label = stringResource(R.string.shortcut_unread_short),
@@ -625,6 +707,7 @@ private fun CollectionFinder(
 }
 
 private val UnreadAccent = Color(0xFFD9822B)
+private val UnsortedAccent = Color(0xFF7A6FB0)
 private val TrashAccent = Color(0xFF8A8580)
 private val LockedAccent = Color(0xFF5E5A72)
 
@@ -646,12 +729,16 @@ private data class SpecialEntry(
  */
 @Composable
 private fun SpecialRow(items: List<SpecialEntry>) {
-    LazyRow(
-        contentPadding = PaddingValues(horizontal = 4.dp),
+    // Not lazy: a lazy row stays on the pill it was showing, so "Not sorted"
+    // arriving in front once the counts load would sit out of view.
+    Row(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 4.dp)
     ) {
-        items(items, key = { it.label }) { e -> SpecialPill(entry = e) }
+        items.forEach { e -> SpecialPill(entry = e) }
     }
 }
 
@@ -805,6 +892,12 @@ private fun DrillView(
     onArchiveSelected: (List<SaveItemEntity>) -> Unit,
     onDeleteSelected: (List<SaveItemEntity>) -> Unit,
     onRestoreSelected: (List<SaveItemEntity>) -> Unit,
+    onMoveSelected: (List<SaveItemEntity>) -> Unit,
+    tags: List<TagWithCount>,
+    tagFilter: String?,
+    onTagFilter: (String) -> Unit,
+    suggestionFor: (SaveItemEntity) -> kotlinx.coroutines.flow.Flow<CategoryEntity?>,
+    onAcceptSuggestion: (SaveItemEntity, CategoryEntity) -> Unit,
     onEmptyTrash: () -> Unit,
     canEmptyTrash: Boolean,
     onOpenItem: (Long) -> Unit,
@@ -820,6 +913,7 @@ private fun DrillView(
         BrowseDestination.Reminders -> stringResource(R.string.settings_reminders)
         BrowseDestination.Unread -> stringResource(R.string.shortcut_unread_short)
         BrowseDestination.Trash -> stringResource(R.string.browse_recently_deleted)
+        BrowseDestination.Unsorted -> stringResource(R.string.browse_not_sorted)
         is BrowseDestination.Tag -> "#${destination.name}"
         is BrowseDestination.Category ->
             if (selectedCategory != null) "${selectedCategory.emoji} ${selectedCategory.displayName}"
@@ -832,6 +926,7 @@ private fun DrillView(
         BrowseDestination.Reminders -> stringResource(R.string.browse_upcoming_nudges_sorted_time)
         BrowseDestination.Unread -> stringResource(R.string.browse_saved_but_not_opened_yet)
         BrowseDestination.Trash -> stringResource(R.string.browse_kept_30_days_then_removed)
+        BrowseDestination.Unsorted -> stringResource(R.string.browse_not_sorted_hint)
         is BrowseDestination.Tag -> stringResource(R.string.browse_saves_carrying_tag)
         is BrowseDestination.Category -> if (showArchived) stringResource(R.string.browse_archived_saves) else null
         else -> null
@@ -843,6 +938,7 @@ private fun DrillView(
         BrowseDestination.Reminders -> Color(0xFF2F9B8F)
         BrowseDestination.Unread -> UnreadAccent
         BrowseDestination.Trash -> TrashAccent
+        BrowseDestination.Unsorted -> UnsortedAccent
         is BrowseDestination.Tag -> Color(0xFF5B7BC9)
         is BrowseDestination.Category -> selectedCategory?.let { Color(it.colorHex) } ?: defaultAccent
         else -> defaultAccent
@@ -951,6 +1047,11 @@ private fun DrillView(
                 stringResource(R.string.browse_all_caught_up),
                 stringResource(R.string.browse_youve_opened_everything_saved_new)
             )
+            BrowseDestination.Unsorted -> Triple(
+                "📥",
+                stringResource(R.string.browse_all_caught_up),
+                stringResource(R.string.browse_not_sorted_empty)
+            )
             BrowseDestination.Trash -> Triple(
                 "🧺",
                 stringResource(R.string.browse_nothing_deleted),
@@ -982,7 +1083,11 @@ private fun DrillView(
 
     LazyVerticalStaggeredGrid(
         columns = StaggeredGridCells.Adaptive(156.dp),
-        contentPadding = PaddingValues(start = 12.dp, top = 8.dp, end = 12.dp, bottom = 4.dp),
+        contentPadding = PaddingValues(
+            start = 12.dp, top = 8.dp, end = 12.dp,
+            // Room to scroll the last card clear of the "+".
+            bottom = if (destination is BrowseDestination.Category) 88.dp else 4.dp
+        ),
         verticalItemSpacing = 12.dp,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier.fillMaxSize()
@@ -991,6 +1096,10 @@ private fun DrillView(
             Column {
                 // Recently deleted is always newest-deleted first.
                 if (!inTrash) SortStrip(selected = sort, onSelect = onSort)
+                if (destination is BrowseDestination.Category && tags.isNotEmpty()) {
+                    Spacer(Modifier.height(8.dp))
+                    TagFilterStrip(tags = tags, selected = tagFilter, onSelect = onTagFilter)
+                }
                 if (selectionMode) {
                     Spacer(Modifier.height(8.dp))
                     if (selectedIds.isEmpty()) {
@@ -1004,6 +1113,7 @@ private fun DrillView(
                                 if (inTrash) onRestoreSelected(selectedVisibleItems)
                                 else onArchiveSelected(selectedVisibleItems)
                             },
+                            onMove = if (inTrash) null else ({ onMoveSelected(selectedVisibleItems) }),
                             onDelete = { showBulkDeleteConfirm = true }
                         )
                     }
@@ -1028,6 +1138,7 @@ private fun DrillView(
             // destination accent.
             val perItemCategory = item.categoryId?.let { categoriesById[it] }
             val perItemAccent = perItemCategory?.let { Color(it.colorHex) } ?: accent
+            Column {
             Box {
                 SaveCard(
                     item = item,
@@ -1059,6 +1170,40 @@ private fun DrillView(
                     )
                 }
             }
+            if (destination == BrowseDestination.Unsorted && !selectionMode) {
+                val suggestion by remember(item, suggestionFor) { suggestionFor(item) }.collectAsState(initial = null)
+                suggestion?.let { c ->
+                    CategoryChip(
+                        label = c.displayName,
+                        emoji = c.emoji,
+                        color = Color(c.colorHex),
+                        selected = false,
+                        suggested = true,
+                        modifier = Modifier.padding(top = 6.dp).fillMaxWidth(),
+                        onClick = { onAcceptSuggestion(item, c) }
+                    )
+                }
+            }
+            }
+        }
+    }
+}
+
+/** The collection's own tags: one tap narrows the list to it, another shows everything again. */
+@Composable
+private fun TagFilterStrip(tags: List<TagWithCount>, selected: String?, onSelect: (String) -> Unit) {
+    LazyRow(
+        contentPadding = PaddingValues(horizontal = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        items(tags, key = { it.id }) { t ->
+            CategoryChip(
+                label = "#${t.name}  ${t.count}",
+                emoji = null,
+                color = Color(0xFF5B7BC9),
+                selected = t.name == selected,
+                onClick = { onSelect(t.name) }
+            )
         }
     }
 }
@@ -1112,6 +1257,9 @@ private fun SelectionHintBar(onClear: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            // As tall as BulkActionBar, which takes its place after the first
+            // tap: the cards mustn't move under the finger.
+            .heightIn(min = 104.dp)
             .clip(RoundedCornerShape(16.dp))
             .background(scheme.primary.copy(alpha = 0.10f))
             .padding(horizontal = 10.dp, vertical = 8.dp),
@@ -1128,22 +1276,26 @@ private fun SelectionHintBar(onClear: () -> Unit) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun BulkActionBar(
     count: Int,
     onClear: () -> Unit,
     primaryLabel: String,
     onPrimary: () -> Unit,
+    onMove: (() -> Unit)?,
     onDelete: () -> Unit
 ) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
+    // Actions on their own line: three of them next to the count don't fit in
+    // most languages.
+    Column(
+        Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
             .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.10f))
-            .padding(horizontal = 10.dp, vertical = 8.dp)
+            .padding(horizontal = 10.dp, vertical = 4.dp)
     ) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onClear) {
             Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.browse_clear_selection))
         }
@@ -1153,10 +1305,14 @@ private fun BulkActionBar(
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.weight(1f)
         )
+    }
+    FlowRow(horizontalArrangement = Arrangement.End, modifier = Modifier.fillMaxWidth()) {
+        onMove?.let { TextButton(onClick = it) { Text(stringResource(R.string.browse_move)) } }
         TextButton(onClick = onPrimary) { Text(primaryLabel) }
         TextButton(onClick = onDelete) {
             Text(stringResource(R.string.settings_delete_2), color = MaterialTheme.colorScheme.error)
         }
+    }
     }
 }
 

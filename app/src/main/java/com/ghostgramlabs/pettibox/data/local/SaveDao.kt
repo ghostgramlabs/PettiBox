@@ -6,6 +6,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import com.ghostgramlabs.pettibox.data.suggest.FiledSave
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -137,6 +138,8 @@ interface SaveDao {
         SELECT * FROM save_items
         WHERE category_id = :categoryId AND is_archived = :includeArchived AND is_pending_delete = 0
             AND (:showLocked OR $NOT_IN_LOCKED_COLLECTION)
+            AND (:tag IS NULL OR id IN (
+                SELECT it.item_id FROM item_tags it JOIN tags t ON t.id = it.tag_id WHERE t.name = :tag COLLATE NOCASE))
         ORDER BY is_pinned DESC,
             CASE WHEN :sort = 'OLDEST' THEN created_at END ASC,
             CASE WHEN :sort = 'UPDATED' THEN updated_at END DESC,
@@ -149,8 +152,33 @@ interface SaveDao {
         categoryId: String,
         includeArchived: Boolean = false,
         sort: String = "NEWEST",
-        showLocked: Boolean = false
+        showLocked: Boolean = false,
+        tag: String? = null
     ): PagingSource<Int, SaveItemEntity>
+
+    // ── Not sorted ───────────────────────────────────────────────────────
+    // Live saves that aren't in any collection.
+
+    @Query(
+        """
+        SELECT * FROM save_items
+        WHERE category_id IS NULL AND is_archived = 0 AND is_pending_delete = 0
+        ORDER BY is_pinned DESC,
+            CASE WHEN :sort = 'OLDEST' THEN created_at END ASC,
+            CASE WHEN :sort = 'UPDATED' THEN updated_at END DESC,
+            CASE WHEN :sort = 'REMINDER' AND remind_at IS NULL THEN 1 ELSE 0 END ASC,
+            CASE WHEN :sort = 'REMINDER' THEN remind_at END ASC,
+            created_at DESC, sync_id DESC
+        """
+    )
+    fun pagedUnsorted(sort: String = "NEWEST"): PagingSource<Int, SaveItemEntity>
+
+    @Query("SELECT COUNT(*) FROM save_items WHERE category_id IS NULL AND is_archived = 0 AND is_pending_delete = 0")
+    fun observeUnsortedTotal(): Flow<Int>
+
+    /** Only the collection changes, so nothing edited meanwhile is overwritten. */
+    @Query("UPDATE save_items SET category_id = :categoryId, updated_at = :now WHERE id IN (:ids)")
+    suspend fun setCategory(ids: List<Long>, categoryId: String?, now: Long)
 
     @Query(
         """
@@ -286,6 +314,35 @@ interface SaveDao {
         """
     )
     fun observeRecentCategoryIds(limit: Int = 12): Flow<List<String>>
+
+    /**
+     * The latest saves the user filed, for suggesting a collection. Archived
+     * ones count: they show where things go just as well.
+     */
+    @Query(
+        """
+        SELECT title, url, category_id,
+            CASE WHEN content_type = 'LINK' THEN substr(ocr_text, 1, 120) END AS details
+        FROM save_items
+        WHERE category_id IS NOT NULL AND is_pending_delete = 0 AND $NOT_IN_LOCKED_COLLECTION
+        ORDER BY created_at DESC
+        LIMIT :limit
+        """
+    )
+    suspend fun recentlyFiled(limit: Int): List<FiledSave>
+
+    /** [recentlyFiled], again after every change, so filing one save improves the next suggestion. */
+    @Query(
+        """
+        SELECT title, url, category_id,
+            CASE WHEN content_type = 'LINK' THEN substr(ocr_text, 1, 120) END AS details
+        FROM save_items
+        WHERE category_id IS NOT NULL AND is_pending_delete = 0 AND $NOT_IN_LOCKED_COLLECTION
+        ORDER BY created_at DESC
+        LIMIT :limit
+        """
+    )
+    fun observeRecentlyFiled(limit: Int): Flow<List<FiledSave>>
 
     @Query("SELECT COUNT(*) FROM save_items WHERE is_archived = 0 AND is_pending_delete = 0 AND $NOT_IN_LOCKED_COLLECTION")
     fun observeTotal(): Flow<Int>

@@ -38,6 +38,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -427,6 +430,7 @@ fun SaveSheet(
             // peer chips at the end. Tap selects the destination; the sticky
             // footer commits, so notes/tags/reminder can still be added first.
             LazyRow(
+                state = rememberSuggestionInViewState(state.suggestedCategory),
                 contentPadding = PaddingValues(end = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -629,6 +633,7 @@ private fun FinderPickerBody(
                 }
             } else {
                 LazyColumn(
+                    state = rememberSuggestionInViewState(state.suggestedCategory),
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth(),
@@ -1315,6 +1320,24 @@ private fun CollectionGroupLabel(label: String) {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(top = 6.dp, bottom = 2.dp)
     )
+}
+
+/**
+ * Starts the list at its top again when a suggestion arrives there. Lists hold
+ * on to the row they were showing, so a suggestion that came once the page had
+ * loaded slid in above it, out of sight. Left alone after the user scrolls.
+ */
+@Composable
+private fun rememberSuggestionInViewState(suggestedCategory: String?): LazyListState {
+    val listState = rememberLazyListState()
+    var scrolledByUser by remember { mutableStateOf(false) }
+    LaunchedEffect(listState) {
+        listState.interactionSource.interactions.collect { if (it is DragInteraction.Start) scrolledByUser = true }
+    }
+    LaunchedEffect(suggestedCategory) {
+        if (suggestedCategory != null && !scrolledByUser) listState.scrollToItem(0)
+    }
+    return listState
 }
 
 private fun collectionGroupLabel(

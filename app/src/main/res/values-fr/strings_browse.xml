@@ -87,4 +87,9 @@
     <string name="browse_hide_locked_collections">Masquer les collections verrouillées</string>
     <string name="browse_archive_title">Archives</string>
     <string name="browse_empty_action">Vider</string>
+    <string name="browse_not_sorted">Non classés</string>
+    <string name="browse_not_sorted_hint">Éléments sans collection. Touchez une suggestion pour les classer.</string>
+    <string name="browse_not_sorted_empty">Les éléments sans collection attendent ici.</string>
+    <string name="browse_move">Déplacer</string>
+    <string name="browse_moved_to">Déplacé dans %1$s</string>
 </resources>

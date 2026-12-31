@@ -5,6 +5,17 @@ User-facing changes to PettiBox, newest first. Version numbers match the Google 
 
 ## Unreleased (Android: not on Google Play yet)
 
+- A + button inside every collection: add a link, note, picture, file or whatever is on the
+  clipboard straight into it, without going back to Home.
+- Better collection suggestions when saving. They learn, on the phone, from where you filed earlier
+  saves from the same site or with similar titles, including in your own collections, and no longer
+  trip over parts of words ("facebook" isn't a book).
+  They also read what the page says it is (a recipe, book, film, product...), in any language, and
+  know that a collection you named "Cooking" or "Películas" is for recipes or films.
+- Browse > Not sorted lists saves without a collection, each with a suggested one to tap.
+- Move several saves at once: Select in Browse now has Move, with Undo.
+- Inside a collection, a row of its tags filters the list.
+- A suggestion that arrives after the page has loaded is now visible; it was hidden above the list.
 - When connecting Google Drive fails, the message now ends with Google Play services' error
   code, like "(8)", so a report says what went wrong.
 - Settings > Sync between devices names Chrome, Edge, Brave and Firefox, and Send link shares both
