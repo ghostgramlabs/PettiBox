@@ -440,7 +440,7 @@ private fun RenameDeviceSheet(current: String, onDone: (String?) -> Unit) {
 private fun BrowserExtensionRow() {
     val scheme = MaterialTheme.colorScheme
     val context = LocalContext.current
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    Row(verticalAlignment = Alignment.Top) {
         Icon(Icons.Rounded.Computer, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(22.dp))
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
@@ -454,10 +454,14 @@ private fun BrowserExtensionRow() {
                 style = MaterialTheme.typography.bodySmall,
                 color = scheme.onSurfaceVariant
             )
-        }
-        // A phone can't install the extension, so the link is sent on to a computer, not opened here.
-        TextButton(onClick = { HelpLinks.shareBrowserExtension(context) }) {
-            Text(stringResource(R.string.sync_chrome_get), fontWeight = FontWeight.Bold)
+            // A phone can't install the extension, so the link is sent on to a computer, not opened here.
+            // Under the text, not beside it: a long label would squeeze the description into a thin column.
+            TextButton(
+                onClick = { HelpLinks.shareBrowserExtension(context) },
+                contentPadding = PaddingValues(horizontal = 0.dp, vertical = 8.dp)
+            ) {
+                Text(stringResource(R.string.sync_chrome_get), fontWeight = FontWeight.Bold)
+            }
         }
     }
 }

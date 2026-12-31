@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.lazy.LazyRow
@@ -1057,7 +1058,8 @@ private fun SourceStrip(
     onClick: (String) -> Unit
 ) {
     // A tidy row of equal-width "source cards" — a soft-edged tile with a
-    // squircle emoji token, the app name, and its count. Fixed width + a
+    // squircle emoji token, the app name, and its count. One width for all
+    // (longer translations of the count may widen a card, never cut it) + a
     // whisper of a border makes them read as one curated set on a shelf
     // rather than loose icons floating on the page.
     val scheme = MaterialTheme.colorScheme
@@ -1071,7 +1073,7 @@ private fun SourceStrip(
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
-                    .width(86.dp)
+                    .widthIn(min = 86.dp, max = 168.dp)
                     .then(
                         if (light) Modifier
                             .shadow(2.dp, tileShape, clip = false)
@@ -1106,7 +1108,8 @@ private fun SourceStrip(
                     pluralStringResource(R.plurals.home_count_saved, s.count, s.count),
                     style = MaterialTheme.typography.labelSmall,
                     color = scheme.onSurfaceVariant,
-                    maxLines = 1
+                    maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                 )
             }
         }
