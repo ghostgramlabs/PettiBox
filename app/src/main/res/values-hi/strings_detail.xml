@@ -7,9 +7,9 @@
         <item quantity="one">%d आइटम · स्वाइप करके देखें, कोई एक शेयर करें</item>
         <item quantity="other">%d आइटम · स्वाइप करके देखें, कोई एक शेयर करें</item>
     </plurals>
-    <string name="detail_conflict_title">शीर्षक 2 डिवाइस पर बदला गया</string>
-    <string name="detail_conflict_note">नोट 2 डिवाइस पर बदला गया</string>
-    <string name="detail_conflict_link">लिंक 2 डिवाइस पर बदला गया</string>
+    <string name="detail_conflict_title">शीर्षक 2 डिवाइस पर एडिट किया गया</string>
+    <string name="detail_conflict_note">नोट 2 डिवाइस पर एडिट किया गया</string>
+    <string name="detail_conflict_link">लिंक 2 डिवाइस पर एडिट किया गया</string>
     <string name="detail_page_of">पेज %1$d / %2$d</string>
     <string name="detail_item_of">%1$d / %2$d</string>
     <string name="detail_ocr_numbered">%1$s %2$d</string>
@@ -25,8 +25,8 @@
         <item quantity="one">फिर से पढ़ा जा रहा है: अभी तक %d पेज। नीचे का टेक्स्ट पहले वाला है।</item>
         <item quantity="other">फिर से पढ़ा जा रहा है: अभी तक %d पेज। नीचे का टेक्स्ट पहले वाला है।</item>
     </plurals>
-    <string name="detail_ocr_failed_again_pdf">इस PDF को पिछली बार पढ़ना नाकाम रहा। नीचे का टेक्स्ट पहले वाला है।</string>
-    <string name="detail_ocr_failed_again_image">इस तस्वीर को पिछली बार पढ़ना नाकाम रहा। नीचे का टेक्स्ट पहले वाला है।</string>
+    <string name="detail_ocr_failed_again_pdf">पिछली बार यह PDF पढ़ा नहीं जा सका। नीचे का टेक्स्ट पहले वाला है।</string>
+    <string name="detail_ocr_failed_again_image">पिछली बार यह तस्वीर पढ़ी नहीं जा सकी। नीचे का टेक्स्ट पहले वाला है।</string>
     <string name="detail_ocr_unreadable_now">यह फ़ाइल अभी नहीं खुल सकी। नीचे का टेक्स्ट पहले वाला है।</string>
     <string name="detail_ocr_pending">पढ़े जाने का इंतज़ार है। यह बैकग्राउंड में होता है, और टेक्स्ट यहाँ दिखेगा।</string>
     <plurals name="detail_ocr_reading">
@@ -116,7 +116,7 @@
     <string name="detail_show_less">कम दिखाएँ</string>
     <string name="detail_show_all">सब दिखाएँ</string>
     <string name="detail_title">शीर्षक</string>
-    <string name="detail_edit_title">शीर्षक बदलें</string>
+    <string name="detail_edit_title">शीर्षक एडिट करें</string>
     <string name="detail_tags">टैग</string>
     <string name="detail_add_tag">टैग जोड़ें</string>
     <string name="detail_note">आपका नोट</string>

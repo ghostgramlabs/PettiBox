@@ -20,7 +20,7 @@
         <item quantity="other">%d koleksi</item>
     </plurals>
     <string name="source_web">Web</string>
-    <string name="source_maps">Maps</string>
+    <string name="source_maps">Peta</string>
     <string name="source_files">File</string>
     <string name="source_clipboard">Papan klip</string>
     <string name="source_other">Lainnya</string>

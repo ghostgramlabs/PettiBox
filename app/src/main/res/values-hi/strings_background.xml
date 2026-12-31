@@ -3,13 +3,13 @@
     <string name="nudge_title_locked">आपकी शेल्फ़ पर कुछ इंतज़ार कर रहा है</string>
     <string name="nudge_title">आपकी शेल्फ़ से</string>
     <plurals name="nudge_body_locked">
-        <item quantity="one">आपके पास %d अनपढ़ा आइटम है।</item>
-        <item quantity="other">आपके पास %d अनपढ़े आइटम हैं।</item>
+        <item quantity="one">आपके पास %d बिना पढ़ा आइटम है।</item>
+        <item quantity="other">आपके पास %d बिना पढ़े आइटम हैं।</item>
     </plurals>
     <string name="nudge_body_one">“%1$s” — %2$s सेव किया गया।</string>
     <plurals name="nudge_body_more">
-        <item quantity="one">“%1$s” — %2$s सेव किया गया। साथ में %3$d और अनपढ़ा।</item>
-        <item quantity="other">“%1$s” — %2$s सेव किया गया। साथ में %3$d और अनपढ़े।</item>
+        <item quantity="one">“%1$s” — %2$s सेव किया गया। साथ में %3$d और बिना पढ़ा।</item>
+        <item quantity="other">“%1$s” — %2$s सेव किया गया। साथ में %3$d और बिना पढ़े।</item>
     </plurals>
     <plurals name="files_missing">
         <item quantity="one">इस फ़ोन पर %d फ़ाइल नहीं है, इसलिए उसे भेजा नहीं जा सकता। आइटम खोलें और फ़ाइल फिर से जोड़ें।</item>
@@ -28,7 +28,7 @@
         <item quantity="other">%d फ़ाइलें अब इस फ़ोन पर नहीं पढ़ी जा सकतीं (जिस ऐप से आई थीं, वह अब इसकी इजाज़त नहीं देता), इसलिए उन्हें भेजा नहीं जा सकता।</item>
     </plurals>
     <plurals name="files_sending">
-        <item quantity="one">%d फ़ोटो और फ़ाइलें Google Drive पर भेजी जा रही हैं…</item>
+        <item quantity="one">%d फ़ोटो और फ़ाइल Google Drive पर भेजी जा रही है…</item>
         <item quantity="other">%d फ़ोटो और फ़ाइलें Google Drive पर भेजी जा रही हैं…</item>
     </plurals>
     <string name="files_sending_progress">फ़ोटो और फ़ाइलें Google Drive पर भेजी जा रही हैं… %2$d में से %1$d</string>
@@ -52,7 +52,7 @@
     <string name="reminder_saved_item">सेव किया गया आइटम</string>
     <string name="reminder_snooze_1h">1 घंटे बाद याद दिलाएँ</string>
     <string name="reminder_evening">आज शाम</string>
-    <string name="nudge_see_all_unread">सभी अनपढ़े देखें</string>
+    <string name="nudge_see_all_unread">सभी बिना पढ़े देखें</string>
     <string name="nudge_once_week_one_thing_saved">हफ़्ते में एक बार, कोई ऐसी चीज़ जिसे आपने सेव किया पर अभी तक खोला नहीं।</string>
     <string name="reminder_save_reminders">आइटम के रिमाइंडर</string>
     <string name="reminder_nudges_things_asked_pettibox_remind">उन चीज़ों की याद जिनके लिए आपने PettiBox से कहा था।</string>

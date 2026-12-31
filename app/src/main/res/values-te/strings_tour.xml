@@ -6,7 +6,7 @@
     <string name="settings_group_saving">సేవ్ చేయడం &amp; చదవడం</string>
     <string name="settings_group_help">గోప్యత &amp; సహాయం</string>
     <string name="tour_step_count" formatted="true">%2$dలో %1$d</string>
-    <string name="tour_skip">దాటవేయి</string>
+    <string name="tour_skip">దాటవేయండి</string>
     <string name="tour_back">వెనుకకు</string>
     <string name="tour_next">తర్వాత</string>
     <string name="tour_done">పూర్తయింది</string>

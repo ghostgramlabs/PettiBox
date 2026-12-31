@@ -32,7 +32,7 @@
     <string name="save_add_which_save">எந்த ஐட்டத்தில் சேர்ப்பது?</string>
     <string name="save_add_note">குறிப்பு சேர்</string>
     <string name="save_add_tags">டேக்குகளைச் சேர்</string>
-    <string name="save_add_note_2">ஒரு குறிப்பைச் சேருங்கள்</string>
+    <string name="save_add_note_2">ஒரு குறிப்பைச் சேர்க்கவும்</string>
     <string name="save_tags_comma_separated">டேக்குகள், காற்புள்ளியால் பிரித்து</string>
     <string name="save_tucked_away">சேமிக்கப்பட்டது!</string>
     <string name="save_find_home_screen_anytime">எப்போது வேண்டுமானாலும் முகப்புத் திரையில் காணலாம்.</string>

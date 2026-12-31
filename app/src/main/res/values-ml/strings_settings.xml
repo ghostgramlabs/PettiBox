@@ -115,7 +115,7 @@
     <string name="settings_one_automatic_copies_pettibox_keeps">PettiBox ഇവിടെ സൂക്ഷിക്കുന്ന ഓട്ടോമാറ്റിക് പകർപ്പുകളിൽ ഒന്ന്</string>
     <string name="settings_file">ഒരു ഫയലിൽ നിന്ന്</string>
     <string name="settings_pick_pettibox_backup_zip_phone">ഈ ഫോണിൽ നിന്ന് ഒരു PettiBox ബാക്കപ്പ് zip തിരഞ്ഞെടുക്കൂ</string>
-    <string name="settings_restore_top_shelf">നിങ്ങളുടെ ഷെൽഫിന് മുകളിൽ പുനഃസ്ഥാപിക്കണോ?</string>
+    <string name="settings_restore_top_shelf">നിങ്ങളുടെ നിലവിലുള്ള ഷെൽഫിലേക്ക് പുനഃസ്ഥാപിക്കണോ?</string>
     <string name="settings_restore">പുനഃസ്ഥാപിക്കുക</string>
     <string name="settings_restore_phone">ഈ ഫോണിൽ നിന്ന് പുനഃസ്ഥാപിക്കുക</string>
     <string name="settings_pick_copy_current_saves_stay">ഒരു പകർപ്പ് തിരഞ്ഞെടുക്കൂ. നിങ്ങളുടെ നിലവിലെ ഇനങ്ങൾ നിലനിൽക്കും — ബാക്കപ്പിലെ ഇനങ്ങൾ ഒപ്പം ചേർക്കും, ഇതിനകമുള്ളവ ഒഴിവാക്കും.</string>
@@ -162,7 +162,7 @@
     <string name="settings_remove_all">എല്ലാം നീക്കുക</string>
     <string name="settings_reminders">റിമൈൻഡറുകൾ</string>
     <string name="settings_default_reminder_times">ഡിഫോൾട്ട് റിമൈൻഡർ സമയങ്ങൾ</string>
-    <string name="settings_when_tap_quick_reminder_time">ദ്രുത റിമൈൻഡർ ടാപ്പ് ചെയ്യുമ്പോൾ അത് വരുന്ന ദിവസത്തെ സമയമാണിത്. “ഇഷ്ടാനുസൃതം” ഉപയോഗിച്ച് എപ്പോഴും കൃത്യമായ തീയതിയും സമയവും തിരഞ്ഞെടുക്കാം.</string>
+    <string name="settings_when_tap_quick_reminder_time">ക്വിക്ക് റിമൈൻഡർ ടാപ്പ് ചെയ്യുമ്പോൾ അത് വരുന്ന ദിവസത്തെ സമയമാണിത്. “ഇഷ്ടാനുസൃതം” ഉപയോഗിച്ച് എപ്പോഴും കൃത്യമായ തീയതിയും സമയവും തിരഞ്ഞെടുക്കാം.</string>
     <string name="settings_morning_time">രാവിലത്തെ സമയം</string>
     <string name="settings_used_tomorrow_weekend_next_week">നാളെ, ഈ വാരാന്ത്യം, അടുത്ത ആഴ്ച എന്നിവയ്ക്ക്</string>
     <string name="settings_evening_time">വൈകുന്നേരത്തെ സമയം</string>
@@ -194,7 +194,7 @@
     <string name="settings_lots_collections_search_them">ധാരാളം കളക്ഷനുകളുണ്ടോ? അവയിൽ തിരയൂ</string>
     <string name="settings_once_have_more_than_8">8-ൽ കൂടുതൽ കളക്ഷനുകളാകുമ്പോൾ, എന്തെങ്കിലും സേവ് ചെയ്യുമ്പോഴും, ബ്രൗസിലും, ഒരു ഇനം നീക്കുമ്പോഴും (അത് തുറന്ന് കളക്ഷൻ തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ മാറ്റുക ടാപ്പ് ചെയ്യൂ, അല്ലെങ്കിൽ അമർത്തിപ്പിടിക്കൂ → കളക്ഷനിലേക്ക് നീക്കുക) ഒരു “കളക്ഷൻ കണ്ടെത്തുക” ബോക്സ് കാണാം. വേണ്ടതിലേക്ക് നേരിട്ട് പോകാൻ കുറച്ച് അക്ഷരങ്ങൾ ടൈപ്പ് ചെയ്യൂ.</string>
     <string name="settings_get_more_out">കൂടുതൽ പ്രയോജനപ്പെടുത്തൂ</string>
-    <string name="settings_long_press_quick_actions">ദ്രുത പ്രവർത്തനങ്ങൾക്ക് അമർത്തിപ്പിടിക്കൂ</string>
+    <string name="settings_long_press_quick_actions">ക്വിക്ക് ആക്ഷനുകൾക്ക് അമർത്തിപ്പിടിക്കൂ</string>
     <string name="settings_press_hold_any_save_pin">പിൻ ചെയ്യാനോ, ഇഷ്ടപ്പെടാനോ, ആർക്കൈവ് ചെയ്യാനോ, റിമൈൻഡർ സജ്ജമാക്കാനോ, നീക്കാനോ, ലിങ്ക് പകർത്താനോ, ഇല്ലാതാക്കാനോ ഏത് ഇനവും അമർത്തിപ്പിടിക്കൂ.</string>
     <string name="settings_love_see_all_favorites">ഇഷ്ടപ്പെടൂ — എല്ലാ പ്രിയപ്പെട്ടവയും കാണൂ</string>
     <string name="settings_tap_heart_save_long_press">ഏത് ഇനത്തിലും ഹാർട്ട് ടാപ്പ് ചെയ്യൂ (അല്ലെങ്കിൽ അമർത്തിപ്പിടിക്കൂ → ❤️). ഹാർട്ട് നൽകിയതെല്ലാം ഒരിടത്ത് കാണാൻ ബ്രൗസ് → പ്രിയപ്പെട്ടവ തുറക്കൂ.</string>
@@ -209,7 +209,7 @@
     <string name="settings_archive_when_youre_done">കഴിഞ്ഞാൽ ആർക്കൈവ് ചെയ്യൂ</string>
     <string name="settings_archived_saves_disappear_home_but">ആർക്കൈവ് ചെയ്ത ഇനങ്ങൾ ഹോമിൽ നിന്ന് മറയും, പക്ഷേ തിരയാനാകും. വീണ്ടും ആവശ്യമായേക്കാവുന്നവ ഇല്ലാതാക്കാതെ ആർക്കൈവ് ചെയ്യൂ.</string>
     <string name="settings_remind_me_later">പിന്നീട് ഓർമ്മിപ്പിക്കുക</string>
-    <string name="settings_tap_clock_any_save_save">ഏത് ഇനത്തിലും സേവ് ഷീറ്റിലും ക്ലോക്ക് ടാപ്പ് ചെയ്യൂ. ദ്രുത റിമൈൻഡറുകൾ മുകളിലെ രാവിലെയും വൈകുന്നേരവുമുള്ള സമയങ്ങൾ ഉപയോഗിക്കും; ഇഷ്ടാനുസൃതം ഉപയോഗിച്ച് കൃത്യമായ തീയതിയും സമയവും തിരഞ്ഞെടുക്കാം.</string>
+    <string name="settings_tap_clock_any_save_save">ഏത് ഇനത്തിലും സേവ് ഷീറ്റിലും ക്ലോക്ക് ടാപ്പ് ചെയ്യൂ. ക്വിക്ക് റിമൈൻഡറുകൾ മുകളിലെ രാവിലെയും വൈകുന്നേരവുമുള്ള സമയങ്ങൾ ഉപയോഗിക്കും; ഇഷ്ടാനുസൃതം ഉപയോഗിച്ച് കൃത്യമായ തീയതിയും സമയവും തിരഞ്ഞെടുക്കാം.</string>
     <string name="settings_read_links_offline">ലിങ്കുകൾ ഓഫ്‌ലൈനായി വായിക്കൂ</string>
     <string name="settings_when_save_link_pettibox_keeps">ലിങ്ക് സേവ് ചെയ്യുമ്പോൾ PettiBox ലേഖന ടെക്സ്റ്റിന്റെ പകർപ്പ് സൂക്ഷിക്കും. ഇനം തുറന്ന് “ഓഫ്‌ലൈനായി വായിക്കുക” ടാപ്പ് ചെയ്യൂ — ഇന്റർനെറ്റില്ലാതെയും, പിന്നീട് പേജ് മാറിയാലും നീക്കിയാലും പ്രവർത്തിക്കും. നിങ്ങൾ ഓൺലൈനായിരിക്കുമ്പോൾ പകർപ്പ് പശ്ചാത്തലത്തിൽ തയ്യാറാകും. വീഡിയോകളും സോഷ്യൽ പോസ്റ്റുകളും (YouTube, Instagram, X) പകർത്തില്ല. ഇത് ഓഫാക്കാനോ പഴയ ലിങ്കുകളും സേവ് ചെയ്യാനോ മുകളിലെ ഓഫ്‌ലൈൻ വായന കാണൂ.</string>
     <string name="settings_pictures_every_link">ഓരോ ലിങ്കിനും ചിത്രം</string>
@@ -401,7 +401,7 @@
     <string name="settings_privacy_policy_link">സ്വകാര്യതാ നയം</string>
     <string name="settings_terms_of_use_link">ഉപയോഗ നിബന്ധനകൾ</string>
     <string name="settings_open_with_none">ഒരു ലിങ്കോ ഫയലോ ഒന്നിലധികം ആപ്പുകളിൽ തുറക്കാനാകുമ്പോൾ, ഉദാഹരണത്തിന് Reddit ലിങ്കും Reddit ആപ്പും, ഏതിൽ തുറക്കണമെന്ന് PettiBox ചോദിക്കുകയും ഓർത്തുവയ്ക്കുകയും ചെയ്യും. വീണ്ടും തിരഞ്ഞെടുക്കാൻ \"യഥാർത്ഥ പേജ് തുറക്കുക\" അമർത്തിപ്പിടിക്കുക.</string>
-    <string name="settings_open_with_some">നിങ്ങൾ തിരഞ്ഞെടുത്ത ആപ്പിലാണ് PettiBox ഇവ തുറക്കുന്നത്. വീണ്ടും ചോദിക്കാൻ ഒന്ന് മറക്കുക.</string>
+    <string name="settings_open_with_some">നിങ്ങൾ തിരഞ്ഞെടുത്ത ആപ്പിലാണ് PettiBox ഇവ തുറക്കുന്നത്. വീണ്ടും ചോദിക്കണമെങ്കിൽ ഒരെണ്ണം മറക്കുക.</string>
     <string name="settings_open_with_files_of_type">%1$s ഫയലുകൾ</string>
     <string name="settings_open_with_forget">മറക്കുക</string>
     <string name="sync_chrome_title">Chrome &amp; Firefox-നുള്ള PettiBox</string>

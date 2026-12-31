@@ -90,7 +90,7 @@
     <string name="detail_pin">Καρφίτσωμα</string>
     <string name="detail_loved">Αγαπημένο</string>
     <string name="detail_love">Μου αρέσει</string>
-    <string name="detail_reminder_set">Υπενθύμιση ορίστηκε</string>
+    <string name="detail_reminder_set">Ορίστηκε υπενθύμιση</string>
     <string name="detail_remind">Υπενθύμιση</string>
     <string name="detail_unarchive">Κατάργηση αρχειοθέτησης</string>
     <string name="detail_archive">Αρχειοθέτηση</string>
@@ -143,5 +143,5 @@
     <string name="pdf_pdf_cant_shown_here_may">Αυτό το PDF δεν μπορεί να εμφανιστεί εδώ. Ίσως προστατεύεται με κωδικό ή είναι κατεστραμμένο.</string>
     <string name="open_with_remember_site">Να ανοίγουν πάντα οι σύνδεσμοι %1$s με αυτήν την εφαρμογή</string>
     <string name="open_with_remember_type">Να ανοίγει πάντα αυτός ο τύπος αρχείου με αυτήν την εφαρμογή</string>
-    <string name="open_with_change_later">Μπορείς να το αλλάξεις αργότερα από τις Ρυθμίσεις.</string>
+    <string name="open_with_change_later">Μπορείτε να το αλλάξετε αργότερα από τις Ρυθμίσεις.</string>
 </resources>

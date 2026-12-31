@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="search_sort_relevant">Relevant</string>
+    <string name="search_sort_relevant">Relevanteste</string>
     <string name="search_sort_newest">Neueste</string>
     <string name="search_sort_oldest">Älteste</string>
     <string name="search_sort_updated">Zuletzt bearbeitet</string>

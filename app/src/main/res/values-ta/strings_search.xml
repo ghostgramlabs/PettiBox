@@ -25,7 +25,7 @@
     <string name="search_upcoming_reminders">வரவிருக்கும் நினைவூட்டல்கள்</string>
     <string name="search_notes">குறிப்புகள்</string>
     <string name="search_nothing_matched">எதுவும் பொருந்தவில்லை</string>
-    <string name="search_some_saved_images_pdfs_still">சேமித்த சில படங்களும் PDF-களும் இன்னும் படிக்கப்படுகின்றன, அதனால் விரைவில் பொருந்தலாம். அதுவரை சிறிய சொல்லை முயற்சியுங்கள் அல்லது ஒரு வடிகட்டியை அகற்றுங்கள்.</string>
+    <string name="search_some_saved_images_pdfs_still">சேமித்த சில படங்களும் PDF-களும் இன்னும் படிக்கப்பட்டு வருகின்றன, அதனால் விரைவில் தேடலில் வரலாம். அதுவரை சிறிய சொல்லை முயற்சியுங்கள் அல்லது ஒரு வடிகட்டியை அகற்றுங்கள்.</string>
     <string name="search_try_shorter_word_remove_filter">சிறிய சொல்லை முயற்சியுங்கள், ஒரு வடிகட்டியை அகற்றுங்கள், அல்லது வேறு மூலத்தில் தேடுங்கள். மற்ற மொழி உரைக்கு, அமைப்புகள் › உரை அங்கீகாரம் என்பதில் அதை இயக்குங்கள்.</string>
     <string name="search_clear_filters">வடிகட்டிகளை அழி</string>
     <string name="search_clear_search">தேடலை அழி</string>

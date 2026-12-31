@@ -22,7 +22,7 @@
     <string name="search_types">الأنواع</string>
     <string name="search_sources">المصادر</string>
     <string name="search_find_anything_stashed">اعثر على أي شيء خبأته</string>
-    <string name="search_search_titles_notes_links_sources">ابحث في العناوين والملاحظات والروابط والمصادر والأوسام والنص داخل الصور أو ملفات PDF والمقالات المحفوظة للقراءة دون اتصال. الأرشيف مشمول، لذا تظهر العناصر المؤرشفة أيضًا.</string>
+    <string name="search_search_titles_notes_links_sources">ابحث في العناوين والملاحظات والروابط والمصادر والوسوم والنص داخل الصور أو ملفات PDF والمقالات المحفوظة للقراءة دون اتصال. الأرشيف مشمول، لذا تظهر العناصر المؤرشفة أيضًا.</string>
     <string name="search_screenshots">لقطات الشاشة</string>
     <string name="search_links">الروابط</string>
     <string name="search_pdfs">ملفات PDF</string>

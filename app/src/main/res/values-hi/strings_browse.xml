@@ -53,7 +53,7 @@
     <string name="browse_archived_saves">आर्काइव किए गए आइटम</string>
     <string name="browse_show_active">चालू आइटम दिखाएँ</string>
     <string name="browse_show_archived">आर्काइव दिखाएँ</string>
-    <string name="browse_edit_collection">कलेक्शन बदलें</string>
+    <string name="browse_edit_collection">कलेक्शन एडिट करें</string>
     <string name="browse_delete_collection">कलेक्शन हटाएँ</string>
     <string name="browse_theyre_removed_good_including_their">ये अपनी फ़ाइलों समेत हमेशा के लिए मिट जाएँगे। इसे पहले जैसा नहीं किया जा सकता।</string>
     <string name="browse_they_move_recently_deleted_browse">ये 30 दिन के लिए हाल ही में हटाए गए (ब्राउज़ में) में चले जाते हैं, ताकि आप इन्हें वापस ला सकें।</string>
@@ -82,8 +82,8 @@
     <string name="browse_archive_title">आर्काइव</string>
     <string name="browse_empty_action">खाली करें</string>
     <string name="browse_not_sorted">बिना कलेक्शन</string>
-    <string name="browse_not_sorted_hint">ये सेव किसी कलेक्शन में नहीं हैं। सुझाव पर टैप करके जगह दें।</string>
-    <string name="browse_not_sorted_empty">जो सेव किसी कलेक्शन में नहीं हैं, वे यहाँ रहते हैं।</string>
+    <string name="browse_not_sorted_hint">ये आइटम किसी कलेक्शन में नहीं हैं। किसी सुझाव पर टैप करके इन्हें जोड़ें।</string>
+    <string name="browse_not_sorted_empty">जो आइटम किसी कलेक्शन में नहीं हैं, वे यहाँ रहते हैं।</string>
     <string name="browse_move">ले जाएँ</string>
     <string name="browse_moved_to">%1$s में ले जाया गया</string>
 </resources>

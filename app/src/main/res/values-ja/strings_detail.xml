@@ -110,7 +110,7 @@
     <string name="detail_extracted_text_copied">抽出テキストをコピーしました</string>
     <string name="detail_copy_all_extracted_text">抽出テキストをすべてコピー</string>
     <string name="detail_long_press_select_line_drag">長押しで 1 行を選択、ドラッグで複数行を選択できます。</string>
-    <string name="detail_show_less">閉じる</string>
+    <string name="detail_show_less">折りたたむ</string>
     <string name="detail_show_all">すべて表示</string>
     <string name="detail_title">タイトル</string>
     <string name="detail_edit_title">タイトルを編集</string>

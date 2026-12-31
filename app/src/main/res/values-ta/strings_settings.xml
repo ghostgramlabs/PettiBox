@@ -115,7 +115,7 @@
     <string name="settings_one_automatic_copies_pettibox_keeps">PettiBox இங்கே வைக்கும் தானியங்கு நகல்களில் ஒன்று</string>
     <string name="settings_file">ஒரு கோப்பிலிருந்து</string>
     <string name="settings_pick_pettibox_backup_zip_phone">இந்த ஃபோனிலிருந்து ஒரு PettiBox காப்புப்பிரதி zip-ஐத் தேர்ந்தெடுங்கள்</string>
-    <string name="settings_restore_top_shelf">உங்கள் அலமாரியின் மேல் மீட்டெடுக்கவா?</string>
+    <string name="settings_restore_top_shelf">உங்கள் தற்போதைய அலமாரியுடன் சேர்த்து மீட்டெடுக்கவா?</string>
     <string name="settings_restore">மீட்டெடு</string>
     <string name="settings_restore_phone">இந்த ஃபோனிலிருந்து மீட்டெடு</string>
     <string name="settings_pick_copy_current_saves_stay">ஒரு நகலைத் தேர்ந்தெடுங்கள். உங்கள் தற்போதைய ஐட்டங்கள் இருக்கும் — காப்புப்பிரதி ஐட்டங்கள் அவற்றுடன் சேர்க்கப்படும், ஏற்கனவே உள்ளவை தவிர்க்கப்படும்.</string>
@@ -125,7 +125,7 @@
     <string name="settings_couldnt_read_file_export_bookmark">அந்தக் கோப்பைப் படிக்க முடியவில்லை. உங்கள் புக்மார்க் ஆப்பிலிருந்து HTML அல்லது CSV ஆக ஏற்றுமதி செய்து மீண்டும் முயற்சியுங்கள்.</string>
     <string name="settings_backup_folder_selected">காப்புப்பிரதி கோப்புறை தேர்ந்தெடுக்கப்பட்டது</string>
     <string name="settings_couldnt_use_folder">அந்தக் கோப்புறையைப் பயன்படுத்த முடியவில்லை</string>
-    <string name="settings_make_yours">உங்கள் விருப்பம்</string>
+    <string name="settings_make_yours">உங்களுக்கு ஏற்றவாறு மாற்றுங்கள்</string>
     <string name="settings_shelf_settings_safety_copies_quick">உங்கள் அலமாரி அமைப்புகள், பாதுகாப்பு நகல்கள், விரைவு உதவி.</string>
     <string name="settings_sync_off_couldnt_reach_google">ஒத்திசைவு அணைக்கப்பட்டது. இந்த ஃபோனின் நகலை அகற்ற Google Drive-ஐ அடைய முடியவில்லை; பிறகு வேறொரு சாதனத்திலிருந்து அகற்றுங்கள்</string>
     <string name="settings_sync_off_phones_copy_was">ஒத்திசைவு அணைக்கப்பட்டது, இந்த ஃபோனின் நகல் Google Drive-இலிருந்து அகற்றப்பட்டது</string>
@@ -173,7 +173,7 @@
     <string name="settings_weekly_nudge_turned_off">வாராந்திர நினைவூட்டல் அணைக்கப்பட்டது</string>
     <string name="settings_time_reminders">சரியான நேரத்தில் நினைவூட்டல்கள்</string>
     <string name="settings_reminders_fire_exact_time_set">நினைவூட்டல்கள் நீங்கள் அமைத்த சரியான நேரத்தில் வரும்.</string>
-    <string name="settings_android_may_delay_reminders_few">Android நினைவூட்டல்களைச் சில நிமிடங்கள் தாமதப்படுத்தலாம். துல்லியமான நேரத்துக்குத் துல்லிய அலாரங்களை இயக்குங்கள்.</string>
+    <string name="settings_android_may_delay_reminders_few">Android நினைவூட்டல்களைச் சில நிமிடங்கள் தாமதப்படுத்தலாம். துல்லியமான நேரத்துக்குத் துல்லியமான அலாரங்களை இயக்குங்கள்.</string>
     <string name="settings_dot_reminders_allow_alarms_reminders">துல்லியமான நேரத்தில் நினைவூட்டல்களுக்கு Android அமைப்புகளில் அலாரங்கள் &amp; நினைவூட்டல்களை அனுமதியுங்கள்.</string>
     <string name="settings_open_settings">அமைப்புகளைத் திற</string>
     <string name="settings_couldnt_open_alarm_settings">அலார அமைப்புகளைத் திறக்க முடியவில்லை</string>
@@ -184,8 +184,8 @@
     <string name="settings_show_detailed_guide">விரிவான வழிகாட்டியைக் காட்டு</string>
     <string name="settings_basics">அடிப்படைகள்</string>
     <string name="settings_save_any_app">எந்த ஆப்பிலிருந்தும் சேமியுங்கள்</string>
-    <string name="settings_tap_share_another_app_choose">வேறொரு ஆப்பில் பகிர் என்பதைத் தட்டி, PettiBox-ஐத் தேர்ந்தெடுத்து, ஒரு கலெக்ஷனைத் தேர்ந்தெடுத்துச் சேமியுங்கள். ஒன்றாகப் பகிர்ந்த பல படங்கள், PDF-கள் அல்லது கோப்புகள் ஒரே ஐட்டமாகும். எந்த ஆப்பிலும் உரையைத் தேர்ந்தெடுத்து, தேர்வு மெனுவிலிருந்து “PettiBox-இல் சேமியுங்கள்” என்பதையும் தேர்ந்தெடுக்கலாம். தேவைப்பட்டால் மட்டும் குறிப்பு அல்லது நினைவூட்டலைச் சேருங்கள்.</string>
-    <string name="settings_add_pettibox">PettiBox-இலிருந்து சேருங்கள்</string>
+    <string name="settings_tap_share_another_app_choose">வேறொரு ஆப்பில் பகிர் என்பதைத் தட்டி, PettiBox-ஐத் தேர்ந்தெடுத்து, ஒரு கலெக்ஷனைத் தேர்ந்தெடுத்துச் சேமியுங்கள். ஒன்றாகப் பகிர்ந்த பல படங்கள், PDF-கள் அல்லது கோப்புகள் ஒரே ஐட்டமாகும். எந்த ஆப்பிலும் உரையைத் தேர்ந்தெடுத்து, தேர்வு மெனுவிலிருந்து “PettiBox-இல் சேமியுங்கள்” என்பதையும் தேர்ந்தெடுக்கலாம். தேவைப்பட்டால் மட்டும் குறிப்பு அல்லது நினைவூட்டலைச் சேர்க்கவும்.</string>
+    <string name="settings_add_pettibox">PettiBox-இலிருந்து சேர்க்கவும்</string>
     <string name="settings_tap_button_home_add_note">குறிப்பு சேர்க்க, இணைப்பை ஒட்ட, அல்லது படம் அல்லது ஒன்று அல்லது பல கோப்புகளைத் தேர்ந்தெடுக்க முகப்பில் + பொத்தானைத் தட்டுங்கள்.</string>
     <string name="settings_find_later">பிறகு கண்டுபிடியுங்கள்</string>
     <string name="settings_search_words_source_app_file">சொற்கள், மூல ஆப், கோப்பு வகை, டேக், கலெக்ஷன் அல்லது வரவிருக்கும் நினைவூட்டல்கள் மூலம் தேடுங்கள். படங்கள், PDF-களில் கிடைத்த உரையும் (உரை அங்கீகாரத்தில் இயக்கிய மொழிகளில்) ஆஃப்லைனுக்குச் சேமித்த கட்டுரைகளின் உரையும் தேடப்படும்.</string>
@@ -199,13 +199,13 @@
     <string name="settings_love_see_all_favorites">பிடித்ததாக்குங்கள் — எல்லாப் பிடித்தவையையும் பாருங்கள்</string>
     <string name="settings_tap_heart_save_long_press">எந்த ஐட்டத்திலும் ஹார்ட்டைத் தட்டுங்கள் (அல்லது அழுத்திப் பிடியுங்கள் → ❤️). ஹார்ட் கொடுத்த அனைத்தையும் ஒரே இடத்தில் பார்க்க உலாவு → பிடித்தவை-ஐத் திறங்கள்.</string>
     <string name="settings_tags_cut_across_collections">டேக்குகள் கலெக்ஷன்களைத் தாண்டிச் செயல்படும்</string>
-    <string name="settings_save_lives_one_collection_but">ஒரு ஐட்டம் ஒரு கலெக்ஷனில் இருக்கும், ஆனால் அதற்குப் பல டேக்குகள் இருக்கலாம். சேமிப்புத் தாள் அல்லது விவரத் திரையிலிருந்து டேக்குகளைச் சேருங்கள். ஒவ்வொரு டேக்கையும் அதன் ஐட்ட எண்ணிக்கையையும் பார்க்க உலாவு → டேக்குகள்-ஐத் திறங்கள்.</string>
+    <string name="settings_save_lives_one_collection_but">ஒரு ஐட்டம் ஒரு கலெக்ஷனில் இருக்கும், ஆனால் அதற்குப் பல டேக்குகள் இருக்கலாம். சேமிப்புத் தாள் அல்லது விவரத் திரையிலிருந்து டேக்குகளைச் சேர்க்கவும். ஒவ்வொரு டேக்கையும் அதன் ஐட்ட எண்ணிக்கையையும் பார்க்க உலாவு → டேக்குகள்-ஐத் திறங்கள்.</string>
     <string name="settings_edit_anytime_saves_itself">எப்போது வேண்டுமானாலும் திருத்துங்கள் — தானாகச் சேமிக்கப்படும்</string>
     <string name="settings_open_any_save_change_its">தலைப்பு, குறிப்பு அல்லது டேக்குகளை மாற்ற எந்த ஐட்டத்தையும் திறங்கள். வேறு இடத்தில் தட்டும்போது அல்லது திரையை விட்டு வெளியேறும்போது திருத்தங்கள் தானாகச் சேமிக்கப்படும், மனம் மாறினால் உடனே “செயல்தவிர்” தோன்றும்.</string>
     <string name="settings_unread_read_later_list">படிக்காதவை: உங்கள் பிறகு-படிக்கும் பட்டியல்</string>
     <string name="settings_anything_save_stays_browse_unread">நீங்கள் சேமிப்பது திறக்கும் வரை உலாவு → படிக்காதவை-இல் இருக்கும், புதியவை முதலில். வாரத்துக்கு ஒருமுறை (சனிக்கிழமை காலை) PettiBox அவற்றில் ஒன்றை நினைவூட்டும் — மேலே உள்ள நினைவூட்டல்கள் என்பதில் இதை அணையுங்கள்.</string>
     <string name="settings_widget_app_icon_shortcuts">விட்ஜெட் மற்றும் ஆப் ஐகான் குறுக்குவழிகள்</string>
-    <string name="settings_long_press_pettibox_icon_new">புதிய குறிப்பு, இணைப்பைச் சேர், தேடு அல்லது படிக்காதவைக்கு PettiBox ஐகானை அழுத்திப் பிடியுங்கள். படிக்காத ஐட்டங்களைப் பார்க்கவும் ஒரே தட்டலில் புதியதைச் சேர்க்கவும் முகப்புத் திரையில் PettiBox விட்ஜெட்டைச் சேருங்கள் (வெற்று இடத்தை அழுத்திப் பிடியுங்கள் → விட்ஜெட்கள்).</string>
+    <string name="settings_long_press_pettibox_icon_new">புதிய குறிப்பு, இணைப்பைச் சேர், தேடு அல்லது படிக்காதவைக்கு PettiBox ஐகானை அழுத்திப் பிடியுங்கள். படிக்காத ஐட்டங்களைப் பார்க்கவும் ஒரே தட்டலில் புதியதைச் சேர்க்கவும் முகப்புத் திரையில் PettiBox விட்ஜெட்டைச் சேர்க்கவும் (வெற்று இடத்தை அழுத்திப் பிடியுங்கள் → விட்ஜெட்கள்).</string>
     <string name="settings_archive_when_youre_done">முடிந்ததும் காப்பகப்படுத்துங்கள்</string>
     <string name="settings_archived_saves_disappear_home_but">காப்பகப்படுத்திய ஐட்டங்கள் முகப்பிலிருந்து மறையும், ஆனால் தேடக்கூடியதாக இருக்கும். மீண்டும் தேவைப்படக்கூடியவற்றை நீக்காமல் காப்பகப்படுத்துங்கள்.</string>
     <string name="settings_remind_me_later">பிறகு நினைவூட்டு</string>
@@ -324,7 +324,7 @@
     <string name="settings_save">சேமி</string>
     <string name="settings_tap_share_any_app_choose">எந்த ஆப்பிலும் பகிர் என்பதைத் தட்டி PettiBox-ஐத் தேர்ந்தெடுங்கள், அல்லது முகப்பில் + பயன்படுத்துங்கள்.</string>
     <string name="settings_organize">ஒழுங்கமை</string>
-    <string name="settings_pick_collection_add_notes_tags">ஒரு கலெக்ஷனைத் தேர்ந்தெடுங்கள். குறிப்புகள், டேக்குகள் அல்லது நினைவூட்டல்களை உதவும்போது மட்டும் சேருங்கள்.</string>
+    <string name="settings_pick_collection_add_notes_tags">ஒரு கலெக்ஷனைத் தேர்ந்தெடுங்கள். குறிப்புகள், டேக்குகள் அல்லது நினைவூட்டல்களை உதவும்போது மட்டும் சேர்க்கவும்.</string>
     <string name="settings_find">கண்டுபிடி</string>
     <string name="settings_search_words_source_type_tag">சொற்கள், மூலம், வகை, டேக், கலெக்ஷன், நினைவூட்டல், அல்லது படம்/PDF உரை மூலம் தேடுங்கள்.</string>
     <string name="settings_protect">பாதுகா</string>
@@ -401,7 +401,7 @@
     <string name="settings_privacy_policy_link">தனியுரிமைக் கொள்கை</string>
     <string name="settings_terms_of_use_link">பயன்பாட்டு விதிமுறைகள்</string>
     <string name="settings_open_with_none">ஓர் இணைப்போ கோப்போ பல ஆப்களில் திறக்க முடிந்தால், உதாரணமாக Reddit இணைப்பும் Reddit ஆப்பும், எதில் திறக்க வேண்டும் என்று PettiBox கேட்டு நினைவில் வைக்கும். மீண்டும் தேர்வு செய்ய \"மூலப் பக்கத்தைத் திற\" என்பதை அழுத்திப் பிடிக்கவும்.</string>
-    <string name="settings_open_with_some">நீங்கள் தேர்ந்த ஆப்பில் PettiBox இவற்றைத் திறக்கும். மீண்டும் கேட்க ஒன்றை மறக்கவும்.</string>
+    <string name="settings_open_with_some">நீங்கள் தேர்ந்த ஆப்பில் PettiBox இவற்றைத் திறக்கும். மீண்டும் கேட்க வேண்டுமெனில் ஒன்றை மறக்கவும்.</string>
     <string name="settings_open_with_files_of_type">%1$s கோப்புகள்</string>
     <string name="settings_open_with_forget">மற</string>
     <string name="sync_chrome_title">Chrome &amp; Firefox-க்கான PettiBox</string>

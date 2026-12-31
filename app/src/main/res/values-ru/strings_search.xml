@@ -6,7 +6,7 @@
     <string name="search_sort_updated">Недавно изменённые</string>
     <string name="search_sort_reminder">По времени напоминания</string>
     <plurals name="search_n_found">
-        <item quantity="one">Найдена %d</item>
+        <item quantity="one">Найдено %d</item>
         <item quantity="few">Найдено %d</item>
         <item quantity="many">Найдено %d</item>
         <item quantity="other">Найдено %d</item>

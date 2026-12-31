@@ -151,7 +151,7 @@
     <string name="settings_keeping_saves">Mantendo seus itens</string>
     <string name="settings_applying_changes">Aplicando as alterações</string>
     <string name="settings_text_recognition">Reconhecimento de texto</string>
-    <string name="settings_auto_scan_images_pdfs_search">Digitalizar imagens e PDFs para a busca</string>
+    <string name="settings_auto_scan_images_pdfs_search">Digitalizar automaticamente imagens e PDFs para a busca</string>
     <string name="settings_applies_new_saves_only">Vale só para itens novos.</string>
     <string name="settings_auto_scan_new_saves">Digitalização automática ativada para itens novos</string>
     <string name="settings_auto_scan_off_new_saves">Digitalização automática desativada para itens novos</string>
@@ -417,7 +417,7 @@
     <string name="settings_open_with_some">O PettiBox abre estes no app que você escolheu. Esqueça um para ser perguntado de novo.</string>
     <string name="settings_open_with_files_of_type">Arquivos %1$s</string>
     <string name="settings_open_with_forget">Esquecer</string>
-    <string name="sync_chrome_title">PettiBox para Chrome &amp; Firefox</string>
+    <string name="sync_chrome_title">PettiBox para Chrome e Firefox</string>
     <string name="sync_chrome_body">Salve páginas do Chrome, Edge, Brave ou Firefox no seu computador nesta mesma biblioteca. Envie o link para você, abra no computador e faça login com a mesma Conta Google.</string>
     <string name="sync_chrome_get">Enviar link</string>
 </resources>

@@ -31,9 +31,9 @@
     <string name="reminder_choose_date_time">തീയതിയും സമയവും തിരഞ്ഞെടുക്കുക</string>
     <string name="reminder_clear_reminder">റിമൈൻഡർ മായ്ക്കുക</string>
     <string name="reminder_custom_reminder">ഇഷ്ടാനുസൃത റിമൈൻഡർ</string>
-    <string name="reminder_pick_time_below_enable_set">സജ്ജമാക്കുക സജീവമാക്കാൻ താഴെ സമയം തിരഞ്ഞെടുക്കൂ</string>
+    <string name="reminder_pick_time_below_enable_set">‘സജ്ജമാക്കുക’ സജീവമാക്കാൻ താഴെ സമയം തിരഞ്ഞെടുക്കൂ</string>
     <string name="reminder_pick_date_time">തീയതിയും സമയവും തിരഞ്ഞെടുക്കൂ</string>
-    <string name="reminder_moment_has_already_passed_pick">ആ സമയം കഴിഞ്ഞുപോയി — ഭാവിയിലെ ഒരു സമയം തിരഞ്ഞെടുക്കൂ</string>
+    <string name="reminder_moment_has_already_passed_pick">ആ സമയം കഴിഞ്ഞുപോയി — ഇനി വരുന്ന ഒരു സമയം തിരഞ്ഞെടുക്കൂ</string>
     <string name="reminder_date">തീയതി</string>
     <string name="reminder_tap_pick">തിരഞ്ഞെടുക്കാൻ ടാപ്പ് ചെയ്യൂ</string>
     <string name="reminder_time">സമയം</string>

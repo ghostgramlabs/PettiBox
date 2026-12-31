@@ -27,13 +27,13 @@
     <string name="reminder_nudge_at">உங்களுக்கு %1$s நினைவூட்டுவோம்</string>
     <string name="reminder_remind_at">உங்களுக்கு %1$s நினைவூட்டுவோம்</string>
     <string name="reminder_remind_me">நினைவூட்டு</string>
-    <string name="reminder_pettibox_will_ask_notification_permission">தேவைப்பட்டால் PettiBox அறிவிப்பு அனுமதியைக் கேட்கும். துல்லிய அலாரங்கள் அணைக்கப்பட்டிருந்தால் நினைவூட்டல்கள் சற்றுத் தாமதமாக வரலாம்.</string>
+    <string name="reminder_pettibox_will_ask_notification_permission">தேவைப்பட்டால் PettiBox அறிவிப்பு அனுமதியைக் கேட்கும். துல்லியமான அலாரங்கள் அணைக்கப்பட்டிருந்தால் நினைவூட்டல்கள் சற்றுத் தாமதமாக வரலாம்.</string>
     <string name="reminder_choose_date_time">தேதி, நேரத்தைத் தேர்ந்தெடு</string>
     <string name="reminder_clear_reminder">நினைவூட்டலை அழி</string>
     <string name="reminder_custom_reminder">தனிப்பயன் நினைவூட்டல்</string>
     <string name="reminder_pick_time_below_enable_set">அமை என்பதை இயக்க கீழே நேரத்தைத் தேர்ந்தெடுங்கள்</string>
     <string name="reminder_pick_date_time">தேதி, நேரத்தைத் தேர்ந்தெடுங்கள்</string>
-    <string name="reminder_moment_has_already_passed_pick">அந்த நேரம் ஏற்கனவே கடந்துவிட்டது — எதிர்கால நேரத்தைத் தேர்ந்தெடுங்கள்</string>
+    <string name="reminder_moment_has_already_passed_pick">அந்த நேரம் ஏற்கனவே கடந்துவிட்டது — இனி வரும் நேரத்தைத் தேர்ந்தெடுங்கள்</string>
     <string name="reminder_date">தேதி</string>
     <string name="reminder_tap_pick">தேர்ந்தெடுக்கத் தட்டுங்கள்</string>
     <string name="reminder_time">நேரம்</string>

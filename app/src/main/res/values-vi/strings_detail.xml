@@ -61,7 +61,7 @@
     <string name="detail_back_shelf">Đã về lại kệ</string>
     <string name="detail_share">Chia sẻ</string>
     <string name="detail_couldnt_share_save">Không chia sẻ được mục này</string>
-    <string name="detail_couldnt_share_item">Không chia sẻ được tệp này</string>
+    <string name="detail_couldnt_share_item">Không chia sẻ được mục này</string>
     <string name="detail_no_app_phone_can_open">Không có ứng dụng nào trên điện thoại mở được tệp này</string>
     <string name="detail_open_link">Mở liên kết</string>
     <string name="detail_already_chosen_another_device_nothing">Đã được chọn trên thiết bị khác. Không có gì để chọn ở đây.</string>

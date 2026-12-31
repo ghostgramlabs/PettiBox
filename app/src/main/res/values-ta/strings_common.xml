@@ -26,8 +26,8 @@
         <item quantity="other">%d கலெக்ஷன்கள்</item>
     </plurals>
     <string name="source_web">இணையம்</string>
-    <string name="source_maps">Maps</string>
-    <string name="source_files">Files</string>
+    <string name="source_maps">மேப்ஸ்</string>
+    <string name="source_files">கோப்புகள்</string>
     <string name="source_clipboard">கிளிப்போர்டு</string>
     <string name="source_other">மற்றவை</string>
     <plurals name="count_items">
@@ -91,7 +91,7 @@
     <string name="collection_pick_emoji">எமோஜியைத் தேர்ந்தெடு</string>
     <string name="collection_pick_color">நிறத்தைத் தேர்ந்தெடு</string>
     <string name="collection_create">உருவாக்கு</string>
-    <string name="help_i_keep_links_screenshots_pdfs">நான் இணைப்புகள், ஸ்கிரீன்ஷாட்கள், PDF-கள், குறிப்புகளை PettiBox-இல் வைக்கிறேன் — எந்த ஆப்பிலிருந்தும் சேமியுங்கள், கட்டுரைகளை ஆஃப்லைனில் படியுங்கள், படங்களுக்குள் உள்ள எழுத்துகளைத் தேடுங்கள். இலவசம்: %1$s</string>
+    <string name="help_i_keep_links_screenshots_pdfs">நான் இணைப்புகள், ஸ்கிரீன்ஷாட்கள், PDF-கள், குறிப்புகளை PettiBox-இல் வைக்கிறேன் — எந்த ஆப்பிலிருந்தும் சேமியுங்கள், கட்டுரைகளை ஆஃப்லைனில் படியுங்கள், படங்களுக்குள் உள்ள உரையைத் தேடுங்கள். இலவசம்: %1$s</string>
     <string name="help_share_pettibox">PettiBox-ஐப் பகிர்</string>
     <string name="help_pettibox_question_problem">PettiBox %1$s — கேள்வி அல்லது சிக்கல்</string>
     <string name="help_please_keep_part_helps_me">——— தயவுசெய்து இந்தப் பகுதியை வைத்திருங்கள், உங்களுக்கு உதவ இது பயன்படும் ———</string>
@@ -108,7 +108,7 @@
     <string name="nav_not_selected">தேர்ந்தெடுக்கப்படவில்லை</string>
     <string name="widget_pettibox_locked">PettiBox பூட்டப்பட்டுள்ளது 🔒</string>
     <string name="widget_unlock_pettibox_see_saves_here">உங்கள் ஐட்டங்களை இங்கே பார்க்க PettiBox-ஐத் திறங்கள்.</string>
-    <string name="widget_nothing_waiting">எதுவும் காத்திருக்கவில்லை ✨</string>
+    <string name="widget_nothing_waiting">காத்திருக்க எதுவுமில்லை ✨</string>
     <string name="widget_share_link_photo_pettibox_lands">PettiBox-க்கு ஒரு இணைப்பு அல்லது படத்தைப் பகிருங்கள், நீங்கள் திறக்கும் வரை அது இங்கேயே இருக்கும்.</string>
     <string name="nav_home">முகப்பு</string>
     <string name="nav_search">தேடல்</string>

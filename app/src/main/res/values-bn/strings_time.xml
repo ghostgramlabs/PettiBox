@@ -24,14 +24,14 @@
     <string name="reminder_tomorrow_at">আগামীকাল %1$s</string>
     <string name="reminder_day_at">%1$s %2$s</string>
     <string name="reminder_currently_set_for">এখন %1$s-এর জন্য সেট করা</string>
-    <string name="reminder_nudge_at">আমরা আপনাকে %1$s মনে করাব</string>
-    <string name="reminder_remind_at">আমরা আপনাকে %1$s মনে করাব</string>
+    <string name="reminder_nudge_at">আমরা %1$s মনে করিয়ে দেব</string>
+    <string name="reminder_remind_at">আমরা %1$s মনে করিয়ে দেব</string>
     <string name="reminder_remind_me">মনে করান</string>
     <string name="reminder_pettibox_will_ask_notification_permission">দরকার হলে PettiBox নোটিফিকেশনের অনুমতি চাইবে। সঠিক অ্যালার্ম বন্ধ থাকলে রিমাইন্ডার একটু দেরিতে আসতে পারে।</string>
     <string name="reminder_choose_date_time">তারিখ ও সময় বেছে নিন</string>
     <string name="reminder_clear_reminder">রিমাইন্ডার মুছুন</string>
     <string name="reminder_custom_reminder">কাস্টম রিমাইন্ডার</string>
-    <string name="reminder_pick_time_below_enable_set">সেট করুন চালু করতে নিচে সময় বেছে নিন</string>
+    <string name="reminder_pick_time_below_enable_set">‘সেট করুন’ চালু করতে নিচে সময় বেছে নিন</string>
     <string name="reminder_pick_date_time">তারিখ ও সময় বেছে নিন</string>
     <string name="reminder_moment_has_already_passed_pick">সেই সময় পেরিয়ে গেছে — ভবিষ্যতের একটি সময় বেছে নিন</string>
     <string name="reminder_date">তারিখ</string>

@@ -10,11 +10,11 @@
     <string name="tour_back">பின்</string>
     <string name="tour_next">அடுத்து</string>
     <string name="tour_done">முடிந்தது</string>
-    <string name="tour_take">சுற்றுப்பார்வை</string>
+    <string name="tour_take">சுற்றிப் பாருங்கள்</string>
     <string name="tour_sync_body">உங்கள் ஃபோன், டேப்லெட், கணினி எல்லாவற்றிலும் ஒரே லைப்ரரி. Chrome-க்கான PettiBox-உம் இங்கே உள்ளது.</string>
     <string name="tour_sections_title">திறக்க தலைப்பைத் தட்டுங்கள்</string>
     <string name="tour_sections_body">அமைப்புகள் குழுக்களாக மடித்து வைக்கப்பட்டுள்ளன. உள்ளே என்ன உள்ளது என்று பார்க்க ஏதேனும் தலைப்பைத் தட்டுங்கள், மூட மீண்டும் தட்டுங்கள்.</string>
-    <string name="tour_backup_body">ஒவ்வொரு இரவும் இந்த ஃபோன், Google Drive அல்லது நீங்கள் தேர்ந்தெடுக்கும் ஃபோல்டரில் பாதுகாப்பு நகல். காப்புப்பிரதியை மீட்டெடுத்தல், ஏற்றுமதியும் இங்கே.</string>
-    <string name="tour_privacy_body">கைரேகை, முகம் அல்லது PIN மூலம் PettiBox-ஐப் பூட்டுங்கள், திறக்கும் வரை கலெக்ஷன்களை மறையுங்கள்.</string>
+    <string name="tour_backup_body">ஒவ்வொரு இரவும் இந்த ஃபோன், Google Drive அல்லது நீங்கள் தேர்ந்தெடுக்கும் ஃபோல்டரில் பாதுகாப்பு நகல். காப்புப்பிரதியை மீட்டெடுக்கவும் ஏற்றுமதி செய்யவும் இங்கேயே முடியும்.</string>
+    <string name="tour_privacy_body">கைரேகை, முகம் அல்லது PIN மூலம் PettiBox-ஐப் பூட்டுங்கள், நீங்கள் திறக்கும் வரை கலெக்ஷன்களை மறைத்து வையுங்கள்.</string>
     <string name="tour_help_body">எந்த ஆப்பிலிருந்தும் சேமிக்கும் சிறிய வழிகாட்டியைப் பாருங்கள், அல்லது இங்கிருந்து இந்தச் சுற்றுப்பார்வையை மீண்டும் பாருங்கள்.</string>
 </resources>

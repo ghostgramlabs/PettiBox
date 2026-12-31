@@ -26,7 +26,7 @@
         <item quantity="other">%d Sammlungen</item>
     </plurals>
     <string name="source_web">Web</string>
-    <string name="source_maps">Maps</string>
+    <string name="source_maps">Karten</string>
     <string name="source_files">Dateien</string>
     <string name="source_clipboard">Zwischenablage</string>
     <string name="source_other">Sonstiges</string>
@@ -40,13 +40,13 @@
     <string name="starter_fitness">Fitness</string>
     <string name="starter_style">Stil</string>
     <string name="starter_home">Zuhause</string>
-    <string name="starter_beauty">Beauty</string>
+    <string name="starter_beauty">Schönheit</string>
     <string name="starter_read_later">Später lesen</string>
     <string name="starter_finance">Finanzen</string>
     <string name="starter_music">Musik</string>
     <string name="starter_books">Bücher</string>
     <string name="starter_food_spots">Restaurants</string>
-    <string name="starter_shopping">Shopping</string>
+    <string name="starter_shopping">Einkaufen</string>
     <string name="starter_work">Arbeit</string>
     <string name="starter_ideas">Ideen</string>
     <string name="starter_watch">Zum Anschauen</string>
@@ -59,7 +59,7 @@
     <string name="starter_gifts">Geschenke</string>
     <string name="starter_places">Orte</string>
     <string name="starter_kids">Kinder</string>
-    <string name="theme_system">System</string>
+    <string name="theme_system">Systemstandard</string>
     <string name="theme_light">Hell</string>
     <string name="theme_dark">Dunkel</string>
     <string name="widget_all_caught_up">Alles erledigt</string>

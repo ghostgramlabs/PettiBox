@@ -25,8 +25,8 @@
         <item quantity="one">మళ్లీ చదువుతోంది: ఇప్పటివరకు %d పేజీ. కింద ఉన్న టెక్స్ట్ మునుపటిది.</item>
         <item quantity="other">మళ్లీ చదువుతోంది: ఇప్పటివరకు %d పేజీలు. కింద ఉన్న టెక్స్ట్ మునుపటిది.</item>
     </plurals>
-    <string name="detail_ocr_failed_again_pdf">ఈ PDF చివరి చదువు విఫలమైంది. కింద ఉన్న టెక్స్ట్ మునుపటిది.</string>
-    <string name="detail_ocr_failed_again_image">ఈ ఫోటో చివరి చదువు విఫలమైంది. కింద ఉన్న టెక్స్ట్ మునుపటిది.</string>
+    <string name="detail_ocr_failed_again_pdf">ఈ PDFను చివరిసారి చదవడం విఫలమైంది. కింద ఉన్న టెక్స్ట్ మునుపటిది.</string>
+    <string name="detail_ocr_failed_again_image">ఈ ఫోటోను చివరిసారి చదవడం విఫలమైంది. కింద ఉన్న టెక్స్ట్ మునుపటిది.</string>
     <string name="detail_ocr_unreadable_now">ఈ ఫైల్ ఇప్పుడు తెరవలేకపోయాం. కింద ఉన్న టెక్స్ట్ మునుపటిది.</string>
     <string name="detail_ocr_pending">చదవడానికి ఎదురుచూస్తోంది. ఇది బ్యాక్‌గ్రౌండ్‌లో జరుగుతుంది, టెక్స్ట్ ఇక్కడ కనిపిస్తుంది.</string>
     <plurals name="detail_ocr_reading">
@@ -64,7 +64,7 @@
     <string name="detail_back_shelf">షెల్ఫ్‌కు తిరిగి వచ్చింది</string>
     <string name="detail_share">షేర్ చేయండి</string>
     <string name="detail_couldnt_share_save">ఈ ఐటెమ్‌ను షేర్ చేయలేకపోయాం</string>
-    <string name="detail_couldnt_share_item">ఈ ఫైల్‌ను షేర్ చేయలేకపోయాం</string>
+    <string name="detail_couldnt_share_item">ఈ ఐటెమ్‌ను షేర్ చేయలేకపోయాం</string>
     <string name="detail_no_app_phone_can_open">ఈ ఫోన్‌లో ఈ ఫైల్‌ను తెరవగల యాప్ ఏదీ లేదు</string>
     <string name="detail_open_link">లింక్ తెరవండి</string>
     <string name="detail_already_chosen_another_device_nothing">మరో పరికరంలో ఇప్పటికే ఎంచుకున్నారు. ఇక్కడ ఎంచుకోవాల్సింది ఏమీ లేదు.</string>

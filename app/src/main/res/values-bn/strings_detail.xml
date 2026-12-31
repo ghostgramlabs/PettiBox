@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="detail_delete_body">এটি ৩০ দিনের জন্য সম্প্রতি মোছা (ব্রাউজ-এ)-তে যায়, তাই এখনও ফেরত আনতে পারবেন।</string>
-    <string name="detail_delete_body_archive_hint">এটি ৩০ দিনের জন্য সম্প্রতি মোছা (ব্রাউজ-এ)-তে যায়, তাই এখনও ফেরত আনতে পারবেন। সরিয়ে রাখতে চান কিন্তু রেখেও দিতে চান? “বরং আর্কাইভ করুন”-এ ট্যাপ করুন।</string>
+    <string name="detail_delete_body">এটি ৩০ দিনের জন্য ব্রাউজের ‘সম্প্রতি মোছা’-তে যায়, তাই এখনও ফেরত আনতে পারবেন।</string>
+    <string name="detail_delete_body_archive_hint">এটি ৩০ দিনের জন্য ব্রাউজের ‘সম্প্রতি মোছা’-তে যায়, তাই এখনও ফেরত আনতে পারবেন। সরিয়ে রাখতে চান কিন্তু রেখেও দিতে চান? “বরং আর্কাইভ করুন”-এ ট্যাপ করুন।</string>
     <string name="detail_subtitle">%1$s %2$s · %3$s সেভ করা হয়েছে</string>
     <plurals name="detail_gallery_hint">
         <item quantity="one">%dটি আইটেম · সোয়াইপ করে দেখুন, একটি শেয়ার করুন</item>
@@ -25,8 +25,8 @@
         <item quantity="one">আবার পড়া হচ্ছে: এখন পর্যন্ত %dটি পেজ। নিচের লেখাটি আগের।</item>
         <item quantity="other">আবার পড়া হচ্ছে: এখন পর্যন্ত %dটি পেজ। নিচের লেখাটি আগের।</item>
     </plurals>
-    <string name="detail_ocr_failed_again_pdf">এই PDF-এর শেষ পড়াটি ব্যর্থ হয়েছে। নিচের লেখাটি আগের।</string>
-    <string name="detail_ocr_failed_again_image">এই ছবির শেষ পড়াটি ব্যর্থ হয়েছে। নিচের লেখাটি আগের।</string>
+    <string name="detail_ocr_failed_again_pdf">এই PDF-টি শেষবার পড়া যায়নি। নিচের লেখাটি আগের।</string>
+    <string name="detail_ocr_failed_again_image">এই ছবিটি শেষবার পড়া যায়নি। নিচের লেখাটি আগের।</string>
     <string name="detail_ocr_unreadable_now">এই ফাইলটি এখন খোলা যায়নি। নিচের লেখাটি আগের।</string>
     <string name="detail_ocr_pending">পড়ার অপেক্ষায়। এটি ব্যাকগ্রাউন্ডে হয়, আর লেখা এখানে দেখা যাবে।</string>
     <plurals name="detail_ocr_reading">
@@ -100,8 +100,8 @@
     <string name="detail_open_another_app">অন্য অ্যাপে খুলুন</string>
     <string name="detail_share_item">এই আইটেমটি শেয়ার করুন</string>
     <string name="detail_delete_item">এই আইটেমটি মুছুন</string>
-    <string name="detail_previous">আগের</string>
-    <string name="detail_next">পরের</string>
+    <string name="detail_previous">পূর্ববর্তী</string>
+    <string name="detail_next">পরবর্তী</string>
     <string name="detail_open">%1$s খুলুন</string>
     <string name="detail_open_browser">%1$s ব্রাউজারে খুলুন</string>
     <string name="detail_open_2">এটি দিয়ে খুলুন</string>
@@ -120,7 +120,7 @@
     <string name="detail_tags">ট্যাগ</string>
     <string name="detail_add_tag">ট্যাগ যোগ করুন</string>
     <string name="detail_note">আপনার নোট</string>
-    <string name="detail_add_thought_reminder_why_saved">একটি ভাবনা, রিমাইন্ডার, বা কেন সেভ করলেন লিখুন...</string>
+    <string name="detail_add_thought_reminder_why_saved">কোনো ভাবনা, রিমাইন্ডার বা কেন সেভ করলেন লিখুন...</string>
     <string name="detail_both_versions_were_kept_pick">দুটি ভার্সনই রাখা হয়েছে। সব জায়গায় কোনটি ব্যবহার হবে বেছে নিন।</string>
     <string name="detail_shown_now">এখন দেখানো হচ্ছে</string>
     <string name="detail_keep">রাখুন</string>
@@ -133,7 +133,7 @@
     <string name="article_no_offline_copy">কোনো অফলাইন কপি নেই</string>
     <string name="article_couldnt_save_page">এই পেজটি সেভ করা যায়নি</string>
     <string name="article_read_later_even_offline">পরে পড়ুন, অফলাইনেও</string>
-    <string name="article_keep_copy_article_phone">এই লেখার একটি কপি ফোনে রাখুন</string>
+    <string name="article_keep_copy_article_phone">এই আর্টিকেলের একটি কপি ফোনে রাখুন</string>
     <string name="article_keep_offline">অফলাইনে রাখুন</string>
     <string name="article_offline_copy">অফলাইন কপি</string>
     <string name="article_smaller_text">ছোট লেখা</string>

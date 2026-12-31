@@ -23,8 +23,8 @@
     <string name="save_want_start_one">సృష్టించాలా?</string>
     <string name="save_create">“%1$s” సృష్టించండి</string>
     <string name="save_new">కొత్తది</string>
-    <string name="save_remove_favorites">ఇష్టమైనవి నుండి తీసేయండి</string>
-    <string name="save_add_favorites">ఇష్టమైనవిలో జోడించండి</string>
+    <string name="save_remove_favorites">ఇష్టమైనవాటి నుండి తీసేయండి</string>
+    <string name="save_add_favorites">ఇష్టమైనవాటిలో జోడించండి</string>
     <string name="save_write_note_save">సేవ్ చేయడానికి నోట్ రాయండి</string>
     <string name="save_save_3">%1$sలో సేవ్ చేయండి</string>
     <string name="save_save_without_collection">కలెక్షన్ లేకుండా సేవ్ చేయండి</string>

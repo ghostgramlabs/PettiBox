@@ -88,9 +88,9 @@
     <string name="detail_back_pettibox">Zurück zu PettiBox</string>
     <string name="detail_unpin">Lösen</string>
     <string name="detail_pin">Anheften</string>
-    <string name="detail_loved">Geliebt</string>
-    <string name="detail_love">Lieben</string>
-    <string name="detail_reminder_set">Erinnerung gestellt</string>
+    <string name="detail_loved">Favorit</string>
+    <string name="detail_love">Favorisieren</string>
+    <string name="detail_reminder_set">Erinnerung festgelegt</string>
     <string name="detail_remind">Erinnern</string>
     <string name="detail_unarchive">Zurückholen</string>
     <string name="detail_archive">Archivieren</string>

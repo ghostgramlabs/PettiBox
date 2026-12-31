@@ -56,7 +56,7 @@
     <string name="browse_edit_collection">কালেকশন এডিট করুন</string>
     <string name="browse_delete_collection">কালেকশন মুছুন</string>
     <string name="browse_theyre_removed_good_including_their">এগুলো ফাইলসহ চিরতরে মুছে যাবে। এটি আর ফেরানো যাবে না।</string>
-    <string name="browse_they_move_recently_deleted_browse">এগুলো ৩০ দিনের জন্য সম্প্রতি মোছা (ব্রাউজ-এ)-তে যায়, তাই এখনও ফেরত আনতে পারবেন।</string>
+    <string name="browse_they_move_recently_deleted_browse">এগুলো ৩০ দিনের জন্য ব্রাউজের ‘সম্প্রতি মোছা’-তে যায়, তাই এখনও ফেরত আনতে পারবেন।</string>
     <string name="browse_no_favorites_yet">এখনও পছন্দের কিছু নেই</string>
     <string name="browse_tap_heart_save_long_press">কোনো আইটেমে হার্ট ট্যাপ করুন (কার্ডে চেপে ধরুন → ❤️), সেটি এখানে থাকবে।</string>
     <string name="browse_nothing_archived">কিছুই আর্কাইভ করা হয়নি</string>
@@ -82,8 +82,8 @@
     <string name="browse_archive_title">আর্কাইভ</string>
     <string name="browse_empty_action">খালি করুন</string>
     <string name="browse_not_sorted">গোছানো হয়নি</string>
-    <string name="browse_not_sorted_hint">কোনো কালেকশনে নেই এমন সেভ। সরাতে একটি সাজেশনে ট্যাপ করুন।</string>
-    <string name="browse_not_sorted_empty">কোনো কালেকশনে নেই এমন সেভ এখানে থাকে।</string>
+    <string name="browse_not_sorted_hint">কোনো কালেকশনে নেই এমন আইটেম। গুছিয়ে রাখতে একটি সাজেশনে ট্যাপ করুন।</string>
+    <string name="browse_not_sorted_empty">কোনো কালেকশনে নেই এমন আইটেম এখানে থাকে।</string>
     <string name="browse_move">সরান</string>
     <string name="browse_moved_to">%1$s-এ সরানো হয়েছে</string>
 </resources>

@@ -37,7 +37,7 @@
         <item quantity="zero">%d وسم</item>
         <item quantity="one">وسم واحد</item>
         <item quantity="two">وسمان</item>
-        <item quantity="few">%d أوسام</item>
+        <item quantity="few">%d وسوم</item>
         <item quantity="many">%d وسمًا</item>
         <item quantity="other">%d وسم</item>
     </plurals>

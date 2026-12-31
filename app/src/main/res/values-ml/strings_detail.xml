@@ -25,8 +25,8 @@
         <item quantity="one">വീണ്ടും വായിക്കുന്നു: ഇതുവരെ %d പേജ്. താഴെയുള്ള ടെക്സ്റ്റ് മുമ്പത്തേതാണ്.</item>
         <item quantity="other">വീണ്ടും വായിക്കുന്നു: ഇതുവരെ %d പേജുകൾ. താഴെയുള്ള ടെക്സ്റ്റ് മുമ്പത്തേതാണ്.</item>
     </plurals>
-    <string name="detail_ocr_failed_again_pdf">ഈ PDF-ന്റെ അവസാന വായന പരാജയപ്പെട്ടു. താഴെയുള്ള ടെക്സ്റ്റ് മുമ്പത്തേതാണ്.</string>
-    <string name="detail_ocr_failed_again_image">ഈ ഫോട്ടോയുടെ അവസാന വായന പരാജയപ്പെട്ടു. താഴെയുള്ള ടെക്സ്റ്റ് മുമ്പത്തേതാണ്.</string>
+    <string name="detail_ocr_failed_again_pdf">ഈ PDF അവസാനമായി വായിക്കാൻ കഴിഞ്ഞില്ല. താഴെയുള്ള ടെക്സ്റ്റ് മുമ്പത്തേതാണ്.</string>
+    <string name="detail_ocr_failed_again_image">ഈ ഫോട്ടോ അവസാനമായി വായിക്കാൻ കഴിഞ്ഞില്ല. താഴെയുള്ള ടെക്സ്റ്റ് മുമ്പത്തേതാണ്.</string>
     <string name="detail_ocr_unreadable_now">ഈ ഫയൽ ഇപ്പോൾ തുറക്കാനായില്ല. താഴെയുള്ള ടെക്സ്റ്റ് മുമ്പത്തേതാണ്.</string>
     <string name="detail_ocr_pending">വായിക്കാൻ കാത്തിരിക്കുന്നു. ഇത് പശ്ചാത്തലത്തിൽ നടക്കും, ടെക്സ്റ്റ് ഇവിടെ കാണാം.</string>
     <plurals name="detail_ocr_reading">
@@ -51,7 +51,7 @@
     <string name="detail_undo">പഴയപടിയാക്കുക</string>
     <string name="detail_delete_save">ഈ ഇനം ഇല്ലാതാക്കണോ?</string>
     <string name="detail_moved_recently_deleted">അടുത്തിടെ ഇല്ലാതാക്കിയവയിലേക്ക് നീക്കി</string>
-    <string name="detail_tucked_away_archive">ആർക്കൈവിൽ വച്ചു</string>
+    <string name="detail_tucked_away_archive">ആർക്കൈവിൽ സൂക്ഷിച്ചു</string>
     <string name="detail_archive_instead">പകരം ആർക്കൈവ് ചെയ്യുക</string>
     <string name="detail_reminder_cleared">റിമൈൻഡർ മായ്ച്ചു</string>
     <string name="detail_remove_item">ഈ ഇനം നീക്കം ചെയ്യണോ?</string>

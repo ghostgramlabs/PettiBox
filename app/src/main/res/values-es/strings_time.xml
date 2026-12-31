@@ -26,7 +26,7 @@
     <string name="reminder_today_at">Hoy %1$s</string>
     <string name="reminder_tomorrow_at">Mañana %1$s</string>
     <string name="reminder_day_at">%1$s %2$s</string>
-    <string name="reminder_currently_set_for">Ahora para el %1$s</string>
+    <string name="reminder_currently_set_for">Programado para: %1$s</string>
     <string name="reminder_nudge_at">Te avisaremos: %1$s</string>
     <string name="reminder_remind_at">Te lo recordaremos: %1$s</string>
     <string name="reminder_remind_me">Recuérdamelo</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="search_sort_relevant">İlgili</string>
+    <string name="search_sort_relevant">En ilgili</string>
     <string name="search_sort_newest">En yeni</string>
     <string name="search_sort_oldest">En eski</string>
     <string name="search_sort_updated">Son düzenlenen</string>

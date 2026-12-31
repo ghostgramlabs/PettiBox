@@ -151,7 +151,7 @@
     <string name="settings_keeping_saves">Conservando tus guardados</string>
     <string name="settings_applying_changes">Aplicando los cambios</string>
     <string name="settings_text_recognition">Reconocimiento de texto</string>
-    <string name="settings_auto_scan_images_pdfs_search">Escanear imágenes y PDF para buscarlos</string>
+    <string name="settings_auto_scan_images_pdfs_search">Escanear automáticamente imágenes y PDF para la búsqueda</string>
     <string name="settings_applies_new_saves_only">Solo se aplica a los guardados nuevos.</string>
     <string name="settings_auto_scan_new_saves">Escaneo automático activado para guardados nuevos</string>
     <string name="settings_auto_scan_off_new_saves">Escaneo automático desactivado para guardados nuevos</string>
@@ -417,7 +417,7 @@
     <string name="settings_open_with_some">PettiBox abre estos con la app que elegiste. Olvida una para que te vuelva a preguntar.</string>
     <string name="settings_open_with_files_of_type">Archivos %1$s</string>
     <string name="settings_open_with_forget">Olvidar</string>
-    <string name="sync_chrome_title">PettiBox para Chrome &amp; Firefox</string>
+    <string name="sync_chrome_title">PettiBox para Chrome y Firefox</string>
     <string name="sync_chrome_body">Guarda páginas desde Chrome, Edge, Brave o Firefox en tu computadora en esta misma biblioteca. Envíate el enlace, ábrelo en la computadora e inicia sesión con la misma cuenta de Google.</string>
     <string name="sync_chrome_get">Enviar enlace</string>
 </resources>

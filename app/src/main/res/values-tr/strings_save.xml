@@ -34,7 +34,7 @@
     <string name="save_add_tags">Etiket ekle</string>
     <string name="save_add_note_2">Bir not ekle</string>
     <string name="save_tags_comma_separated">Etiketler, virgülle ayrılmış</string>
-    <string name="save_tucked_away">Kaldırıldı!</string>
+    <string name="save_tucked_away">Saklandı!</string>
     <string name="save_find_home_screen_anytime">İstediğin zaman ana ekranda bul.</string>
     <string name="save_append_save">Bir kayda ekle</string>
     <string name="save_already_saved">Bunu zaten kaydettin</string>

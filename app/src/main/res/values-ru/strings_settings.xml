@@ -163,7 +163,7 @@
     <string name="settings_keeping_saves">Оставляем ваши записи</string>
     <string name="settings_applying_changes">Применяем изменения</string>
     <string name="settings_text_recognition">Распознавание текста</string>
-    <string name="settings_auto_scan_images_pdfs_search">Сканировать изображения и PDF для поиска</string>
+    <string name="settings_auto_scan_images_pdfs_search">Автоматически сканировать изображения и PDF для поиска</string>
     <string name="settings_applies_new_saves_only">Только для новых записей.</string>
     <string name="settings_auto_scan_new_saves">Автосканирование новых записей включено</string>
     <string name="settings_auto_scan_off_new_saves">Автосканирование новых записей выключено</string>
@@ -430,7 +430,7 @@
     <string name="settings_open_with_some">PettiBox открывает их в выбранном вами приложении. Удалите выбор, чтобы вас спросили снова.</string>
     <string name="settings_open_with_files_of_type">Файлы %1$s</string>
     <string name="settings_open_with_forget">Забыть</string>
-    <string name="sync_chrome_title">PettiBox для Chrome &amp; Firefox</string>
+    <string name="sync_chrome_title">PettiBox для Chrome и Firefox</string>
     <string name="sync_chrome_body">Сохраняйте страницы из Chrome, Edge, Brave или Firefox на компьютере в эту же библиотеку. Отправьте себе ссылку, откройте её на компьютере и войдите в тот же аккаунт Google.</string>
     <string name="sync_chrome_get">Отправить ссылку</string>
 </resources>

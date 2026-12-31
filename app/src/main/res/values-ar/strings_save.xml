@@ -22,7 +22,7 @@
         <item quantity="other">ملفات PDF: %d</item>
     </plurals>
     <string name="save_discard_what_typed">تجاهل ما كتبته؟</string>
-    <string name="save_note_tags_havent_been_saved">لم تُحفظ ملاحظتك وأوسامك بعد.</string>
+    <string name="save_note_tags_havent_been_saved">لم تُحفظ ملاحظتك ووسومك بعد.</string>
     <string name="save_discard">تجاهل</string>
     <string name="save_keep_editing">متابعة التعديل</string>
     <string name="save_save">حفظ هذا؟</string>
@@ -39,9 +39,9 @@
     <string name="save_selected">المحدد: %1$s</string>
     <string name="save_add_which_save">الإضافة إلى أي عنصر؟</string>
     <string name="save_add_note">إضافة ملاحظة</string>
-    <string name="save_add_tags">إضافة أوسام</string>
+    <string name="save_add_tags">إضافة وسوم</string>
     <string name="save_add_note_2">أضف ملاحظة</string>
-    <string name="save_tags_comma_separated">أوسام، مفصولة بفواصل</string>
+    <string name="save_tags_comma_separated">وسوم، مفصولة بفواصل</string>
     <string name="save_tucked_away">تم الحفظ!</string>
     <string name="save_find_home_screen_anytime">تجده في الشاشة الرئيسية متى شئت.</string>
     <string name="save_append_save">الإضافة إلى عنصر</string>

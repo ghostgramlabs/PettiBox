@@ -24,8 +24,8 @@
     <string name="search_pdfs">PDF-കൾ</string>
     <string name="search_upcoming_reminders">വരാനിരിക്കുന്ന റിമൈൻഡറുകൾ</string>
     <string name="search_notes">കുറിപ്പുകൾ</string>
-    <string name="search_nothing_matched">ഒന്നും പൊരുത്തപ്പെട്ടില്ല</string>
-    <string name="search_some_saved_images_pdfs_still">സേവ് ചെയ്ത ചില ഫോട്ടോകളും PDF-കളും ഇപ്പോഴും വായിക്കുന്നു, അതിനാൽ ഉടൻ പൊരുത്തപ്പെട്ടേക്കാം. അതുവരെ ചെറിയ വാക്ക് ശ്രമിക്കൂ അല്ലെങ്കിൽ ഒരു ഫിൽട്ടർ നീക്കൂ.</string>
+    <string name="search_nothing_matched">ഒന്നും കണ്ടെത്തിയില്ല</string>
+    <string name="search_some_saved_images_pdfs_still">സേവ് ചെയ്ത ചില ഫോട്ടോകളും PDF-കളും ഇപ്പോഴും വായിച്ചുകൊണ്ടിരിക്കുകയാണ്, അതിനാൽ ഉടൻ തിരയലിൽ വന്നേക്കാം. അതുവരെ ചെറിയ വാക്ക് ശ്രമിക്കൂ അല്ലെങ്കിൽ ഒരു ഫിൽട്ടർ നീക്കൂ.</string>
     <string name="search_try_shorter_word_remove_filter">ചെറിയ വാക്ക് ശ്രമിക്കൂ, ഒരു ഫിൽട്ടർ നീക്കൂ, അല്ലെങ്കിൽ മറ്റൊരു ഉറവിടത്തിൽ തിരയൂ. മറ്റ് ഭാഷകളിലെ ടെക്സ്റ്റിന്, ക്രമീകരണം › ടെക്സ്റ്റ് തിരിച്ചറിയൽ എന്നതിൽ അത് ഓണാക്കൂ.</string>
     <string name="search_clear_filters">ഫിൽട്ടറുകൾ മായ്ക്കുക</string>
     <string name="search_clear_search">തിരയൽ മായ്ക്കുക</string>

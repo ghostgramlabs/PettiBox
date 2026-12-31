@@ -3,7 +3,7 @@
     <string name="search_sort_relevant">सबसे मिलते-जुलते</string>
     <string name="search_sort_newest">सबसे नए</string>
     <string name="search_sort_oldest">सबसे पुराने</string>
-    <string name="search_sort_updated">हाल में बदले गए</string>
+    <string name="search_sort_updated">हाल में एडिट किए गए</string>
     <string name="search_sort_reminder">रिमाइंडर का समय</string>
     <plurals name="search_n_found">
         <item quantity="one">%d मिला</item>

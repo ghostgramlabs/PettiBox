@@ -179,7 +179,7 @@
     <string name="settings_sync_off_phones_copy_was">المزامنة متوقفة، وأُزيلت نسخة هذا الهاتف من Google Drive</string>
     <string name="settings_sync_off_device">المزامنة متوقفة على هذا الجهاز</string>
     <string name="settings_synced_data_deleted_google_drive">حُذفت البيانات المتزامنة من Google Drive. المزامنة متوقفة على كل أجهزتك.</string>
-    <string name="settings_couldnt_finish_deleting_google_drive">تعذّر إكمال الحذف من Google Drive. ربما حُذف بعض البيانات المتزامنة بالفعل؛ حاول مرة أخرى للإكمال. مكتبتك على هذا الهاتف لم تُمسّ.</string>
+    <string name="settings_couldnt_finish_deleting_google_drive">تعذّر إكمال الحذف من Google Drive. ربما حُذفت بعض البيانات المتزامنة بالفعل؛ حاول مرة أخرى للإكمال. مكتبتك على هذا الهاتف لم تُمسّ.</string>
     <string name="settings_syncing">جارٍ المزامنة…</string>
     <string name="settings_sending_photos_files_any_connection">جارٍ إرسال الصور والملفات عبر أي اتصال</string>
     <string name="settings_removed">تمت الإزالة</string>
@@ -246,10 +246,10 @@
     <string name="settings_press_hold_any_save_pin">اضغط مطولاً على أي عنصر لتثبيته أو إضافته إلى المفضلة أو أرشفته أو ضبط تذكير أو نقله أو نسخ رابط أو حذفه.</string>
     <string name="settings_love_see_all_favorites">أعجبني — شاهد كل المفضلة</string>
     <string name="settings_tap_heart_save_long_press">انقر على القلب في أي عنصر (أو اضغط مطولاً ← ❤️). افتح تصفّح ← المفضلة لترى كل ما وضعت عليه قلبًا في مكان واحد.</string>
-    <string name="settings_tags_cut_across_collections">الأوسام تتجاوز المجموعات</string>
-    <string name="settings_save_lives_one_collection_but">يعيش العنصر في مجموعة واحدة، لكنه قد يحمل أوسامًا كثيرة. أضف الأوسام من لوحة الحفظ أو شاشة التفاصيل. افتح تصفّح ← الأوسام لترى كل وسم مع عدد عناصره.</string>
+    <string name="settings_tags_cut_across_collections">الوسوم تتجاوز المجموعات</string>
+    <string name="settings_save_lives_one_collection_but">يعيش العنصر في مجموعة واحدة، لكنه قد يحمل وسومًا كثيرة. أضف الوسوم من لوحة الحفظ أو شاشة التفاصيل. افتح تصفّح ← الوسوم لترى كل وسم مع عدد عناصره.</string>
     <string name="settings_edit_anytime_saves_itself">عدّل متى شئت — يُحفظ تلقائيًا</string>
-    <string name="settings_open_any_save_change_its">افتح أي عنصر لتغيير عنوانه أو ملاحظته أو أوسامه. تُحفظ التعديلات تلقائيًا عند النقر خارجها أو مغادرة الشاشة، ويظهر «تراجع» سريع إن غيّرت رأيك.</string>
+    <string name="settings_open_any_save_change_its">افتح أي عنصر لتغيير عنوانه أو ملاحظته أو وسومه. تُحفظ التعديلات تلقائيًا عند النقر خارجها أو مغادرة الشاشة، ويظهر «تراجع» سريع إن غيّرت رأيك.</string>
     <string name="settings_unread_read_later_list">غير المقروءة: قائمتك للقراءة لاحقًا</string>
     <string name="settings_anything_save_stays_browse_unread">كل ما تحفظه يبقى في تصفّح ← غير المقروءة حتى تفتحه، الأحدث أولاً. مرة في الأسبوع (صباح السبت) يمكن لـ PettiBox أن يذكّرك بأحدها — أوقف ذلك من التذكيرات أعلاه.</string>
     <string name="settings_widget_app_icon_shortcuts">الأداة واختصارات رمز التطبيق</string>
@@ -288,7 +288,7 @@
     <string name="settings_restore_backup_2">الاستعادة من نسخة احتياطية</string>
     <string name="settings_new_phone_need_recover_tap">هاتف جديد أو تحتاج إلى استرجاع؟ انقر على «استعادة نسخة احتياطية» في قسم النسخ الاحتياطي واختر Google Drive أو إحدى النسخ التلقائية على هذا الهاتف أو ملف نسخة احتياطية. تُتخطّى العناصر الموجودة لديك، فلا يتكرر شيء.</string>
     <string name="settings_bring_bookmarks_other_apps">انقل الإشارات المرجعية من تطبيقات أخرى</string>
-    <string name="settings_coming_chrome_firefox_raindrop_io">قادم من Chrome أو Firefox أو Raindrop.io أو Pocket؟ صدّر إشاراتك المرجعية هناك (HTML أو CSV)، ثم استخدم «استيراد ملف الإشارات المرجعية» أدناه. تنتقل المجلدات والأوسام معها.</string>
+    <string name="settings_coming_chrome_firefox_raindrop_io">قادم من Chrome أو Firefox أو Raindrop.io أو Pocket؟ صدّر إشاراتك المرجعية هناك (HTML أو CSV)، ثم استخدم «استيراد ملف الإشارات المرجعية» أدناه. تنتقل المجلدات والوسوم معها.</string>
     <string name="settings_back_up_google_drive">النسخ الاحتياطي إلى Google Drive</string>
     <string name="settings_connect_google_drive_backup_section">اربط Google Drive في قسم النسخ الاحتياطي، وستُرفع كل نسخة أمان ليلية أيضًا إلى مجلد «PettiBox › Backups» في Drive الخاص بك. لا يرى PettiBox إلا الملفات التي أنشأها — لا بقية Drive أبدًا. ربطت حسابًا خاطئًا؟ انقر على «تبديل الحساب» أسفل Google Drive لاختيار حساب آخر.</string>
     <string name="settings_privacy">الخصوصية</string>
@@ -344,7 +344,7 @@
     <string name="settings_couldnt_export_backup">تعذّر تصدير النسخة الاحتياطية</string>
     <string name="settings_export_share_backup_file">تصدير ملف نسخة احتياطية ومشاركته</string>
     <string name="settings_move_between_apps">الانتقال بين التطبيقات</string>
-    <string name="settings_coming_chrome_firefox_raindrop_io_2">قادم من Chrome أو Firefox أو Raindrop.io أو Pocket أو تطبيق إشارات مرجعية آخر؟ صدّر إشاراتك هناك كملف HTML أو CSV، ثم أحضر الملف إلى هنا. تصبح المجلدات مجموعات، وتأتي الأوسام معها، وتُتخطّى الروابط الموجودة لديك. تريد الاتجاه المعاكس؟ صدّر روابطك كملف CSV يقرؤه أي تطبيق.</string>
+    <string name="settings_coming_chrome_firefox_raindrop_io_2">قادم من Chrome أو Firefox أو Raindrop.io أو Pocket أو تطبيق إشارات مرجعية آخر؟ صدّر إشاراتك هناك كملف HTML أو CSV، ثم أحضر الملف إلى هنا. تصبح المجلدات مجموعات، وتأتي الوسوم معها، وتُتخطّى الروابط الموجودة لديك. تريد الاتجاه المعاكس؟ صدّر روابطك كملف CSV يقرؤه أي تطبيق.</string>
     <string name="settings_no_file_picker_available_device_2">لا تتوفر أداة اختيار الملفات على هذا الجهاز.</string>
     <string name="settings_import_bookmarks_file">استيراد ملف الإشارات المرجعية</string>
     <string name="settings_preparing_csv">جارٍ تجهيز CSV</string>
@@ -372,7 +372,7 @@
     <string name="settings_save">احفظ</string>
     <string name="settings_tap_share_any_app_choose">انقر على «مشاركة» في أي تطبيق واختر PettiBox، أو استخدم + في الرئيسية.</string>
     <string name="settings_organize">نظّم</string>
-    <string name="settings_pick_collection_add_notes_tags">اختر مجموعة. أضف ملاحظات أو أوسامًا أو تذكيرات فقط حين تفيد.</string>
+    <string name="settings_pick_collection_add_notes_tags">اختر مجموعة. أضف ملاحظات أو وسومًا أو تذكيرات فقط حين تفيد.</string>
     <string name="settings_find">اعثر</string>
     <string name="settings_search_words_source_type_tag">ابحث بالكلمات أو المصدر أو النوع أو الوسم أو المجموعة أو التذكير أو النص داخل الصور/ملفات PDF.</string>
     <string name="settings_protect">احمِ</string>
@@ -456,7 +456,7 @@
     <string name="settings_open_with_some">يفتح PettiBox هذه في التطبيق الذي اخترته. احذف اختيارًا ليُطرح عليك السؤال مجددًا.</string>
     <string name="settings_open_with_files_of_type">ملفات %1$s</string>
     <string name="settings_open_with_forget">نسيان</string>
-    <string name="sync_chrome_title">PettiBox لمتصفح Chrome &amp; Firefox</string>
+    <string name="sync_chrome_title">PettiBox لـ Chrome وFirefox</string>
     <string name="sync_chrome_body">احفظ الصفحات من Chrome أو Edge أو Brave أو Firefox على حاسوبك في المكتبة نفسها. أرسل الرابط لنفسك وافتحه على الحاسوب، ثم سجّل الدخول بحساب Google نفسه.</string>
     <string name="sync_chrome_get">إرسال الرابط</string>
 </resources>

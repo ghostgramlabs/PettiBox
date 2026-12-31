@@ -59,7 +59,7 @@
     <plurals name="widget_unread">
         <item quantity="other">%d chưa đọc</item>
     </plurals>
-    <string name="article_ready_subtitle">%1$s · bản sao lưu ngày %2$s</string>
+    <string name="article_ready_subtitle">%1$s · đã lưu bản sao %2$s</string>
     <plurals name="article_min_read">
         <item quantity="other">%d phút đọc</item>
     </plurals>

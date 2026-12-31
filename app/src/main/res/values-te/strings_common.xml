@@ -26,8 +26,8 @@
         <item quantity="other">%d కలెక్షన్‌లు</item>
     </plurals>
     <string name="source_web">వెబ్</string>
-    <string name="source_maps">Maps</string>
-    <string name="source_files">Files</string>
+    <string name="source_maps">మ్యాప్స్</string>
+    <string name="source_files">ఫైల్‌లు</string>
     <string name="source_clipboard">క్లిప్‌బోర్డ్</string>
     <string name="source_other">ఇతర</string>
     <plurals name="count_items">

@@ -388,10 +388,10 @@
     <string name="settings_privacy_policy_link">プライバシーポリシー</string>
     <string name="settings_terms_of_use_link">利用規約</string>
     <string name="settings_open_with_none">リンクやファイルを複数のアプリで開ける場合（Reddit のリンクと Reddit アプリなど）、PettiBox がどのアプリで開くかを一度だけ尋ねて記憶します。選び直すには「元のページを開く」を長押しします。</string>
-    <string name="settings_open_with_some">PettiBox はこれらを選んだアプリで開きます。削除すると次回また尋ねます。</string>
+    <string name="settings_open_with_some">PettiBox はこれらを選んだアプリで開きます。解除すると次回また尋ねます。</string>
     <string name="settings_open_with_files_of_type">%1$s ファイル</string>
-    <string name="settings_open_with_forget">削除</string>
-    <string name="sync_chrome_title">PettiBox for Chrome &amp; Firefox</string>
+    <string name="settings_open_with_forget">解除</string>
+    <string name="sync_chrome_title">Chrome &amp; Firefox 版 PettiBox</string>
     <string name="sync_chrome_body">パソコンの Chrome、Edge、Brave、Firefox からページを、このライブラリに保存できます。リンクを自分に送ってパソコンで開き、同じ Google アカウントでログインしてください。</string>
     <string name="sync_chrome_get">リンクを送る</string>
 </resources>

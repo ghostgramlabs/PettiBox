@@ -162,7 +162,7 @@
     <string name="settings_remove_all">Tümünü kaldır</string>
     <string name="settings_reminders">Hatırlatıcılar</string>
     <string name="settings_default_reminder_times">Varsayılan hatırlatma saatleri</string>
-    <string name="settings_when_tap_quick_reminder_time">Hızlı bir hatırlatıcıya dokunduğunda, gelir saati budur. “Özel” ile her zaman tam bir tarih ve saat seçebilirsin.</string>
+    <string name="settings_when_tap_quick_reminder_time">Hızlı bir hatırlatıcıya dokunduğunda, ayarlanacağı saat budur. “Özel” ile her zaman tam bir tarih ve saat seçebilirsin.</string>
     <string name="settings_morning_time">Sabah saati</string>
     <string name="settings_used_tomorrow_weekend_next_week">Yarın, Bu hafta sonu ve Gelecek hafta için kullanılır</string>
     <string name="settings_evening_time">Akşam saati</string>
@@ -404,7 +404,7 @@
     <string name="settings_open_with_some">PettiBox bunları seçtiğin uygulamada açar. Yeniden sorulması için birini unut.</string>
     <string name="settings_open_with_files_of_type">%1$s dosyaları</string>
     <string name="settings_open_with_forget">Unut</string>
-    <string name="sync_chrome_title">Chrome &amp; Firefox için PettiBox</string>
+    <string name="sync_chrome_title">Chrome ve Firefox için PettiBox</string>
     <string name="sync_chrome_body">Bilgisayarındaki Chrome, Edge, Brave veya Firefox\'tan sayfaları bu aynı kitaplığa kaydet. Bağlantıyı kendine gönder, bilgisayarda aç ve aynı Google hesabıyla oturum aç.</string>
     <string name="sync_chrome_get">Bağlantı gönder</string>
 </resources>

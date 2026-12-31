@@ -26,8 +26,8 @@
         <item quantity="other">%d कलेक्शन</item>
     </plurals>
     <string name="source_web">वेब</string>
-    <string name="source_maps">Maps</string>
-    <string name="source_files">Files</string>
+    <string name="source_maps">मैप्स</string>
+    <string name="source_files">फ़ाइलें</string>
     <string name="source_clipboard">क्लिपबोर्ड</string>
     <string name="source_other">अन्य</string>
     <plurals name="count_items">
@@ -64,8 +64,8 @@
     <string name="theme_dark">डार्क</string>
     <string name="widget_all_caught_up">सब देख लिया</string>
     <plurals name="widget_unread">
-        <item quantity="one">%d अनपढ़ा</item>
-        <item quantity="other">%d अनपढ़े</item>
+        <item quantity="one">%d बिना पढ़ा</item>
+        <item quantity="other">%d बिना पढ़े</item>
     </plurals>
     <string name="article_ready_subtitle">%1$s · कॉपी %2$s को सेव हुई</string>
     <plurals name="article_min_read">
@@ -95,7 +95,7 @@
     <string name="help_share_pettibox">PettiBox शेयर करें</string>
     <string name="help_pettibox_question_problem">PettiBox %1$s — सवाल या समस्या</string>
     <string name="help_please_keep_part_helps_me">——— कृपया यह हिस्सा रहने दें, इससे आपकी मदद करने में आसानी होती है ———</string>
-    <string name="sync_edited_2_devices_needs_choice">2 डिवाइस पर बदला गया: आपको चुनना होगा</string>
+    <string name="sync_edited_2_devices_needs_choice">2 डिवाइस पर एडिट किया गया: आपको चुनना होगा</string>
     <string name="lock_unlock_locked_collections">लॉक किए गए कलेक्शन अनलॉक करें</string>
     <string name="lock_unlock_pettibox">PettiBox अनलॉक करें</string>
     <string name="lock_use_fingerprint_face_phone_pin">अपना फ़िंगरप्रिंट, चेहरा या फ़ोन पिन इस्तेमाल करें</string>
@@ -108,7 +108,7 @@
     <string name="nav_not_selected">नहीं चुना गया</string>
     <string name="widget_pettibox_locked">PettiBox लॉक है 🔒</string>
     <string name="widget_unlock_pettibox_see_saves_here">अपने आइटम यहाँ देखने के लिए PettiBox अनलॉक करें।</string>
-    <string name="widget_nothing_waiting">कुछ इंतज़ार में नहीं ✨</string>
+    <string name="widget_nothing_waiting">इंतज़ार में कुछ नहीं है ✨</string>
     <string name="widget_share_link_photo_pettibox_lands">PettiBox में कोई लिंक या फ़ोटो शेयर करें, खोलने तक वह यहीं रहेगा।</string>
     <string name="nav_home">होम</string>
     <string name="nav_search">खोजें</string>

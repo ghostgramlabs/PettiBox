@@ -42,8 +42,8 @@
     <string name="content_pdf">PDF</string>
     <string name="content_text">Teks</string>
     <string name="content_note">Catatan</string>
-    <string name="content_link">Link</string>
-    <string name="content_file">File</string>
+    <string name="content_link">Tautan</string>
+    <string name="content_file">Berkas</string>
     <string name="detail_item_removed">Item dihapus</string>
     <string name="detail_undo">Urungkan</string>
     <string name="detail_delete_save">Hapus simpanan ini?</string>
@@ -120,7 +120,7 @@
     <string name="detail_add_thought_reminder_why_saved">Tambahkan pikiran, pengingat, atau alasan kamu menyimpan ini...</string>
     <string name="detail_both_versions_were_kept_pick">Kedua versi disimpan. Pilih yang dipakai di semua perangkat.</string>
     <string name="detail_shown_now">Yang tampil sekarang</string>
-    <string name="detail_keep">Simpan</string>
+    <string name="detail_keep">Pertahankan</string>
     <string name="detail_other_version">Versi lain</string>
     <string name="detail_use">Pakai ini</string>
     <string name="detail_empty">(kosong)</string>
@@ -140,5 +140,5 @@
     <string name="pdf_pdf_cant_shown_here_may">PDF ini tidak bisa ditampilkan di sini. Mungkin dilindungi kata sandi atau rusak.</string>
     <string name="open_with_remember_site">Selalu buka link %1$s dengan aplikasi ini</string>
     <string name="open_with_remember_type">Selalu buka jenis file ini dengan aplikasi ini</string>
-    <string name="open_with_change_later">Anda bisa mengubahnya nanti di Setelan.</string>
+    <string name="open_with_change_later">Kamu bisa mengubahnya nanti di Setelan.</string>
 </resources>

@@ -180,6 +180,11 @@ class CategorySuggesterTest {
         assertEquals("u1", suggest("https://github.com/a/b", "a/b", categories = starters + own("u1", "Coding")))
     }
 
+    @Test fun `German starter names are known`() {
+        assertEquals(setOf("beauty"), TopicNames.of("Schönheit")?.topics)
+        assertEquals(setOf("shopping"), TopicNames.of("Einkaufen")?.topics)
+    }
+
     @Test fun `a name without a topic isn't given one`() {
         for (name in listOf("Stuff", "Mom", "日本", "Project X", "Misc")) assertNull(name, TopicNames.of(name))
     }

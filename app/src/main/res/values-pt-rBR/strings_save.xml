@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="save_quick_save_title">Item rápido</string>
+    <string name="save_quick_save_title">Salvamento rápido</string>
     <string name="save_saved_image">Imagem salva</string>
     <string name="save_saved_pdf">PDF salvo</string>
     <string name="save_saved_file">Arquivo salvo</string>

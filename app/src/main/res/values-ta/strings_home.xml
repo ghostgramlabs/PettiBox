@@ -31,7 +31,7 @@
     <string name="home_add_shelf">அலமாரியில் சேர்</string>
     <string name="home_loading_shelf">உங்கள் அலமாரியை ஏற்றுகிறது...</string>
     <string name="home_nothing_live_shelf">உங்கள் அலமாரியில் செயலில் எதுவும் இல்லை</string>
-    <string name="home_youve_archived_everything_open_browse">எல்லாவற்றையும் காப்பகப்படுத்திவிட்டீர்கள். உலாவு-ஐத் திறந்து → காப்பகப்படுத்தியவற்றைப் பார்க்க எந்த கலெக்ஷனிலும் காப்பக ஐகானைத் தட்டுங்கள்.</string>
+    <string name="home_youve_archived_everything_open_browse">எல்லாவற்றையும் காப்பகப்படுத்திவிட்டீர்கள். ‘உலாவு’-ஐத் திறந்து → காப்பகப்படுத்தியவற்றைப் பார்க்க எந்த கலெக்ஷனிலும் காப்பக ஐகானைத் தட்டுங்கள்.</string>
     <string name="home_pettibox_lives_share_menu">PettiBox உங்கள் பகிர்வு மெனுவில் உள்ளது</string>
     <string name="home_youtube_instagram_chrome_photos_files">YouTube, Instagram, Chrome, Photos அல்லது Files-இல் பகிர் என்பதைத் தட்டி PettiBox-ஐத் தேர்ந்தெடுங்கள். ஒரு கலெக்ஷனைத் தேர்ந்தெடுத்தாலே போதும், அது தேடக்கூடியதாகும்.</string>
     <string name="home_couldnt_open_play_store">Play Store-ஐத் திறக்க முடியவில்லை</string>
@@ -53,7 +53,7 @@
     <string name="home_reminders_need_notifications_turned">நினைவூட்டல்களுக்கு அறிவிப்புகள் இயக்கத்தில் இருக்க வேண்டும்.</string>
     <string name="home_enable">இயக்கு</string>
     <string name="home_hide">மறை</string>
-    <string name="home_keep_things_later">பிறகுக்காக வைத்திருங்கள்</string>
+    <string name="home_keep_things_later">பிறகு பார்க்க வைத்திருங்கள்</string>
     <string name="home_save_links_images_pdfs_notes">இணைப்புகள், படங்கள், PDF-கள், குறிப்புகள், நினைவூட்டல்களைத் தேடக்கூடிய ஒரே PettiBox-இல் சேமியுங்கள்.</string>
     <string name="home_share_into_pettibox">PettiBox-க்குப் பகிருங்கள்</string>
     <string name="home_tap_share_another_app_choose">வேறொரு ஆப்பில் பகிர் என்பதைத் தட்டி, PettiBox-ஐத் தேர்ந்தெடுத்து, ஒரு அலமாரியில் சேமியுங்கள். தேவைப்பட்டால் குறிப்பு, டேக்குகள் அல்லது நினைவூட்டலைச் சேர்க்கலாம்.</string>
@@ -70,7 +70,7 @@
     <string name="home_pick_collection">ஒரு கலெக்ஷனைத் தேர்ந்தெடுங்கள்</string>
     <string name="home_choose_where_belongs_can_add">எங்கே சேர வேண்டும் எனத் தேர்ந்தெடுங்கள். குறிப்புகள், டேக்குகள் அல்லது நினைவூட்டல்களைப் பிறகு சேர்க்கலாம்.</string>
     <string name="home_search_words_source_type_tag">சொற்கள், மூலம், வகை, டேக், நினைவூட்டல், அல்லது படங்கள், PDF-களில் உள்ள உரை மூலம் தேடுங்கள்.</string>
-    <string name="home_add_something_now">இப்போதே ஏதாவது சேருங்கள்</string>
+    <string name="home_add_something_now">இப்போதே ஏதாவது சேர்க்கவும்</string>
     <string name="home_whats_shelf">அலமாரியில் என்ன உள்ளது?</string>
     <string name="home_sync_paused_reconnect_google_drive">ஒத்திசைவு இடைநிறுத்தப்பட்டது: அமைப்புகளில் Google Drive-ஐ மீண்டும் இணையுங்கள்</string>
     <string name="home_sync_problem_see_settings">ஒத்திசைவுச் சிக்கல்: அமைப்புகளைப் பாருங்கள்</string>
@@ -78,7 +78,7 @@
     <string name="home_sync_now">இப்போதே ஒத்திசை. %1$s</string>
     <string name="home_find_collection">கலெக்ஷனைத் தேடு</string>
     <string name="home_clear_collection_filter">கலெக்ஷன் வடிகட்டியை அழி</string>
-    <string name="home_add_shelf_2">உங்கள் அலமாரியில் சேருங்கள்</string>
+    <string name="home_add_shelf_2">உங்கள் அலமாரியில் சேர்க்கவும்</string>
     <string name="home_pick_what_youre_saving">எதைச் சேமிக்கிறீர்கள் எனத் தேர்ந்தெடுங்கள்.</string>
     <string name="home_jot_quick_thought">ஒரு எண்ணத்தை விரைவாக எழுதுங்கள்</string>
     <string name="home_paste_url_well_fetch_title">URL-ஐ ஒட்டுங்கள் — தலைப்பை நாங்கள் எடுத்து வருவோம்</string>

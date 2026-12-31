@@ -66,8 +66,8 @@
     <string name="browse_find_collection">العثور على مجموعة</string>
     <string name="browse_clear_collection_search">مسح البحث عن المجموعات</string>
     <string name="browse_cross_cutting_labels_youve_added">تسميات أضفتها إلى عناصرك</string>
-    <string name="browse_no_tags_yet">لا توجد أوسام بعد</string>
-    <string name="browse_tags_short_labels_urgent_read">الأوسام تسميات قصيرة (#عاجل، #للقراءة-لاحقًا) يمكنك إضافتها إلى أي عنصر. تتجاوز حدود المجموعات، ويمكن أن يحمل العنصر الواحد أوسامًا كثيرة. أضف أوسامًا من لوحة الحفظ في المرة القادمة التي تحفظ فيها شيئًا.</string>
+    <string name="browse_no_tags_yet">لا توجد وسوم بعد</string>
+    <string name="browse_tags_short_labels_urgent_read">الوسوم تسميات قصيرة (#عاجل، #للقراءة-لاحقًا) يمكنك إضافتها إلى أي عنصر. تتجاوز حدود المجموعات، ويمكن أن يحمل العنصر الواحد وسومًا كثيرة. أضف وسومًا من لوحة الحفظ في المرة القادمة التي تحفظ فيها شيئًا.</string>
     <string name="browse_saves_marked_heart">عناصر وضعت عليها قلبًا</string>
     <string name="browse_everything_youve_tucked_away">كل ما نقلته إلى الأرشيف</string>
     <string name="browse_upcoming_nudges_sorted_time">التذكيرات القادمة حسب الوقت</string>

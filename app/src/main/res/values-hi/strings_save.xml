@@ -16,7 +16,7 @@
     <string name="save_discard_what_typed">आपने जो लिखा उसे छोड़ दें?</string>
     <string name="save_note_tags_havent_been_saved">आपका नोट और टैग अभी सेव नहीं हुए हैं।</string>
     <string name="save_discard">छोड़ें</string>
-    <string name="save_keep_editing">बदलाव जारी रखें</string>
+    <string name="save_keep_editing">एडिट करते रहें</string>
     <string name="save_save">इसे सेव करें?</string>
     <string name="save_save_2">इसमें सेव करें</string>
     <string name="save_no_collection_called_yet">“%1$s” नाम का कोई कलेक्शन अभी नहीं है</string>

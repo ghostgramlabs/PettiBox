@@ -16,11 +16,11 @@
         <item quantity="other">%d ഫയലുകൾ ഈ ഫോണിൽ ഇല്ലാത്തതിനാൽ അയയ്ക്കാനാകില്ല. ഇനം തുറന്ന് ഫയലുകൾ വീണ്ടും ചേർക്കൂ.</item>
     </plurals>
     <plurals name="files_waiting_other_device">
-        <item quantity="one">ലൈബ്രറി സിങ്ക് ചെയ്തു · %1$d ഫയൽ മറ്റൊരു ഉപകരണം അയയ്ക്കാൻ കാത്തിരിക്കുന്നു · %2$s പരിശോധിച്ചു</item>
-        <item quantity="other">ലൈബ്രറി സിങ്ക് ചെയ്തു · %1$d ഫയലുകൾ മറ്റൊരു ഉപകരണം അയയ്ക്കാൻ കാത്തിരിക്കുന്നു · %2$s പരിശോധിച്ചു</item>
+        <item quantity="one">ലൈബ്രറി സിങ്ക് ചെയ്തു · %1$d ഫയൽ മറ്റൊരു ഉപകരണം അയയ്ക്കാൻ കാത്തിരിക്കുന്നു · %2$s-ന് പരിശോധിച്ചു</item>
+        <item quantity="other">ലൈബ്രറി സിങ്ക് ചെയ്തു · %1$d ഫയലുകൾ മറ്റൊരു ഉപകരണം അയയ്ക്കാൻ കാത്തിരിക്കുന്നു · %2$s-ന് പരിശോധിച്ചു</item>
     </plurals>
-    <string name="files_all_in_drive">എല്ലാ ഫോട്ടോകളും ഫയലുകളും Google Drive-ൽ ഉണ്ട് · %1$s പരിശോധിച്ചു</string>
-    <string name="files_checked">ഫോട്ടോകളും ഫയലുകളും %1$s പരിശോധിച്ചു</string>
+    <string name="files_all_in_drive">എല്ലാ ഫോട്ടോകളും ഫയലുകളും Google Drive-ൽ ഉണ്ട് · %1$s-ന് പരിശോധിച്ചു</string>
+    <string name="files_checked">ഫോട്ടോകളും ഫയലുകളും %1$s-ന് പരിശോധിച്ചു</string>
     <string name="files_unreachable">ഫോട്ടോകളും ഫയലുകളും അയയ്ക്കുമ്പോൾ Google Drive-ൽ എത്താനായില്ല (%1$s). ഉടൻ തനിയെ വീണ്ടും ശ്രമിക്കും.</string>
     <string name="files_no_connection">കണക്ഷനില്ല</string>
     <plurals name="files_unreadable">

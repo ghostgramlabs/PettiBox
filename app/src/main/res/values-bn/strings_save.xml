@@ -23,7 +23,7 @@
     <string name="save_want_start_one">তৈরি করবেন?</string>
     <string name="save_create">“%1$s” তৈরি করুন</string>
     <string name="save_new">নতুন</string>
-    <string name="save_remove_favorites">পছন্দের থেকে সরান</string>
+    <string name="save_remove_favorites">পছন্দের তালিকা থেকে সরান</string>
     <string name="save_add_favorites">পছন্দের তালিকায় যোগ করুন</string>
     <string name="save_write_note_save">সেভ করতে একটি নোট লিখুন</string>
     <string name="save_save_3">%1$s-এ সেভ করুন</string>

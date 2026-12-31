@@ -86,7 +86,7 @@ internal object TopicNames {
             "дача, dekorasi, インテリア, घर की सजावट"
         ),
         "beauty" to names(
-            "جمال, রূপচর্চা, beauty, ομορφιά, belleza, beauté, ब्यूटी, kecantikan, 美容, സൗന്ദര്യം, beleza, " +
+            "schönheit, جمال, রূপচর্চা, beauty, ομορφιά, belleza, beauté, ब्यूटी, kecantikan, 美容, സൗന്ദര്യം, beleza, " +
             "красота, அழகு, అందం, güzellik, làm đẹp, skincare, skin care, makeup, make up, hair, hairstyles, " +
             "nails, cosmetics, maquillaje, maquillage, maquiagem, косметика, メイク, コスメ, मेकअप, makyaj"
         ),

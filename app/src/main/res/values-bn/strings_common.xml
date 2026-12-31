@@ -26,8 +26,8 @@
         <item quantity="other">%dটি কালেকশন</item>
     </plurals>
     <string name="source_web">ওয়েব</string>
-    <string name="source_maps">Maps</string>
-    <string name="source_files">Files</string>
+    <string name="source_maps">ম্যাপস</string>
+    <string name="source_files">ফাইল</string>
     <string name="source_clipboard">ক্লিপবোর্ড</string>
     <string name="source_other">অন্যান্য</string>
     <plurals name="count_items">
@@ -91,10 +91,10 @@
     <string name="collection_pick_emoji">ইমোজি বেছে নিন</string>
     <string name="collection_pick_color">রং বেছে নিন</string>
     <string name="collection_create">তৈরি করুন</string>
-    <string name="help_i_keep_links_screenshots_pdfs">আমি লিংক, স্ক্রিনশট, PDF আর নোট PettiBox-এ রাখি — যেকোনো অ্যাপ থেকে সেভ করুন, লেখা অফলাইনে পড়ুন, আর ছবির ভেতরের লেখা খুঁজুন। বিনামূল্যে: %1$s</string>
+    <string name="help_i_keep_links_screenshots_pdfs">আমি লিংক, স্ক্রিনশট, PDF আর নোট PettiBox-এ রাখি — যেকোনো অ্যাপ থেকে সেভ করুন, আর্টিকেল অফলাইনে পড়ুন, আর ছবির ভেতরের লেখা খুঁজুন। বিনামূল্যে: %1$s</string>
     <string name="help_share_pettibox">PettiBox শেয়ার করুন</string>
     <string name="help_pettibox_question_problem">PettiBox %1$s — প্রশ্ন বা সমস্যা</string>
-    <string name="help_please_keep_part_helps_me">——— অনুগ্রহ করে এই অংশটি রাখুন, এটি আপনাকে সাহায্য করতে কাজে লাগে ———</string>
+    <string name="help_please_keep_part_helps_me">——— দয়া করে এই অংশটি রাখুন, এটি আপনাকে সাহায্য করতে কাজে লাগে ———</string>
     <string name="sync_edited_2_devices_needs_choice">২টি ডিভাইসে এডিট হয়েছে: আপনাকে বেছে নিতে হবে</string>
     <string name="lock_unlock_locked_collections">লক করা কালেকশন আনলক করুন</string>
     <string name="lock_unlock_pettibox">PettiBox আনলক করুন</string>
@@ -108,7 +108,7 @@
     <string name="nav_not_selected">বেছে নেওয়া হয়নি</string>
     <string name="widget_pettibox_locked">PettiBox লক করা আছে 🔒</string>
     <string name="widget_unlock_pettibox_see_saves_here">এখানে আপনার আইটেম দেখতে PettiBox আনলক করুন।</string>
-    <string name="widget_nothing_waiting">কিছু অপেক্ষায় নেই ✨</string>
+    <string name="widget_nothing_waiting">অপেক্ষায় কিছু নেই ✨</string>
     <string name="widget_share_link_photo_pettibox_lands">PettiBox-এ কোনো লিংক বা ছবি শেয়ার করুন, খোলা পর্যন্ত সেটি এখানেই থাকবে।</string>
     <string name="nav_home">হোম</string>
     <string name="nav_search">খুঁজুন</string>

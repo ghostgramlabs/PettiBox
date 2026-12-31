@@ -16,8 +16,8 @@
         <item quantity="other">%d सेव</item>
     </plurals>
     <plurals name="home_conflicts">
-        <item quantity="one">%d आइटम 2 डिवाइस पर बदला गया</item>
-        <item quantity="other">%d आइटम 2 डिवाइस पर बदले गए</item>
+        <item quantity="one">%d आइटम 2 डिवाइस पर एडिट किया गया</item>
+        <item quantity="other">%d आइटम 2 डिवाइस पर एडिट किए गए</item>
     </plurals>
     <string name="home_restore_pettibox">अपना PettiBox वापस लाएँ?</string>
     <string name="home_we_found_backup_pettibox_backup">हमें PettiBox के बैकअप फ़ोल्डर में एक बैकअप मिला। अपने आइटम, कलेक्शन, टैग, रिमाइंडर और अटैचमेंट वापस लाने के लिए इसे इंपोर्ट करें।</string>
@@ -36,7 +36,7 @@
     <string name="home_youtube_instagram_chrome_photos_files">YouTube, Instagram, Chrome, Photos या Files में शेयर पर टैप करें और PettiBox चुनें। कलेक्शन चुनें, और वह खोजा जा सकेगा।</string>
     <string name="home_couldnt_open_play_store">Play Store नहीं खुल सका</string>
     <string name="home_browse">ब्राउज़</string>
-    <string name="home_tap_vibe_explore">देखने के लिए कोई थीम टैप करें</string>
+    <string name="home_tap_vibe_explore">देखने के लिए किसी थीम पर टैप करें</string>
     <string name="home_no_collection_matches">“%1$s” से मेल खाता कोई कलेक्शन नहीं</string>
     <string name="home_from">कहाँ से</string>
     <string name="home_where_saved">आपने कहाँ से सेव किया</string>
@@ -54,7 +54,7 @@
     <string name="home_enable">चालू करें</string>
     <string name="home_hide">छिपाएँ</string>
     <string name="home_keep_things_later">चीज़ें बाद के लिए रखें</string>
-    <string name="home_save_links_images_pdfs_notes">लिंक, तस्वीरें, PDF, नोट और रिमाइंडर एक खोजने लायक PettiBox में सेव करें।</string>
+    <string name="home_save_links_images_pdfs_notes">लिंक, तस्वीरें, PDF, नोट और रिमाइंडर एक ही PettiBox में सेव करें, ताकि सब कुछ खोजा जा सके।</string>
     <string name="home_share_into_pettibox">PettiBox में शेयर करें</string>
     <string name="home_tap_share_another_app_choose">किसी दूसरे ऐप में शेयर पर टैप करें, PettiBox चुनें, फिर उसे किसी शेल्फ़ में सेव करें। ज़रूरत हो तो नोट, टैग या रिमाइंडर जोड़ सकते हैं।</string>
     <string name="home_find_fast">जल्दी ढूँढें</string>

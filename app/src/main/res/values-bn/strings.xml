@@ -7,7 +7,7 @@
     <string name="shortcut_link_short">লিংক যোগ করুন</string>
     <string name="shortcut_link_long">লিংক সেভ করুন</string>
     <string name="shortcut_search_short">খুঁজুন</string>
-    <string name="shortcut_search_long">আপনার আইটেমে খুঁজুন</string>
+    <string name="shortcut_search_long">আপনার আইটেমগুলোতে খুঁজুন</string>
     <string name="shortcut_unread_short">না-পড়া</string>
     <string name="shortcut_unread_long">যে আইটেম এখনও খোলেননি</string>
 </resources>
